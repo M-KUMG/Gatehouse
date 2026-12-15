@@ -29,5 +29,9 @@ export default {
   "Windows may show a SmartScreen warning because the installer is unsigned. Both download links for a platform serve the same file.": "Windows peut afficher une alerte SmartScreen car l’installateur n’est pas signé. Les deux liens d’une même plateforme proposent le même fichier.",
   "Back to the main page": "Retour à l’accueil",
   "All releases and notes": "Toutes les versions et leurs notes",
-  "No cookies and no tracking on this page.": "Cette page n’utilise ni cookies ni suivi."
+  "No cookies and no tracking on this page.": "Cette page n’utilise ni cookies ni suivi.",
+  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "Neuf langues d'interface : anglais, polonais, russe, français, allemand, espagnol, chinois, japonais et coréen",
+  "Library of 452 real part numbers across 27 component editors, now with transistors": "Bibliothèque de 452 références réelles dans 27 éditeurs, avec désormais les transistors",
+  "The transistor drawing and pin order follow the part you choose": "Le dessin et l'ordre des broches du transistor suivent le composant choisi",
+  "Smoother part bar and menu animations": "Animations plus fluides de la barre du composant et des menus"
 };

@@ -37,6 +37,10 @@ const polish = {
   'Editable ratings and model settings for more component types': 'Edytowalne parametry znamionowe i ustawienia modeli dla kolejnych typów elementów',
   'Scientific notation in numeric component settings': 'Notacja naukowa w ustawieniach liczbowych elementów',
   'Portable Linux x64 preview with offline compiler packs': 'Przenośna wersja testowa na Linuksa x64 z pakietami kompilatora do pracy offline',
+  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "Dziewięć języków interfejsu: angielski, polski, rosyjski, francuski, niemiecki, hiszpański, chiński, japoński i koreański",
+  "Library of 452 real part numbers across 27 component editors, now with transistors": "Biblioteka 452 prawdziwych oznaczeń elementów w 27 edytorach, teraz także z tranzystorami",
+  "The transistor drawing and pin order follow the part you choose": "Rysunek i kolejność wyprowadzeń tranzystora dopasowują się do wybranego elementu",
+  "Smoother part bar and menu animations": "Płynniejsze animacje paska elementu i menu",
   'Windows 10 or 11, 64-bit · installer (.exe)': 'Windows 10 lub 11, 64-bitowy · instalator (.exe)',
   '64-bit x86 · portable preview (.tar.gz)': 'x86 64-bit · przenośna wersja testowa (.tar.gz)',
   'Download from our server': 'Pobierz z naszego serwera',
@@ -54,12 +58,88 @@ export const { text, attribute } = createLocalizer({ pl: polish, ru, fr, de, es,
 for (const element of document.querySelectorAll('[data-translate]')) text(element, element.textContent.trim());
 for (const element of document.querySelectorAll('[data-translate-content]')) attribute(element, 'content', element.content);
 
-const selector = document.querySelector('.site-language select');
-for (const { id, label } of LANGUAGES) {
-  const option = new Option(label, id);
-  option.lang = id;
-  selector.add(option);
+// The language control: a glass pill that unrolls its list downward like the app's File and Windows menus.
+const host = document.querySelector('.site-language');
+const caption = host.querySelector('span');
+const box = document.createElement('div');
+box.className = 'site-language-box';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'site-language-button';
+button.setAttribute('aria-haspopup', 'menu');
+button.setAttribute('aria-expanded', 'false');
+const current = document.createElement('span');
+current.className = 'site-language-current';
+const chevron = document.createElement('span');
+chevron.className = 'site-language-chevron';
+chevron.setAttribute('aria-hidden', 'true');
+button.append(caption, current, chevron);
+const fold = document.createElement('div');
+fold.className = 'site-language-fold';
+fold.inert = true;
+const inner = document.createElement('div');
+const menu = document.createElement('div');
+menu.className = 'site-language-list';
+menu.setAttribute('role', 'menu');
+inner.append(menu);
+fold.append(inner);
+box.append(button, fold);
+const wrap = document.createElement('div');
+wrap.className = 'site-language';
+wrap.append(box);
+host.replaceWith(wrap);
+
+const items = LANGUAGES.map(({ id, label }) => {
+  const item = document.createElement('button');
+  item.type = 'button';
+  item.className = 'site-language-item';
+  item.setAttribute('role', 'menuitemradio');
+  item.lang = id;
+  item.textContent = label;
+  item.addEventListener('click', () => {
+    setLanguage(id);
+    setOpen(false);
+    button.focus();
+  });
+  return item;
+});
+menu.append(...items);
+
+function refresh() {
+  const language = currentLanguage();
+  current.textContent = LANGUAGES.find(({ id }) => id === language)?.label ?? '';
+  current.lang = language;
+  items.forEach((item, index) => item.setAttribute('aria-checked', String(LANGUAGES[index].id === language)));
 }
-selector.value = currentLanguage();
-selector.addEventListener('change', () => setLanguage(selector.value));
-onLanguageChange((language) => { selector.value = language; });
+refresh();
+onLanguageChange(refresh);
+
+function setOpen(open) {
+  fold.inert = !open;
+  box.classList.toggle('open', open);
+  button.setAttribute('aria-expanded', String(open));
+  if (open) document.addEventListener('pointerdown', onOutside, true);
+  else document.removeEventListener('pointerdown', onOutside, true);
+}
+function onOutside(event) {
+  if (!(event.target instanceof Node && wrap.contains(event.target))) setOpen(false);
+}
+button.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+wrap.addEventListener('focusout', (event) => {
+  if (box.classList.contains('open') && !(event.relatedTarget instanceof Node && wrap.contains(event.relatedTarget))) setOpen(false);
+});
+wrap.addEventListener('keydown', (event) => {
+  const { key } = event;
+  if (key === 'Escape' && box.classList.contains('open')) {
+    setOpen(false);
+    button.focus();
+  } else if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Home' || key === 'End') {
+    const active = items.indexOf(document.activeElement);
+    setOpen(true);
+    const start = key === 'End' || key === 'ArrowUp' ? items.length - 1 : 0;
+    const step = key === 'ArrowUp' ? -1 : 1;
+    const next = active < 0 || key === 'Home' || key === 'End' ? start : (active + step + items.length) % items.length;
+    items[next].focus();
+  } else return;
+  event.preventDefault();
+});

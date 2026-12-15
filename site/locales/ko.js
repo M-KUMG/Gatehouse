@@ -29,5 +29,9 @@ export default {
   "Windows may show a SmartScreen warning because the installer is unsigned. Both download links for a platform serve the same file.": "설치 프로그램에 서명이 없어 Windows에서 SmartScreen 경고가 표시될 수 있습니다. 각 플랫폼의 두 링크는 같은 파일을 제공합니다.",
   "Back to the main page": "메인 페이지로",
   "All releases and notes": "모든 릴리스 및 변경 내역",
-  "No cookies and no tracking on this page.": "이 페이지는 쿠키나 추적 기능을 사용하지 않습니다."
+  "No cookies and no tracking on this page.": "이 페이지는 쿠키나 추적 기능을 사용하지 않습니다.",
+  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "9개 인터페이스 언어: 영어, 폴란드어, 러시아어, 프랑스어, 독일어, 스페인어, 중국어, 일본어, 한국어",
+  "Library of 452 real part numbers across 27 component editors, now with transistors": "27개 편집기에 실제 부품 번호 452개 수록, 이제 트랜지스터 포함",
+  "The transistor drawing and pin order follow the part you choose": "트랜지스터의 그림과 핀 순서가 선택한 부품에 맞게 바뀝니다",
+  "Smoother part bar and menu animations": "부품 바와 메뉴 애니메이션이 더 부드러워졌습니다"
 };

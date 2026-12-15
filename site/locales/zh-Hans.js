@@ -29,5 +29,9 @@ export default {
   "Windows may show a SmartScreen warning because the installer is unsigned. Both download links for a platform serve the same file.": "安装程序未经签名，Windows 可能显示 SmartScreen 警告。每个平台的两个下载链接提供相同文件。",
   "Back to the main page": "返回主页",
   "All releases and notes": "所有版本及发行说明",
-  "No cookies and no tracking on this page.": "此页面不使用 Cookie，也不追踪访问者。"
+  "No cookies and no tracking on this page.": "此页面不使用 Cookie，也不追踪访问者。",
+  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "九种界面语言：英语、波兰语、俄语、法语、德语、西班牙语、中文、日语和韩语",
+  "Library of 452 real part numbers across 27 component editors, now with transistors": "27 个编辑器中收录 452 个真实型号，现已包含晶体管",
+  "The transistor drawing and pin order follow the part you choose": "晶体管的图形和引脚顺序会跟随所选型号",
+  "Smoother part bar and menu animations": "元件栏和菜单的动画更流畅"
 };

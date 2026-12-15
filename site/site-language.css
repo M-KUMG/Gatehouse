@@ -1,37 +1,148 @@
+/* The language control. It looks and moves like the app's File and Windows menus: a glass pill whose list
+   unrolls downward (grid rows 0fr to 1fr, the text fading in a little behind the growing box). */
 .site-header {
   display: flex;
   justify-content: flex-end;
   padding: 16px clamp(16px, 4vw, 48px) 0;
+  position: relative;
+  z-index: 20;
 }
 
 .site-language {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 5px 4px 12px;
-  color: var(--muted);
-  background: var(--glass);
-  border: 1px solid var(--edge);
-  border-radius: 14px;
+  position: relative;
+  width: 190px;
+  height: 38px; /* the slot in the header; the open box overlays the page instead of pushing it */
   font-size: 0.85rem;
 }
 
-.site-language select {
-  min-height: 34px;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+.site-language-box {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
   color: var(--text);
   background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 380ms var(--ease), box-shadow 380ms var(--ease);
+}
+
+.site-language-box.open {
+  background: rgba(20, 24, 36, 0.72);
+}
+
+.site-language-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-.site-language select:hover {
-  background: var(--glass-strong);
+.site-language-button > span:first-child {
+  color: var(--muted);
 }
 
-.site-language select:focus-visible {
+.site-language-current {
+  flex: 1;
+  font-weight: 600;
+  text-align: right;
+}
+
+.site-language-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 380ms var(--ease), margin 380ms var(--ease);
+}
+
+.site-language-box.open .site-language-chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.site-language-button:hover {
+  background: var(--glass);
+}
+
+.site-language-button:focus-visible,
+.site-language-item:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+.site-language-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease);
+}
+
+.site-language-box.open .site-language-fold {
+  grid-template-rows: 1fr;
+}
+
+.site-language-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site-language-list {
+  margin: 0 6px 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--edge);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.site-language-box.open .site-language-list {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.site-language-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 7px 10px 7px 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-language-item:hover {
+  background: rgba(78, 161, 255, 0.22);
+}
+
+.site-language-item[aria-checked='true']::before {
+  content: '\2713';
+  position: absolute;
+  left: 8px;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-language-box,
+  .site-language-chevron,
+  .site-language-fold,
+  .site-language-list {
+    transition: none;
+  }
 }
