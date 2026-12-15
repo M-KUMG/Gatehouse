@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gatehouse</title>
-  <meta name="description" content="Build circuits and run real firmware on emulated chips, in your browser or on your desktop." />
+  <meta name="description" data-translate-content content="Build circuits and run real firmware on emulated chips, in your browser or on your desktop." />
   <meta name="theme-color" content="#090b11" />
   <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="site-language.css" />
   <!-- The main site of Gatehouse: one static page, no framework. The three links below are the only
        things to change when the app moves (docs/PLAN.md, "Main site"). -->
   <script>
@@ -257,51 +258,55 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <label class="site-language">
+      <span data-translate>Language</span>
+      <select></select>
+    </label>
+  </header>
   <main>
     <section class="hero">
       <img class="logo" src="icon.png" alt="" width="112" height="112" />
       <h1>Gatehouse</h1>
-      <p class="tagline">Build circuits and run real firmware on emulated chips, in your browser or on your desktop.</p>
+      <p class="tagline" data-translate>Build circuits and run real firmware on emulated chips, in your browser or on your desktop.</p>
     </section>
 
     <section>
       <div class="actions">
         <a class="button primary" id="download" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Download
+          <span data-translate>Download</span>
         </a>
         <a class="button" id="webapp" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          Open the web app
+          <span data-translate>Open the web app</span>
         </a>
       </div>
-      <p class="note">The download is the Windows desktop app. Everything also works in the web app, in a desktop browser.</p>
+      <p class="note" data-translate>Download Gatehouse for Windows or try the Linux preview. You can also use Gatehouse in a desktop browser.</p>
     </section>
 
     <ul class="features">
       <li>
-        <h2>Real firmware</h2>
-        <p>Your sketch is compiled and runs on an emulated chip, cycle by cycle, not a lookalike.</p>
+        <h2 data-translate>Real firmware</h2>
+        <p data-translate>Gatehouse compiles your sketch and runs it instruction by instruction on an emulated chip.</p>
       </li>
       <li>
-        <h2>Compiles in the browser</h2>
-        <p>The compiler runs as WebAssembly on your machine. No server, and it works offline once loaded.</p>
+        <h2 data-translate>Compiles in the browser</h2>
+        <p data-translate>The compiler runs locally using WebAssembly. Once loaded, it works offline.</p>
       </li>
       <li>
-        <h2>A live circuit</h2>
-        <p>Wire parts on a grid, watch current flow, and probe voltages with a scope and a logic analyzer.</p>
+        <h2 data-translate>A live circuit</h2>
+        <p data-translate>Wire parts on a grid, watch current flow, and probe voltages with a scope and a logic analyzer.</p>
       </li>
     </ul>
   </main>
 
   <footer>
-    Open source (MIT) · <a id="repo" href="#">GitHub</a> · A university project, built with Claude
-    <p class="privacy">
-      Privacy: no cookies and no tracking. Your settings and circuits stay in your own browser. The server may keep
-      standard access logs (including IP addresses) for security.
-    </p>
+    <span data-translate>Open source (MIT)</span> · <a id="repo" href="#">GitHub</a> · <span data-translate>A university project, built with Claude</span>
+    <p class="privacy" data-translate>This site uses no cookies or tracking. Your settings and circuits stay in your browser. The server may keep standard access logs (including IP addresses) for security.</p>
   </footer>
 
+  <script type="module" src="site-language.js"></script>
   <script>
     // The links come from window.GATEHOUSE at the top of this file.
     (function () {

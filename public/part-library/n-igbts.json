@@ -1,0 +1,142 @@
+[
+  {
+    "name": "STGW20NC60VD",
+    "hint": "STMicroelectronics · TO-247 · 600 V / 30 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.st.com/resource/en/datasheet/stgw20nc60vd.pdf",
+    "settings": {
+      "transistorThreshold": 4.75,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.027,
+      "transistorVolts": 600,
+      "transistorAmps": 30,
+      "transistorPulseAmps": 150,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "STGW30NC60VD",
+    "hint": "STMicroelectronics · TO-247 · 600 V / 40 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.st.com/resource/en/datasheet/stgw30nc60vd.pdf",
+    "settings": {
+      "transistorThreshold": 4.75,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.027,
+      "transistorVolts": 600,
+      "transistorAmps": 40,
+      "transistorPulseAmps": 150,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "STGW30NC60WD",
+    "hint": "STMicroelectronics · TO-247 · 600 V / 30 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.st.com/resource/en/datasheet/stgw30nc60wd.pdf",
+    "settings": {
+      "transistorThreshold": 4.75,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.052,
+      "transistorVolts": 600,
+      "transistorAmps": 30,
+      "transistorPulseAmps": 150,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "STGW20H60DF",
+    "hint": "STMicroelectronics · TO-247 · 600 V / 20 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.st.com/resource/en/datasheet/stgw20h60df.pdf",
+    "settings": {
+      "transistorThreshold": 6,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.014,
+      "transistorVolts": 600,
+      "transistorAmps": 20,
+      "transistorPulseAmps": 80,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "STGW39NC60VD",
+    "hint": "STMicroelectronics · TO-247 · 600 V / 40 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.st.com/resource/en/datasheet/stgw39nc60vd.pdf",
+    "settings": {
+      "transistorThreshold": 4.75,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.01,
+      "transistorVolts": 600,
+      "transistorAmps": 40,
+      "transistorPulseAmps": 220,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRG4PC30UD",
+    "hint": "Infineon · TO-247 · 600 V / 12 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.infineon.com/dgdl/irg4pc30udpbf.pdf",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.077,
+      "transistorVolts": 600,
+      "transistorAmps": 12,
+      "transistorPulseAmps": 92,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRG4PC30FD",
+    "hint": "Infineon · TO-247 · 600 V / 17 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.infineon.com/dgdl/irg4pc30fdpbf.pdf",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.025,
+      "transistorVolts": 600,
+      "transistorAmps": 17,
+      "transistorPulseAmps": 120,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRG4PC40FD",
+    "hint": "Infineon · TO-247 · 600 V / 27 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.infineon.com/dgdl/irg4pc40fdpbf.pdf",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.003,
+      "transistorVolts": 600,
+      "transistorAmps": 27,
+      "transistorPulseAmps": 196,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRG4PC50W",
+    "hint": "Infineon · TO-247 · 600 V / 27 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.infineon.com/dgdl/irg4pc50wpbf.pdf",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.019,
+      "transistorVolts": 600,
+      "transistorAmps": 27,
+      "transistorPulseAmps": 220,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "FGH40N60SMD",
+    "hint": "onsemi · TO-247 · 600 V / 40 A at 100 °C · IGBT DC fit",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/fgh40n60smd-d.pdf",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.004,
+      "transistorVolts": 600,
+      "transistorAmps": 40,
+      "transistorPulseAmps": 120,
+      "transistorDriveMax": 20
+    }
+  }
+]

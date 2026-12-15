@@ -30,6 +30,10 @@
   font-weight: 600;
   line-height: 24px;
   white-space: nowrap;
+  overflow: hidden;
+  max-width: 230px; /* a longer name is clipped */
+  box-sizing: border-box;
+  transition: width var(--gh-glide, 380ms) var(--gh-ease-glide, ease);
   cursor: default;
 }
 

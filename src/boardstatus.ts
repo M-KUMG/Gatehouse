@@ -6,6 +6,7 @@
 import type { BoardBuildState } from './build/buildlog';
 import { countMessages, progressText } from './build/buildtext';
 import type { ScreenRect } from './grid';
+import { t } from './i18n';
 import type { BoardRunState, BoardRunStatus } from './mcu/runtime';
 import { isOnScreen, visibleArea } from './toolbar';
 
@@ -49,10 +50,10 @@ const withHint = (summary: string): string => `${summary.replace(/[.\s]+$/, '')}
  */
 export function statusParts(s: BoardRunState, boardName?: string, build?: BoardBuildState | null): StatusParts {
   const state = s.building
-    ? 'Building…'
+    ? t('Building…')
     : s.state === 'running'
-      ? s.speed > 0 ? `Running ${s.speed.toFixed(2)}x` : 'Running'
-      : s.state === 'paused' ? 'Paused' : s.state === 'error' ? 'Error' : 'Stopped';
+      ? s.speed > 0 ? t('Running {speed}x', { speed: s.speed.toFixed(2) }) : t('Running')
+      : t(s.state === 'paused' ? 'Paused' : s.state === 'error' ? 'Error' : 'Stopped');
   const time = s.state === 'error' ? '' : `${s.time.toFixed(1)} s`;
   const firmware = s.firmwareName ?? '';
   const b = build ?? null;
@@ -77,7 +78,7 @@ export function statusParts(s: BoardRunState, boardName?: string, build?: BoardB
     note = noteIsError ? errorText : s.messages.join(' ');
   }
   const clickable = failed;
-  const firmwareLine = firmware !== '' && compiled ? `${firmware} (compiled)` : firmware;
+  const firmwareLine = firmware !== '' && compiled ? t('{firmware} (compiled)', { firmware }) : firmware;
   const line = [state, time, firmwareLine].filter((x) => x !== '').join(' · ');
   const details = note ? `${line}
 ${note}` : line;
@@ -134,8 +135,7 @@ export class BoardStatusChip {
       this.note.classList.toggle('error', p.noteIsError);
       this.clickable = p.clickable;
       this.el.classList.toggle('clickable', p.clickable);
-      el.title = p.clickable ? `${p.title}
-Click to open the Build output` : p.title;
+      el.title = p.clickable ? `${p.title}\n${t('Click to open the Build output')}` : p.title;
     }
     el.style.display = '';
     const w = el.offsetWidth;

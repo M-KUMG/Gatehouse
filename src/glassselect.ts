@@ -99,7 +99,10 @@ export function enhanceSelect(select: HTMLSelectElement): void {
   select.focus = (options?: FocusOptions) => button.focus(options);
 
   const watcher = new MutationObserver(sync);
-  watcher.observe(select, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'selected', 'label', 'title'] });
+  watcher.observe(select, {
+    childList: true, characterData: true, subtree: true, attributes: true,
+    attributeFilter: ['disabled', 'selected', 'label', 'title', 'aria-label'],
+  });
   select.addEventListener('change', sync);
   sync();
 

@@ -15,7 +15,7 @@ export interface PartCategory {
 }
 
 export const CATEGORIES: readonly PartCategory[] = [
-  { id: 'boards', name: 'Arduino boards', ids: ['uno', 'nano'] },
+  { id: 'boards', name: 'Boards', ids: ['uno', 'nano'] },
   { id: 'power', name: 'Power & sources', ids: ['battery', 'battery9v', 'psu', 'siggen', 'ground'] },
   { id: 'ac', name: 'AC & mains', ids: ['acsource', 'outlet', 'mainsswitch', 'changeover', 'transformer', 'bridge', 'bulb', 'ledbulb'] },
   { id: 'passive', name: 'Passive parts', ids: ['resistor', 'capacitor', 'ecap', 'inductor', 'pot', 'ldr', 'ntc'] },

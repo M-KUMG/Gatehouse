@@ -1,3 +1,4 @@
+import { onLanguageChange, t, uiAttribute, uiText } from './i18n';
 import { attachDrop } from './droplight';
 import { groupParts } from './partcategories';
 import { isNavKey, moveIndex } from './palettenav';
@@ -70,13 +71,13 @@ export function createPalette(
 ): void {
   const panel = document.createElement('aside');
   panel.id = 'palette';
-  panel.setAttribute('aria-label', 'Parts');
+  uiAttribute(panel, 'aria-label', 'Parts');
 
   const toggle = document.createElement('button');
   toggle.id = 'palette-toggle';
   toggle.type = 'button';
-  toggle.title = 'Show or hide parts';
-  toggle.setAttribute('aria-label', 'Show or hide the parts menu');
+  uiAttribute(toggle, 'title', 'Show or hide parts');
+  uiAttribute(toggle, 'aria-label', 'Show or hide the parts menu');
   // One arrow that turns around as the menu folds (not two glyphs swapped): see motion.css.
   const arrow = document.createElement('span');
   arrow.className = 'palette-toggle-arrow';
@@ -86,7 +87,7 @@ export function createPalette(
   panel.appendChild(toggle);
 
   const title = document.createElement('h2');
-  title.textContent = 'Parts';
+  uiText(title, 'Parts');
   panel.appendChild(title);
 
   const bubble = new TipBubble('left');
@@ -104,17 +105,17 @@ export function createPalette(
   const input = document.createElement('input');
   input.type = 'search';
   input.className = 'palette-search-input';
-  input.placeholder = 'Search parts…';
+  uiAttribute(input, 'placeholder', 'Search parts…');
   input.autocomplete = 'off';
   input.spellcheck = false;
-  input.setAttribute('aria-label', 'Search parts');
+  uiAttribute(input, 'aria-label', 'Search parts');
   const clearButton = document.createElement('button');
   clearButton.type = 'button';
   clearButton.className = 'palette-search-clear';
   clearButton.textContent = '×';
   clearButton.hidden = true;
-  clearButton.setAttribute('aria-label', 'Clear search');
-  clearButton.title = 'Clear search (Esc)';
+  uiAttribute(clearButton, 'aria-label', 'Clear search');
+  uiAttribute(clearButton, 'title', 'Clear search (Esc)');
   searchBox.append(input, clearButton);
   panel.appendChild(searchBox);
 
@@ -127,7 +128,7 @@ export function createPalette(
   results.className = 'palette-cats palette-results';
   results.hidden = true;
   results.setAttribute('role', 'region');
-  results.setAttribute('aria-label', 'Search results');
+  uiAttribute(results, 'aria-label', 'Search results');
   results.addEventListener('scroll', () => bubble.hide());
   panel.appendChild(results);
 
@@ -141,7 +142,7 @@ export function createPalette(
     item.className = 'palette-item';
     // Tiles show only the icon; the name shows in a bubble while the mouse is over the tile or it has the keyboard focus.
     item.setAttribute('role', 'button');
-    item.setAttribute('aria-label', `${part.name}: drag onto the grid, or press Enter to add it`);
+    uiAttribute(item, 'aria-label', '{name}: drag onto the grid, or press Enter to add it', { name: () => t(part.name) });
     item.tabIndex = -1; // roving: the section makes one tile tabbable
 
     const icon = document.createElement('img');
@@ -157,7 +158,7 @@ export function createPalette(
     iconBox.appendChild(icon);
 
     item.append(iconBox);
-    item.addEventListener('pointerenter', () => bubble.show(item, part.name));
+    item.addEventListener('pointerenter', () => bubble.show(item, t(part.name)));
     item.addEventListener('pointerleave', () => bubble.hide());
     item.addEventListener('pointerdown', (e) => {
       bubble.hide(); // out of the way while the part is dragged onto the grid
@@ -165,14 +166,14 @@ export function createPalette(
     });
     // Keyboard focus (not a mouse press) shows the name too.
     item.addEventListener('focus', () => {
-      if (item.matches(':focus-visible')) bubble.show(item, part.name);
+      if (item.matches(':focus-visible')) bubble.show(item, t(part.name));
     });
     item.addEventListener('blur', () => bubble.hide());
     item.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (e.repeat) return;
-        live.textContent = onAdd(part.id) ? `Added ${part.name} to the grid` : `Could not add ${part.name}`;
+        live.textContent = t(onAdd(part.id) ? 'Added {name} to the grid' : 'Could not add {name}', { name: t(part.name) });
         return;
       }
       if (!isNavKey(e.key)) return;
@@ -218,7 +219,7 @@ export function createPalette(
     chevron.setAttribute('aria-hidden', 'true');
     const name = document.createElement('span');
     name.className = 'palette-cat-name';
-    name.textContent = label;
+    uiText(name, label);
     const total = document.createElement('span');
     total.className = 'palette-cat-count';
     total.textContent = String(count);
@@ -293,8 +294,8 @@ export function createPalette(
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'palette-example';
-    b.textContent = example.name;
-    b.title = example.hint;
+    uiText(b, example.name);
+    uiAttribute(b, 'title', example.hint);
     b.addEventListener('click', example.run);
     return b;
   };
@@ -321,14 +322,17 @@ export function createPalette(
       return;
     }
 
-    const foundParts = searchParts(PARTS, query, (id) => categoryOf.get(id) ?? '');
-    const foundExamples = searchNamed(examples, query);
+    const foundParts = searchParts(PARTS, query, (id) => {
+      const label = categoryOf.get(id) ?? '';
+      return `${label} ${t(label)}`;
+    }, (part) => t(part.name));
+    const foundExamples = searchNamed(examples, query, (example) => `${t(example.name)} ${t(example.hint)}`);
     const total = foundParts.length + foundExamples.length;
-    const summary = total === 0 ? 'No results' : `${total} result${total === 1 ? '' : 's'}`;
+    const summary = t(total === 0 ? 'No results' : 'Results: {count}', { count: total });
 
     const heading = document.createElement('div');
     heading.className = 'palette-results-count';
-    heading.textContent = total === 0 ? `No parts match “${query.trim()}”` : summary;
+    heading.textContent = total === 0 ? t('No parts match “{query}”', { query: query.trim() }) : summary;
     results.appendChild(heading);
 
     if (foundParts.length > 0) {
@@ -346,7 +350,7 @@ export function createPalette(
     if (foundExamples.length > 0) {
       const label = document.createElement('div');
       label.className = 'palette-results-count';
-      label.textContent = 'Examples';
+      uiText(label, 'Examples');
       results.appendChild(label);
       const list = document.createElement('div');
       list.className = 'palette-examples';
@@ -357,6 +361,7 @@ export function createPalette(
   };
 
   input.addEventListener('input', showResults);
+  onLanguageChange(showResults);
   clearButton.addEventListener('click', () => {
     input.value = '';
     showResults();

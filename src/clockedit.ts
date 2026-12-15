@@ -7,6 +7,7 @@
 import type { FoldHost, FoldHostProvider } from './barfold';
 import type { ScreenRect } from './grid';
 import { leave } from './leave';
+import { uiText } from './i18n';
 import { CLOCK_CHOICES, formatClock } from './mcu/clock';
 
 const NOTE =
@@ -31,7 +32,7 @@ export class ClockEditor {
     const el = document.createElement('div');
     el.className = 'value-editor clock-editor';
     const label = document.createElement('label');
-    label.textContent = 'Clock';
+    uiText(label, 'Clock');
     const select = document.createElement('select');
     for (const hz of CLOCK_CHOICES) {
       const option = document.createElement('option');
@@ -48,7 +49,7 @@ export class ClockEditor {
     label.append(select);
     const note = document.createElement('div');
     note.className = 'clock-note';
-    note.textContent = NOTE;
+    uiText(note, NOTE);
     el.append(label, note);
     el.addEventListener('keydown', (e) => {
       e.stopPropagation();

@@ -1,11 +1,47 @@
 [
   {
+    "name": "77F1R0K-RC",
+    "hint": "Bourns axial choke · 1 µH · 0.17 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.000001,
+      "dcr": 0.17
+    }
+  },
+  {
+    "name": "77F2R2K-RC",
+    "hint": "Bourns axial choke · 2.2 µH · 0.24 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.0000022,
+      "dcr": 0.24
+    }
+  },
+  {
+    "name": "77F4R7K-RC",
+    "hint": "Bourns axial choke · 4.7 µH · 0.4 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.0000047,
+      "dcr": 0.4
+    }
+  },
+  {
     "name": "77F100K-RC",
     "hint": "Bourns axial choke · 10 µH · 0.65 Ω max DCR",
     "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
     "settings": {
       "value": 0.00001,
       "dcr": 0.65
+    }
+  },
+  {
+    "name": "77F150K-RC",
+    "hint": "Bourns axial choke · 15 µH · 0.75 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.000015,
+      "dcr": 0.75
     }
   },
   {
@@ -18,12 +54,30 @@
     }
   },
   {
+    "name": "77F330J-RC",
+    "hint": "Bourns axial choke · 33 µH · 1.1 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.000033,
+      "dcr": 1.1
+    }
+  },
+  {
     "name": "77F470J-RC",
     "hint": "Bourns axial choke · 47 µH · 1.3 Ω max DCR",
     "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
     "settings": {
       "value": 0.000047,
       "dcr": 1.3
+    }
+  },
+  {
+    "name": "77F680J-RC",
+    "hint": "Bourns axial choke · 68 µH · 1.8 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.000068,
+      "dcr": 1.8
     }
   },
   {
@@ -36,12 +90,30 @@
     }
   },
   {
+    "name": "77F151J-RC",
+    "hint": "Bourns axial choke · 150 µH · 4 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.00015,
+      "dcr": 4
+    }
+  },
+  {
     "name": "77F221J-RC",
     "hint": "Bourns axial choke · 220 µH · 5 Ω max DCR",
     "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
     "settings": {
       "value": 0.00022,
       "dcr": 5
+    }
+  },
+  {
+    "name": "77F331J-RC",
+    "hint": "Bourns axial choke · 330 µH · 6.5 Ω max DCR",
+    "datasheet": "https://www.bourns.com/data/global/pdfs/77F_series.pdf",
+    "settings": {
+      "value": 0.00033,
+      "dcr": 6.5
     }
   },
   {
@@ -60,6 +132,60 @@
     "settings": {
       "value": 0.001,
       "dcr": 20
+    }
+  },
+  {
+    "name": "RLB1314-100ML",
+    "hint": "Bourns radial drum · 10 µH · 0.015 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.00001,
+      "dcr": 0.015
+    }
+  },
+  {
+    "name": "RLB1314-470KL",
+    "hint": "Bourns radial drum · 47 µH · 0.056 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.000047,
+      "dcr": 0.056
+    }
+  },
+  {
+    "name": "RLB1314-101KL",
+    "hint": "Bourns radial drum · 100 µH · 0.12 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.0001,
+      "dcr": 0.12
+    }
+  },
+  {
+    "name": "RLB1314-471KL",
+    "hint": "Bourns radial drum · 470 µH · 0.51 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.00047,
+      "dcr": 0.51
+    }
+  },
+  {
+    "name": "RLB1314-102KL",
+    "hint": "Bourns radial drum · 1 mH · 1.3 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.001,
+      "dcr": 1.3
+    }
+  },
+  {
+    "name": "RLB1314-103KL",
+    "hint": "Bourns radial drum · 10 mH · 12 Ω max DCR",
+    "datasheet": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf",
+    "settings": {
+      "value": 0.01,
+      "dcr": 12
     }
   }
 ]

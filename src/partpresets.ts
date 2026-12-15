@@ -14,6 +14,21 @@ export interface PartPreset {
   name: string;
   hint: string;
   settings: Partial<Record<PresetSetting, number>>;
+  /**
+   * Leg order of the real part, left to right seen from the front ("EBC"):
+   * the part's own drawn order or its reverse (a mirror). Absent: as drawn.
+   */
+  pinout?: string;
+}
+
+/** The legs of a part as one string, left to right as drawn ("CBE"). */
+export function drawnPinout(type: PartType): string {
+  return [...type.pins].sort((a, b) => a.x - b.x).map((pin) => pin.id.toUpperCase()).join('');
+}
+
+/** True when the preset's leg order is the drawn one reversed, so the part is placed mirrored. */
+export function presetMirrored(type: PartType, preset: Pick<PartPreset, 'pinout'>): boolean {
+  return preset.pinout !== undefined && preset.pinout !== drawnPinout(type);
 }
 
 export function isPartPresetName(value: string): boolean {
@@ -52,9 +67,18 @@ export function readPartCatalog(data: unknown, type: PartType): PartPreset[] {
         || (options && !options.includes(value))) throw new Error(`Invalid ${key} setting for ${item.name}`);
       settings[key] = value;
     }
+    let pinout: string | undefined;
+    if (item.pinout !== undefined) {
+      const drawn = drawnPinout(type);
+      if (typeof item.pinout !== 'string' || !type.mirrorable
+        || (item.pinout !== drawn && item.pinout !== [...drawn].reverse().join(''))) {
+        throw new Error(`Invalid pinout for ${item.name}`);
+      }
+      pinout = item.pinout;
+    }
     const error = type.validateSettings?.({ ...type.defaults, ...settings });
     if (error) throw new Error(`Invalid settings for ${item.name}: ${error}`);
-    return { name: item.name, hint: item.hint, settings };
+    return { name: item.name, hint: item.hint, settings, ...(pinout ? { pinout } : {}) };
   });
 }
 

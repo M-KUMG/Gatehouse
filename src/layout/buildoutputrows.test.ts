@@ -84,7 +84,7 @@ describe('the compiler row', () => {
 
   it('offers the download with its size', () => {
     const note = compilerNote({ status: 'needs-download', downloadBytes: 6 * 1024 * 1024, packs: ['compiler'] });
-    expect(note).toMatchObject({ kind: 'download', button: 'Download compiler now (6.0 MB)' });
+    expect(note).toMatchObject({ kind: 'download', downloadBytes: 6 * 1024 * 1024 });
   });
 
   it('says in plain words when the files are not served, with the development hint', () => {

@@ -10,6 +10,16 @@
     }
   },
   {
+    "name": "B57560G1212F000",
+    "hint": "TDK glass NTC · 2.056 kΩ at 25 °C · B25/85 3545 K",
+    "datasheet": "https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_Glass_enc_sensors_G1560.pdf",
+    "settings": {
+      "thermistorOhms": 2056,
+      "thermistorBeta": 3545,
+      "ratedWatts": 0.05
+    }
+  },
+  {
     "name": "B57560G1502F000",
     "hint": "TDK glass NTC · 5 kΩ at 25 °C · B25/85 3483 K",
     "datasheet": "https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_Glass_enc_sensors_G1560.pdf",
@@ -67,6 +77,96 @@
       "thermistorOhms": 100000,
       "thermistorBeta": 4072,
       "ratedWatts": 0.05
+    }
+  },
+  {
+    "name": "B57560G1234F000",
+    "hint": "TDK glass NTC · 230 kΩ at 25 °C · B25/85 4257 K",
+    "datasheet": "https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_Glass_enc_sensors_G1560.pdf",
+    "settings": {
+      "thermistorOhms": 230000,
+      "thermistorBeta": 4257,
+      "ratedWatts": 0.05
+    }
+  },
+  {
+    "name": "NTCLE100E3102JB0",
+    "hint": "Vishay leaded NTC · 1 kΩ at 25 °C · B25/85 3528 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 1000,
+      "thermistorBeta": 3528,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3222JB0",
+    "hint": "Vishay leaded NTC · 2.2 kΩ at 25 °C · B25/85 3977 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 2200,
+      "thermistorBeta": 3977,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3472JB0",
+    "hint": "Vishay leaded NTC · 4.7 kΩ at 25 °C · B25/85 3977 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 4700,
+      "thermistorBeta": 3977,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3103JB0",
+    "hint": "Vishay leaded NTC · 10 kΩ at 25 °C · B25/85 3977 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 10000,
+      "thermistorBeta": 3977,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3223JB0",
+    "hint": "Vishay leaded NTC · 22 kΩ at 25 °C · B25/85 3740 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 22000,
+      "thermistorBeta": 3740,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3473JB0",
+    "hint": "Vishay leaded NTC · 47 kΩ at 25 °C · B25/85 4090 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 47000,
+      "thermistorBeta": 4090,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3104JB0",
+    "hint": "Vishay leaded NTC · 100 kΩ at 25 °C · B25/85 4190 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 100000,
+      "thermistorBeta": 4190,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "NTCLE100E3474JB0",
+    "hint": "Vishay leaded NTC · 470 kΩ at 25 °C · B25/85 4570 K",
+    "datasheet": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "settings": {
+      "thermistorOhms": 470000,
+      "thermistorBeta": 4570,
+      "ratedWatts": 0.5
     }
   }
 ]

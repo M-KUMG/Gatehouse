@@ -17,6 +17,7 @@
 // wait and arrive when it runs again). Keys typed in it stay in it (no grid
 // or project shortcuts), like the File explorer's rename field.
 
+import { t, uiAttribute, uiText } from '../i18n';
 import './serialconsole.css';
 import { boardsInOrder } from '../boardcontrols';
 import type { BoardEmulator } from '../mcu/board';
@@ -85,30 +86,30 @@ export class SerialConsole {
     const bar = document.createElement('div');
     bar.className = 'serial-bar';
     this.boardSelect.className = 'serial-select';
-    this.boardSelect.title = 'Board whose serial output is shown';
-    this.boardSelect.setAttribute('aria-label', 'Board');
+    uiAttribute(this.boardSelect, 'title', 'Board whose serial output is shown');
+    uiAttribute(this.boardSelect, 'aria-label', 'Board');
     this.portSelect.className = 'serial-select';
-    this.portSelect.title = 'Serial port of the board';
-    this.portSelect.setAttribute('aria-label', 'Serial port');
+    uiAttribute(this.portSelect, 'title', 'Serial port of the board');
+    uiAttribute(this.portSelect, 'aria-label', 'Serial port');
     this.baud.className = 'serial-baud';
     const spacer = document.createElement('span');
     spacer.className = 'serial-spacer';
     this.clearButton.type = 'button';
     this.clearButton.className = 'serial-button';
-    this.clearButton.textContent = 'Clear';
-    this.clearButton.title = 'Clear the output of this board and port';
+    uiText(this.clearButton, 'Clear');
+    uiAttribute(this.clearButton, 'title', 'Clear the output of this board and port');
     bar.append(label('Board', this.boardSelect), label('Port', this.portSelect), this.baud, spacer, this.clearButton);
 
     const body = document.createElement('div');
     body.className = 'serial-body';
     this.output.className = 'serial-output';
     this.output.tabIndex = 0; // focusable, so key presses aim here and not at the grid
-    this.output.setAttribute('aria-label', 'Serial output');
+    uiAttribute(this.output, 'aria-label', 'Serial output');
     this.hint.className = 'serial-hint';
     this.followButton.type = 'button';
     this.followButton.className = 'serial-follow';
-    this.followButton.textContent = '↓ Scroll to bottom';
-    this.followButton.title = 'Jump to the newest output and keep following it';
+    uiText(this.followButton, '↓ Scroll to bottom');
+    uiAttribute(this.followButton, 'title', 'Jump to the newest output and keep following it');
     this.followButton.hidden = true;
     body.append(this.output, this.hint, this.followButton);
 
@@ -118,15 +119,19 @@ export class SerialConsole {
     this.input.className = 'serial-input';
     this.input.spellcheck = false;
     this.input.autocomplete = 'off';
-    this.input.setAttribute('aria-label', 'Text to send');
+    uiAttribute(this.input, 'aria-label', 'Text to send');
     this.endingSelect.className = 'serial-select';
-    this.endingSelect.title = 'Added after the text when it is sent';
-    this.endingSelect.setAttribute('aria-label', 'Line ending');
-    this.endingSelect.append(...LINE_ENDINGS.map((l) => option(l.id, l.name)));
+    uiAttribute(this.endingSelect, 'title', 'Added after the text when it is sent');
+    uiAttribute(this.endingSelect, 'aria-label', 'Line ending');
+    this.endingSelect.append(...LINE_ENDINGS.map((l) => {
+      const item = option(l.id, '');
+      uiText(item, l.name);
+      return item;
+    }));
     this.endingSelect.value = this.ending;
     this.sendButton.type = 'button';
     this.sendButton.className = 'serial-button';
-    this.sendButton.textContent = 'Send';
+    uiText(this.sendButton, 'Send');
     send.append(this.input, this.endingSelect, this.sendButton);
     el.append(bar, body, send);
 
@@ -212,7 +217,8 @@ export class SerialConsole {
       else if (!rt?.running) hint = 'Board stopped. Press Run.';
       else hint = 'Waiting for serial output…';
     }
-    if (this.hint.textContent !== hint) this.hint.textContent = hint;
+    const displayHint = t(hint);
+    if (this.hint.textContent !== displayHint) this.hint.textContent = displayHint;
     this.hint.hidden = hint === '';
     this.clearButton.disabled = empty;
     this.followButton.hidden = this.follow || empty;
@@ -225,8 +231,10 @@ export class SerialConsole {
     const { enabled, hint } = serialInputState({ board: board !== null, port: port !== null, status });
     if (this.input.disabled === enabled) this.input.disabled = !enabled;
     if (this.sendButton.disabled === enabled) this.sendButton.disabled = !enabled;
-    if (this.input.placeholder !== hint) this.input.placeholder = hint;
-    if (this.sendButton.title !== hint) this.sendButton.title = hint;
+    if (this.input.placeholder !== t(hint)) {
+      uiAttribute(this.input, 'placeholder', hint);
+      uiAttribute(this.sendButton, 'title', hint);
+    }
   }
 
   /** Send the typed line to the shown board and port; the field is emptied once the board took it. */
@@ -257,8 +265,8 @@ export class SerialConsole {
       this.boardOptions = signature;
       sel.replaceChildren(option(AUTO, ''), ...items.map(([v, t]) => option(v, t)));
     }
-    const autoText = boards.length === 0 ? 'No board in the project' : this.boardChoice === AUTO && part
-      ? `Auto: selected board (${boardLabelWithId(part)})` : 'Auto: selected board';
+    const autoText = boards.length === 0 ? t('No board in the project') : this.boardChoice === AUTO && part
+      ? t('Auto: selected board ({board})', { board: boardLabelWithId(part) }) : t('Auto: selected board');
     const auto = sel.options[0];
     if (auto.textContent !== autoText) auto.textContent = autoText;
     if (sel.value !== this.boardChoice) sel.value = this.boardChoice;
@@ -281,7 +289,7 @@ export class SerialConsole {
     const text = actual ? `${nominalBaud(actual)} baud` : '';
     if (this.baud.textContent !== text) {
       this.baud.textContent = text;
-      this.baud.title = actual ? `Set by the program: ${actual} baud from the baud-rate register` : '';
+      uiAttribute(this.baud, 'title', actual ? 'Set by the program: {baud} baud from the baud-rate register' : '', { baud: actual ?? 0 });
     }
   }
 
@@ -366,7 +374,7 @@ function label(text: string, control: HTMLElement): HTMLLabelElement {
   const l = document.createElement('label');
   l.className = 'serial-field';
   const span = document.createElement('span');
-  span.textContent = text;
+  uiText(span, text);
   l.append(span, control);
   return l;
 }

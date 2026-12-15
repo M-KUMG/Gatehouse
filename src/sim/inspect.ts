@@ -365,7 +365,7 @@ function igbt(model: ModelOf<'igbt'>, r: PartResult, node: (pin: string) => numb
     watts('p', 'Pd', r.power),
     amps('imos', 'Imos (MOSFET)', imos), amps('ibjt', n ? 'Ibjt (PNP)' : 'Ibjt (NPN)', ic - imos),
     text('region', 'Region', Number.isNaN(vbase) ? 'unknown' : igbtRegion(vge, vbase, vth)),
-    text('state', 'State', igbtStress(vce, ic, vge).short),
+    text('state', 'State', igbtStress(vce, ic, vge, model.ratings).short),
   ];
 }
 

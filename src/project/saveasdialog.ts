@@ -3,6 +3,7 @@
 // resolves with the folder the project will be written to (the folder does not
 // exist yet unless the name is one that does), or null when cancelled.
 
+import { uiText } from '../i18n';
 import { leave } from '../leave';
 import { folderNameProblem, previewPath } from './foldername';
 import type { FolderHost, PickedFolder } from './folderhost';
@@ -22,10 +23,10 @@ export async function askSaveLocation(host: FolderHost, suggestedName: string): 
     box.noValidate = true;
 
     const h = document.createElement('h3');
-    h.textContent = 'Save project';
+    uiText(h, 'Save project');
 
     const nameLabel = document.createElement('label');
-    nameLabel.textContent = 'Name';
+    uiText(nameLabel, 'Name');
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.spellcheck = false;
@@ -34,7 +35,7 @@ export async function askSaveLocation(host: FolderHost, suggestedName: string): 
     nameLabel.append(nameInput);
 
     const placeLabel = document.createElement('label');
-    placeLabel.textContent = 'Location';
+    uiText(placeLabel, 'Location');
     const place = document.createElement('div');
     place.className = 'save-place';
     const placeText = document.createElement('input');
@@ -44,7 +45,7 @@ export async function askSaveLocation(host: FolderHost, suggestedName: string): 
     const browse = document.createElement('button');
     browse.type = 'button';
     browse.className = 'dialog-button';
-    browse.textContent = 'Browse…';
+    uiText(browse, 'Browse…');
     place.append(placeText, browse);
     placeLabel.append(place);
 
@@ -56,11 +57,11 @@ export async function askSaveLocation(host: FolderHost, suggestedName: string): 
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.className = 'dialog-button';
-    cancel.textContent = 'Cancel';
+    uiText(cancel, 'Cancel');
     const save = document.createElement('button');
     save.type = 'submit';
     save.className = 'dialog-button primary';
-    save.textContent = 'Save';
+    uiText(save, 'Save');
     row.append(cancel, save);
     box.append(h, nameLabel, placeLabel, note, row);
     backdrop.append(box);
@@ -72,7 +73,7 @@ export async function askSaveLocation(host: FolderHost, suggestedName: string): 
       const problem = folderNameProblem(nameInput.value);
       nameInput.classList.toggle('invalid', problem !== null && nameInput.value !== '');
       note.classList.toggle('error', problem !== null && nameInput.value !== '');
-      note.textContent = problem !== null ? problem : `The project goes in ${previewPath(parent, nameInput.value)}`;
+      uiText(note, problem ?? 'The project goes in {path}', { path: previewPath(parent, nameInput.value) });
       save.disabled = problem !== null || busy;
     };
     const finish = (value: PickedFolder | null): void => {

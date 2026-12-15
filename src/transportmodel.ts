@@ -4,6 +4,7 @@
 // agree. UI-only (not saved with the project, not an undo step).
 
 import type { BoardRunStatus } from './mcu/runtime';
+import { t } from './i18n';
 
 export type TransportState = 'stopped' | 'running' | 'paused';
 
@@ -84,11 +85,11 @@ export function transportView(i: TransportViewInputs): TransportView {
     : i.state === 'paused'
       ? 'Continue the simulation (Space)'
       : 'Start the simulation: run every board and the circuit clock (Space)';
-  let timeTitle = 'Simulated time';
-  if (running && !i.timeRunning) timeTitle += '\nNothing in this circuit changes over time (no capacitor, inductor or running board), so the clock stands still';
-  else if (!running && i.hasReactiveParts && i.time === 0) timeTitle += '\nCapacitors and inductors show their settled (DC) values until Start; Start begins with them empty';
+  let timeTitle = t('Simulated time');
+  if (running && !i.timeRunning) timeTitle += '\n' + t('Nothing in this circuit changes over time (no capacitor, inductor or running board), so the clock stands still');
+  else if (!running && i.hasReactiveParts && i.time === 0) timeTitle += '\n' + t('Capacitors and inductors show their settled (DC) values until Start; Start begins with them empty');
   const behind = running && i.timeRunning && i.achieved > 0 && i.achieved < i.speed * BEHIND_RATIO ? speedLabel(Number(i.achieved.toFixed(2)) || 0.01) : null;
-  if (behind) timeTitle += `\nRunning at ${behind} of the asked ${speedLabel(i.speed)}: the computer cannot keep up`;
+  if (behind) timeTitle += '\n' + t('Running at {actual} of the asked {target}: the computer cannot keep up', { actual: behind, target: speedLabel(i.speed) });
   return {
     icon: running ? 'pause' : 'run',
     toggleTitle,

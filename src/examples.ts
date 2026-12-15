@@ -512,7 +512,7 @@ export const EXAMPLES: readonly Example[] = [
   },
   {
     name: 'Uno blink',
-    hint: 'Arduino Uno with the Blink program: pin 13 → 220 Ω → LED → GND. Select the board and press Run.',
+    hint: 'Uno with the Blink program: pin 13 → 220 Ω → LED → GND. Select the board and press Run.',
     state: {
       version: 4,
       parts: [

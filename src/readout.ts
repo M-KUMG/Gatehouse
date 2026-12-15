@@ -2,8 +2,10 @@
 // pin or wire.
 
 import { formatSI } from './format';
+import { t } from './i18n';
 import type { JunctionRef, PlacedPart, Wire } from './model';
-import { getPart, partWarning, placedPartName } from './parts';
+import { getPart, partWarning } from './parts';
+import { displayPartName } from './partlabel';
 import type { Pin } from './pins';
 import type { Simulation } from './simulation';
 
@@ -20,9 +22,9 @@ export function describePart(part: PlacedPart, sim: Simulation): ReadoutText | n
   const facts: string[] = [];
   const value = type.value ? state[type.value.key ?? 'value'] : undefined;
   if (type.value && value !== undefined) facts.push(formatSI(value, type.value.unit));
-  if (type.control === 'knob') facts.push(`wiper ${Math.round((state.position ?? 0.5) * 100)} %`);
-  if (type.control === 'toggle' || type.control === 'momentary') facts.push(state.closed ? 'closed' : 'open');
-  const text: ReadoutText = { title: [placedPartName(type, state), ...facts].join(' · '), lines: [] };
+  if (type.control === 'knob') facts.push(t('wiper {value} %', { value: Math.round((state.position ?? 0.5) * 100) }));
+  if (type.control === 'toggle' || type.control === 'momentary') facts.push(t(state.closed ? 'closed' : 'open'));
+  const text: ReadoutText = { title: [displayPartName(type, state), ...facts].join(' · '), lines: [] };
 
   if (state.burned) {
     text.warning = `Burned out by ${state.burnedBy ?? 'too much current'}. Click it to replace it.`;
@@ -51,21 +53,21 @@ export function describePart(part: PlacedPart, sim: Simulation): ReadoutText | n
 export function describePin(pin: Pin, sim: Simulation): ReadoutText {
   const volts = sim.pinVoltage(pin.ref);
   return {
-    title: `${getPart(pin.part.typeId)?.name ?? 'Part'} · pin ${pin.def.name}`,
+    title: t('{part} · pin {pin}', { part: t(getPart(pin.part.typeId)?.name ?? 'Part'), pin: t(pin.def.name) }),
     lines: volts === undefined ? [] : [formatSI(volts, 'V')],
   };
 }
 
 export function describeJunction(end: JunctionRef, sim: Simulation): ReadoutText {
   const volts = sim.pinVoltage(end);
-  return { title: 'Wire junction', lines: volts === undefined ? [] : [formatSI(volts, 'V')] };
+  return { title: t('Wire junction'), lines: volts === undefined ? [] : [formatSI(volts, 'V')] };
 }
 
 export function describeWire(wire: Wire, sim: Simulation): ReadoutText {
   const volts = sim.pinVoltage(wire.from);
   const amps = Math.abs(sim.wireCurrent(wire.id));
   const lines = volts === undefined ? [] : [amps > 0 ? `${formatSI(volts, 'V')} · ${formatSI(amps, 'A')}` : formatSI(volts, 'V')];
-  return { title: 'Wire', lines };
+  return { title: t('Wire'), lines };
 }
 
 export class Readout {

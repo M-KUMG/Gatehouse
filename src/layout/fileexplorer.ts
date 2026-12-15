@@ -44,6 +44,7 @@
 // folder under the pointer; the Import button does the same into the
 // selected folder (or the file's folder, or the active board's folder).
 
+import { uiAttribute, uiText } from '../i18n';
 import './fileexplorer.css';
 import {
   createBoardFile, createBoardFolder, deleteBoardPath, listBoardFiles, listBoards, renameBoard, renameBoardPath, type BoardInfo,
@@ -78,7 +79,7 @@ export interface ExplorerHost {
 }
 
 const INDENT = 12;
-const NO_BOARD = 'add an Arduino board to the grid first';
+const NO_BOARD = 'add a board to the grid first';
 
 interface EditBase {
   value: string;
@@ -149,7 +150,7 @@ export class FileExplorer {
     this.tree.className = 'fx-tree';
     this.tree.tabIndex = 0; // focusable, so key presses aim here and not at the grid
     this.tree.setAttribute('role', 'tree');
-    this.tree.setAttribute('aria-label', 'Project files');
+    uiAttribute(this.tree, 'aria-label', 'Project files');
     body.append(this.tree);
     el.append(toolbar, body);
 
@@ -358,7 +359,7 @@ export class FileExplorer {
     const d = document.createElement('div');
     d.className = 'fx-note';
     d.style.paddingLeft = `${4 + depth * INDENT + 20}px`;
-    d.textContent = 'Add an Arduino board to the grid to get a folder here';
+    uiText(d, 'Add a board to the grid to get a folder here');
     return d;
   }
 
@@ -370,11 +371,13 @@ export class FileExplorer {
     input.spellcheck = false;
     input.autocomplete = 'off';
     const boardRename = edit.mode === 'rename' && edit.path === '';
-    input.setAttribute('aria-label', boardRename ? 'Board name' : edit.mode === 'rename' ? 'New name' : edit.folder ? 'Folder name' : 'File name');
-    if (edit.mode === 'new') input.placeholder = edit.folder ? 'Folder name' : 'File name (lib/led.h makes the folder too)';
+    uiAttribute(input, 'aria-label', boardRename ? 'Board name' : edit.mode === 'rename' ? 'New name' : edit.folder ? 'Folder name' : 'File name');
+    if (edit.mode === 'new') uiAttribute(input, 'placeholder', edit.folder ? 'Folder name' : 'File name (lib/led.h makes the folder too)');
     if (boardRename) {
-      input.placeholder = this.boards.find((b) => b.boardId === edit.boardId)?.defaultLabel ?? 'Board name';
-      input.title = `Display name only: the folder "${edit.boardId}" keeps its name. Empty restores the default name.`;
+      const board = this.boards.find((b) => b.boardId === edit.boardId);
+      if (board) input.placeholder = board.defaultLabel;
+      else uiAttribute(input, 'placeholder', 'Board name');
+      uiAttribute(input, 'title', 'Display name only: the folder "{folder}" keeps its name. Empty restores the default name.', { folder: edit.boardId });
     }
     input.addEventListener('input', () => {
       edit.value = input.value;
@@ -748,8 +751,8 @@ function toolButton(icon: IconName, title: string): HTMLButtonElement {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'fx-button';
-  b.title = title;
-  b.setAttribute('aria-label', title);
+  uiAttribute(b, 'title', title);
+  uiAttribute(b, 'aria-label', title);
   b.innerHTML = ICONS[icon];
   return b;
 }

@@ -9,6 +9,24 @@
     }
   },
   {
+    "name": "5007",
+    "hint": "OSRAM R5W · 12 V, 5 W",
+    "datasheet": "https://osram.co.uk/ecat/gb/en/GPS01_1057060/PP_EUROPE_UK_eCat/ZMP_1285783",
+    "settings": {
+      "value": 5,
+      "volts": 12
+    }
+  },
+  {
+    "name": "6418",
+    "hint": "OSRAM C5W festoon · 12 V, 5 W",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0345/0689/files/6418_ORIGINAL_FESTOON_C5W.pdf",
+    "settings": {
+      "value": 5,
+      "volts": 12
+    }
+  },
+  {
     "name": "7506",
     "hint": "OSRAM P21W · 12 V, 21 W",
     "datasheet": "https://www.osram.com/ecat/Lamps%20with%20metal%20bases-Signal%20lamps-Car%20lighting-Automotive/in/en/GPS01_1057060/ZMP_1285824/",
@@ -18,12 +36,21 @@
     }
   },
   {
-    "name": "64150",
-    "hint": "OSRAM H1 · 12 V, 55 W",
-    "datasheet": "https://www.osram.com/appsj/pdc/pdf.do?cid=GPS01_1057023&lid=EN&mpid=ZMP_61208&vid=PP_EUROPE_UK_eCat",
+    "name": "7511",
+    "hint": "OSRAM P21W truck lamp · 24 V, 21 W",
+    "datasheet": "https://cdn.shopify.com/s/files/1/2241/3179/files/0900766b800332_osram_7511.pdf",
     "settings": {
-      "value": 55,
-      "volts": 12
+      "value": 21,
+      "volts": 24
+    }
+  },
+  {
+    "name": "4008321419385",
+    "hint": "LEDVANCE Classic A frosted E27 · 230 V, 25 W",
+    "datasheet": "https://www.ledvance.com/en-asia/home-lighting/products/incandescent-lamps/incandescent-lamps--classic-bulb-shapes/incandescent-lamps--classic-bulb-shape-c7523",
+    "settings": {
+      "value": 25,
+      "volts": 230
     }
   },
   {
@@ -36,11 +63,38 @@
     }
   },
   {
+    "name": "64150",
+    "hint": "OSRAM H1 · 12 V, 55 W",
+    "datasheet": "https://www.osram.com/appsj/pdc/pdf.do?cid=GPS01_1057023&lid=EN&mpid=ZMP_61208&vid=PP_EUROPE_UK_eCat",
+    "settings": {
+      "value": 55,
+      "volts": 12
+    }
+  },
+  {
+    "name": "64210",
+    "hint": "OSRAM H7 · 12 V, 55 W",
+    "datasheet": "https://www.osram.com/appsj/pdc/pdf.do?cid=GPS01_1057023&vid=PP_EUROPE_Europe_eCat&lid=EN&mpid=ZMP_61232",
+    "settings": {
+      "value": 55,
+      "volts": 12
+    }
+  },
+  {
     "name": "4008321419552",
     "hint": "LEDVANCE Classic A frosted E27 · 230 V, 60 W",
     "datasheet": "https://www.ledvance.com/en-asia/home-lighting/products/incandescent-lamps/incandescent-lamps--classic-bulb-shapes/incandescent-lamps--classic-bulb-shape-c7523",
     "settings": {
       "value": 60,
+      "volts": 230
+    }
+  },
+  {
+    "name": "4008321419682",
+    "hint": "LEDVANCE Classic A frosted E27 · 230 V, 75 W",
+    "datasheet": "https://www.ledvance.com/en-asia/home-lighting/products/incandescent-lamps/incandescent-lamps--classic-bulb-shapes/incandescent-lamps--classic-bulb-shape-c7523",
+    "settings": {
+      "value": 75,
       "volts": 230
     }
   }

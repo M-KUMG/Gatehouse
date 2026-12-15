@@ -3,6 +3,7 @@
 // flip, duplicate, delete, and for one selected board Run / Pause, Build, Reset,
 // the Serial console and Rename. Also the zoom controls and small readouts.
 
+import { uiAttribute } from './i18n';
 import type { BoardToolbar, ToolbarButtons } from './boardcontrols';
 import './partbar.css';
 import type { FoldHost } from './barfold';
@@ -70,6 +71,9 @@ export class Toolbar {
   private readonly foldBody = document.createElement('div');
   private foldContent: HTMLElement | null = null;
   private foldTimer = 0;
+  private chipTimer = 0;
+  /** While the chip glides: the width it is heading for (the row is measured as if it were already there). */
+  private chipGoal: number | null = null;
   private chipWasOpen = false;
   /** The bar's left edge while an editor is unfolded, else null. */
   /** While an editor is unfolded: the bar's left edge, as an offset from the selection's right edge (null when closed). */
@@ -129,7 +133,7 @@ export class Toolbar {
     this.renameButton = button('Rename board (display name only)', ICONS.rename, actions.rename);
     this.clockButton.type = 'button';
     this.clockButton.className = 'tool-button tool-text-button';
-    this.clockButton.title = 'Emulated clock of this board';
+    uiAttribute(this.clockButton, 'title', 'Emulated clock of this board');
     this.clockButton.addEventListener('click', actions.clock);
     this.boardGroup.className = 'tool-group';
     this.boardGroup.append(this.runButton, this.buildButton, this.resetButton, this.consoleButton, this.renameButton, this.clockButton);
@@ -156,7 +160,7 @@ export class Toolbar {
   /** Show the toolbar beside a viewport rectangle, or hide it with null. */
   show(target: ScreenRect | null, buttons: ToolbarButtons = NO_BUTTONS, label: SelectionLabel | null = null, clock = ''): void {
     const el = this.el;
-    this.showChip(label, buttons.edit);
+    if (this.showChip(label, buttons.edit) && this.foldContent !== null) this.refitFold();
     if (this.clockButton.textContent !== clock) this.clockButton.textContent = clock;
     for (const name of SIMPLE_BUTTONS) {
       this.buttons[name].style.display = buttons[name] ? '' : 'none';
@@ -213,11 +217,38 @@ export class Toolbar {
     if (!this.fold.classList.contains('open')) this.el.style.width = `${this.el.offsetWidth}px`;
     this.foldBody.replaceChildren(content);
     this.foldContent = content;
-    const closed = this.row.offsetWidth + 8; // padding and border of the bar
     void this.el.offsetWidth;
-    this.el.style.width = `${Math.max(closed, FOLD_WIDTH)}px`;
+    this.el.style.width = `${this.foldWidth()}px`;
     this.fold.inert = false;
     this.fold.classList.add('open');
+  }
+
+  /** The bar's width with an editor open: its row (plus padding and border), never narrower than FOLD_WIDTH. */
+  private foldWidth(): number {
+    const gliding = this.chipGoal === null ? 0 : this.chipGoal - this.chip.offsetWidth;
+    return Math.max(this.row.offsetWidth + gliding + 8, FOLD_WIDTH);
+  }
+
+  /** The chip slides from its old width to the new one (a long name is clipped), so the buttons next to it glide with the bar. */
+  private glideChip(from: number): void {
+    const chip = this.chip;
+    chip.style.width = '';
+    const to = chip.offsetWidth;
+    if (to === from) return;
+    chip.style.width = `${from}px`;
+    void chip.offsetWidth;
+    chip.style.width = `${to}px`;
+    this.chipGoal = to;
+    window.clearTimeout(this.chipTimer);
+    this.chipTimer = window.setTimeout(() => { chip.style.width = ''; this.chipGoal = null; }, FOLD_MS);
+  }
+
+  /** The row changed size (another part number): the bar follows it, the wall next to the part stays, the other one moves. */
+  private refitFold(): void {
+    const next = this.foldWidth();
+    const old = parseFloat(this.el.style.width) || 0;
+    if (next === old) return;
+    this.el.style.width = `${next}px`;
   }
 
   private hideFold(content: HTMLElement): void {
@@ -237,14 +268,19 @@ export class Toolbar {
   }
 
   /** The name chip: what is selected and its value; a click edits the value when the part has one. Touched only when it changes. */
-  private showChip(label: SelectionLabel | null, editable: boolean): void {
+  private showChip(label: SelectionLabel | null, editable: boolean): boolean {
     this.chip.style.display = label ? '' : 'none';
-    if (!label) return;
-    if (this.chipTitle.textContent !== label.title) this.chipTitle.textContent = label.title;
-    if (this.chipValue.textContent !== label.value) this.chipValue.textContent = label.value;
+    if (!label) return false;
+    let changed = false;
+    const changing = this.chipTitle.textContent !== label.title || this.chipValue.textContent !== label.value;
+    const oldWidth = changing && this.foldContent !== null ? this.chip.offsetWidth : 0;
+    if (this.chipTitle.textContent !== label.title) { this.chipTitle.textContent = label.title; changed = true; }
+    if (this.chipValue.textContent !== label.value) { this.chipValue.textContent = label.value; changed = true; }
+    if (oldWidth) this.glideChip(oldWidth);
     this.chipValue.style.display = label.value ? '' : 'none';
     this.chip.classList.toggle('editable', editable);
-    this.chip.title = editable ? 'Edit the value (or double-click the part)' : label.title;
+    uiAttribute(this.chip, 'title', editable ? 'Edit the value (or double-click the part)' : '{name}', { name: label.title });
+    return changed;
   }
 
   /** The toolbar's viewport rectangle while it is shown, else null (popups open next to it). */
@@ -266,17 +302,17 @@ export class Toolbar {
       this.runIcon = run.icon;
       this.runButton.innerHTML = run.icon === 'pause' ? ICONS.pause : ICONS.run;
     }
-    this.runButton.title = run.title;
-    this.runButton.setAttribute('aria-label', run.title.split('\n')[0]);
+    uiAttribute(this.runButton, 'title', run.title);
+    uiAttribute(this.runButton, 'aria-label', run.title.split('\n')[0]);
     this.runButton.disabled = run.disabled;
     this.runButton.classList.toggle('has-error', run.error);
-    this.buildButton.title = board.build.title;
-    this.buildButton.setAttribute('aria-label', board.build.title);
+    uiAttribute(this.buildButton, 'title', board.build.title);
+    uiAttribute(this.buildButton, 'aria-label', board.build.title);
     this.buildButton.disabled = board.build.disabled;
     this.buildButton.classList.toggle('has-error', board.build.error);
     for (const [b, view] of [[this.resetButton, board.reset], [this.consoleButton, board.console], [this.renameButton, board.rename]] as const) {
-      b.title = view.title;
-      b.setAttribute('aria-label', view.title);
+      uiAttribute(b, 'title', view.title);
+      uiAttribute(b, 'aria-label', view.title);
       b.disabled = view.disabled;
     }
   }
@@ -297,8 +333,8 @@ function button(title: string, icon: string, onClick: () => void, extraClass?: s
   const b = document.createElement('button');
   b.type = 'button';
   b.className = extraClass ? `tool-button ${extraClass}` : 'tool-button';
-  b.title = title;
-  b.setAttribute('aria-label', title);
+  uiAttribute(b, 'title', title);
+  uiAttribute(b, 'aria-label', title);
   b.innerHTML = icon;
   b.addEventListener('click', onClick);
   return b;
@@ -333,14 +369,14 @@ export function createZoomControls(parent: HTMLElement, actions: ZoomActions): (
   group.className = 'zoom-controls';
   attachDrop(group, '.zoom-button, .zoom-readout');
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', 'Zoom');
+  uiAttribute(group, 'aria-label', 'Zoom');
 
   const zoomButton = (title: string, icon: string, onClick: () => void): HTMLButtonElement => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'zoom-button';
-    b.title = title;
-    b.setAttribute('aria-label', title);
+    uiAttribute(b, 'title', title);
+    uiAttribute(b, 'aria-label', title);
     b.innerHTML = icon;
     b.addEventListener('click', onClick);
     return b;
@@ -350,7 +386,7 @@ export function createZoomControls(parent: HTMLElement, actions: ZoomActions): (
   const level = document.createElement('button');
   level.type = 'button';
   level.className = 'zoom-readout';
-  level.title = 'Zoom level (mouse wheel zooms too). Click to reset to 100% (0)';
+  uiAttribute(level, 'title', 'Zoom level (mouse wheel zooms too). Click to reset to 100% (0)');
   level.addEventListener('click', actions.reset);
   const zoomIn = zoomButton('Zoom in (+)', ZOOM_ICONS.in, actions.zoomIn);
   const divider = document.createElement('span');

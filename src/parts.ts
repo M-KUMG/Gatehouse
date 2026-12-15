@@ -21,6 +21,7 @@ import { BATTERY_9V_ART } from './art/battery9v';
 import { DIODE_ART } from './art/diode';
 import { DIODE_CATALOGS, DIODE_FIELDS, diodeModel, type DiodeField, type DiodeSettings } from './diodepresets';
 import { partPresetName, type PartCatalog } from './partpresets';
+import { bjtEditor, igbtEditor, igbtRatings, mosfetEditor, REVERSED_BJT_PRESETS, type TransistorSettings } from './transistorpresets';
 import { GROUND_ART } from './art/ground';
 import { LED_ART, LED_BURNED_SVG, drawLedGlow, ledColorSvg } from './art/led';
 import { AC_PARTS } from './acparts';
@@ -30,14 +31,14 @@ import { POT_ART, POT_KNOB, drawPotPointer } from './art/pot';
 import { PUSH_BUTTON_ART, PUSH_BUTTON_PRESSED_SVG } from './art/pushbutton';
 import { RESISTOR_ART, resistorArt } from './art/resistor';
 import { TOGGLE_ART, TOGGLE_ON_SVG } from './art/toggle';
-import { NMOS_ART, PMOS_ART } from './art/to220';
-import { IGBT_ART, IGBT_BURNED_SVG, PIGBT_ART, PIGBT_BURNED_SVG } from './art/to247';
+import { NMOS_ART, PMOS_ART, mosfetArt } from './art/to220';
+import { IGBT_ART, IGBT_BURNED_SVG, PIGBT_ART, PIGBT_BURNED_SVG, igbtArt } from './art/to247';
 import { DRIVER_ART, DRIVER_BURNED_SVG, DRIVER_PIN_POINTS } from './art/driver';
 import { driverReadout } from './devicereadouts';
 import { driverStress } from './sim/driver';
 import { GATE_PARTS } from './gateparts';
 import { DIODE_FAMILY_PARTS, OUTPUT_SENSOR_PARTS } from './basicparts';
-import { PNP_ART, TRANSISTOR_ART } from './art/transistor';
+import { PNP_ART, TRANSISTOR_ART, transistorArt } from './art/transistor';
 import { NANO_ART, NANO_LEFT, NANO_RESET, NANO_RIGHT, drawNanoLeds } from './art/nano';
 import { UNO_ART, UNO_BOTTOM, UNO_RESET, UNO_TOP, drawUnoLeds, type HeaderPin } from './art/uno';
 import { ART_CELL } from './art/common';
@@ -53,7 +54,7 @@ import {
 } from './sim';
 
 /** What a placed part remembers besides its position. Plain serializable data. */
-export interface PartState extends RelayCoilSettings, Partial<DiodeSettings> {
+export interface PartState extends RelayCoilSettings, Partial<DiodeSettings>, TransistorSettings {
   /** The part number used to fill a diode's editable settings. */
   diodePreset?: string;
   /** The part number used to fill another component's editable settings. */
@@ -111,7 +112,8 @@ export interface PartState extends RelayCoilSettings, Partial<DiodeSettings> {
 export interface ExtraField {
   key: 'wave' | 'amp' | 'offset' | 'duty' | 'limit' | 'freq' | 'volts' | keyof RelayCoilSettings | DiodeField
     | 'ratedWatts' | 'dcr' | 'ldrOhmsAt10Lux' | 'ldrGamma' | 'thermistorOhms' | 'thermistorBeta' | 'transformerVa'
-    | 'motorNoLoadRpm' | 'motorNoLoadAmps' | 'motorStallAmps' | 'buzzerMinVolts' | 'buzzerMaxVolts' | 'buzzerRatedAmps' | 'contactAmps';
+    | 'motorNoLoadRpm' | 'motorNoLoadAmps' | 'motorStallAmps' | 'buzzerMinVolts' | 'buzzerMaxVolts' | 'buzzerRatedAmps' | 'contactAmps'
+    | keyof TransistorSettings;
   label: string;
   unit: string;
   min: number;
@@ -286,8 +288,8 @@ function capStress(r: PartResult, s: PartState): Stress {
 }
 
 /** An IGBT against its ratings, in its own frame (a P-IGBT's values with the signs turned round). */
-function igbtPartStress(r: PartResult, polarity: 1 | -1): Stress {
-  return igbtStress(polarity * (r.volts?.c ?? r.voltage), polarity * r.current, polarity * (r.volts?.g ?? 0));
+function igbtPartStress(r: PartResult, polarity: 1 | -1, s: PartState): Stress {
+  return igbtStress(polarity * (r.volts?.c ?? r.voltage), polarity * r.current, polarity * (r.volts?.g ?? 0), igbtRatings(s));
 }
 
 const warnText = (st: Stress): string | null => (st.level === 'ok' ? null : st.reason);
@@ -587,44 +589,48 @@ export const PARTS: readonly PartType[] = [
     // The id stays 'bjt' (saved projects use it).
     id: 'bjt', name: 'NPN transistor (BC547)', ...TRANSISTOR_ART, mirrorable: true,
     pins: TO92_PINS,
-    sim: () => BC547,
+    variant: (s) => transistorArt(s.partPreset, REVERSED_BJT_PRESETS.has(s.partPreset ?? '')),
+    ...bjtEditor('npn-transistors.json', 'NPN transistor', BC547, 45),
   },
   {
     id: 'pnp', name: 'PNP transistor (BC557)', ...PNP_ART, mirrorable: true,
     pins: TO92_PINS,
     readout: pnpReadout,
-    sim: () => BC557,
+    variant: (s) => transistorArt(s.partPreset, REVERSED_BJT_PRESETS.has(s.partPreset ?? '')),
+    ...bjtEditor('pnp-transistors.json', 'PNP transistor', BC557, 45),
   },
   {
     id: 'nmos', name: 'N-MOSFET (logic level)', ...NMOS_ART, mirrorable: true,
     pins: TO220_PINS,
     readout: (r) => mosfetReadout(r, 1),
-    sim: () => LOGIC_NMOS,
+    variant: (s) => mosfetArt(s.partPreset),
+    ...mosfetEditor('n-mosfets.json', 'N-MOSFET', LOGIC_NMOS, 55, 47, 16),
   },
   {
     id: 'pmos', name: 'P-MOSFET', ...PMOS_ART, mirrorable: true,
     pins: TO220_PINS,
     readout: (r) => mosfetReadout(r, -1),
-    sim: () => POWER_PMOS,
+    variant: (s) => mosfetArt(s.partPreset),
+    ...mosfetEditor('p-mosfets.json', 'P-MOSFET', POWER_PMOS, 100, 23, 20),
   },
   {
     // One part with its own model (MOSFET + PNP inside), so the legs cannot be swapped.
     id: 'igbt', name: 'IGBT (N-channel)', ...IGBT_ART, mirrorable: true,
     pins: TO247_N_PINS,
     readout: (r) => igbtReadout(r, 1),
-    warnWhen: (r) => warnText(igbtPartStress(r, 1)),
-    burnWhen: (r) => burnText(igbtPartStress(r, 1)),
-    variant: (s) => (s.burned ? { key: 'burned', svg: IGBT_BURNED_SVG } : null),
-    sim: (s) => (s.burned ? { kind: 'open' } : GENERIC_IGBT),
+    warnWhen: (r, s) => warnText(igbtPartStress(r, 1, s)),
+    burnWhen: (r, s) => burnText(igbtPartStress(r, 1, s)),
+    variant: (s) => igbtArt(s.partPreset, false, s.burned === true) ?? (s.burned ? { key: 'burned', svg: IGBT_BURNED_SVG } : null),
+    ...igbtEditor('n-igbts.json', 'IGBT (N-channel)', GENERIC_IGBT),
   },
   {
     id: 'pigbt', name: 'IGBT (P-channel)', ...PIGBT_ART, mirrorable: true,
     pins: TO247_P_PINS,
     readout: (r) => igbtReadout(r, -1),
-    warnWhen: (r) => warnText(igbtPartStress(r, -1)),
-    burnWhen: (r) => burnText(igbtPartStress(r, -1)),
-    variant: (s) => (s.burned ? { key: 'burned', svg: PIGBT_BURNED_SVG } : null),
-    sim: (s) => (s.burned ? { kind: 'open' } : GENERIC_PIGBT),
+    warnWhen: (r, s) => warnText(igbtPartStress(r, -1, s)),
+    burnWhen: (r, s) => burnText(igbtPartStress(r, -1, s)),
+    variant: (s) => igbtArt(s.partPreset, true, s.burned === true) ?? (s.burned ? { key: 'burned', svg: PIGBT_BURNED_SVG } : null),
+    ...igbtEditor('p-igbts.json', 'IGBT (P-channel)', GENERIC_PIGBT),
   },
   // Zener and Schottky diodes: see basicparts.ts.
   ...DIODE_FAMILY_PARTS,
@@ -652,7 +658,7 @@ export const PARTS: readonly PartType[] = [
   // Ideal logic gates (no supply pins): gate-not ... gate-xnor, see gateparts.ts.
   ...GATE_PARTS,
   {
-    id: 'uno', name: 'Arduino Uno', ...UNO_ART,
+    id: 'uno', name: 'Uno', ...UNO_ART,
     pins: UNO_PINS,
     links: [['gnd', 'gnd2'], ['gnd', 'gnd3']],
     board: UNO_SPEC,
@@ -664,7 +670,7 @@ export const PARTS: readonly PartType[] = [
     overlay: (ctx, _s, r) => drawUnoLeds(ctx, (r?.volts?.d13 ?? 0) / UNO_SPEC.electrical.vcc, r !== undefined),
   },
   {
-    id: 'nano', name: 'Arduino Nano', ...NANO_ART,
+    id: 'nano', name: 'Nano', ...NANO_ART,
     pins: NANO_PINS,
     links: [['gnd', 'gnd2']],
     board: NANO_SPEC,
@@ -701,9 +707,10 @@ export function hasPartSettings(type: PartType | undefined): boolean {
   return Boolean(type?.value || type?.fields?.length || type?.colorable || type?.catalog);
 }
 
-export function placedPartName(type: PartType, state: PartState | undefined): string {
+export function placedPartName(type: PartType, state: PartState | undefined, translate = (name: string): string => name): string {
   const preset = partPresetName(type, state);
-  return preset ? `${type.name.split(' (')[0]} (${preset})` : type.name;
+  const name = translate(type.name);
+  return preset ? `${name.split(' (')[0]} (${preset})` : name;
 }
 
 /** True when placed parts of this type can be mirrored (PartType.mirrorable, default false). */
@@ -719,7 +726,7 @@ interface BoardLike {
 }
 
 /**
- * Default name of a placed board, e.g. "Arduino Uno #2" for the board folder
+ * Default name of a placed board, e.g. "Uno #2" for the board folder
  * "uno-2": the type name and the counter of its boardId, which never changes
  * (also across saving) and is what the board's folder is called.
  */

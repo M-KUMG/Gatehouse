@@ -12,9 +12,10 @@
 // a build finishes and every few seconds while it is visible.
 // The choice of board is session UI state, never saved in the project.
 
+import { t, uiAttribute, uiText } from '../i18n';
 import './buildoutput.css';
 import { boardsInOrder } from '../boardcontrols';
-import { buildHeader, usageBars } from '../build/buildtext';
+import { buildHeader, formatBytes, usageBars } from '../build/buildtext';
 import type { BoardBuildState } from '../build/buildlog';
 import { browserCompilers } from '../build/wasm/worker/register';
 import type { CompilerStatus } from '../build/wasm/worker/packs';
@@ -86,12 +87,12 @@ export class BuildOutput {
     const bar = document.createElement('div');
     bar.className = 'bo-bar';
     this.boardSelect.className = 'bo-select';
-    this.boardSelect.title = 'Board whose build output is shown';
-    this.boardSelect.setAttribute('aria-label', 'Board');
+    uiAttribute(this.boardSelect, 'title', 'Board whose build output is shown');
+    uiAttribute(this.boardSelect, 'aria-label', 'Board');
     const field = document.createElement('label');
     field.className = 'bo-field';
     const fieldName = document.createElement('span');
-    fieldName.textContent = 'Board';
+    uiText(fieldName, 'Board');
     field.append(fieldName, this.boardSelect);
     const spacer = document.createElement('span');
     spacer.className = 'bo-spacer';
@@ -101,8 +102,8 @@ export class BuildOutput {
     ] as const) {
       b.type = 'button';
       b.className = 'bo-button';
-      b.textContent = text;
-      b.title = title;
+      uiText(b, text);
+      uiAttribute(b, 'title', title);
     }
     bar.append(field, spacer, this.buildButton, this.clearButton);
 
@@ -122,7 +123,7 @@ export class BuildOutput {
     body.className = 'bo-body';
     this.list.className = 'bo-list';
     this.list.tabIndex = 0; // focusable, so key presses aim here and not at the grid
-    this.list.setAttribute('aria-label', 'Build messages');
+    uiAttribute(this.list, 'aria-label', 'Build messages');
     this.hint.className = 'bo-hint';
     body.append(this.list, this.hint);
     el.append(bar, top, body);
@@ -209,8 +210,8 @@ export class BuildOutput {
       this.boardOptions = signature;
       sel.replaceChildren(option(AUTO, ''), ...items.map(([v, t]) => option(v, t)));
     }
-    const autoText = boards.length === 0 ? 'No board in the project' : this.boardChoice === AUTO && part
-      ? `Auto: selected board (${boardLabelWithId(part)})` : 'Auto: selected board';
+    const autoText = boards.length === 0 ? t('No board in the project') : this.boardChoice === AUTO && part
+      ? t('Auto: selected board ({board})', { board: boardLabelWithId(part) }) : t('Auto: selected board');
     const auto = sel.options[0];
     if (auto.textContent !== autoText) auto.textContent = autoText;
     if (sel.value !== this.boardChoice) sel.value = this.boardChoice;
@@ -230,7 +231,7 @@ export class BuildOutput {
       this.usageEl.replaceChildren();
       this.list.replaceChildren();
       this.listKey = '';
-      this.hint.textContent = 'No board in the project';
+      uiText(this.hint, 'No board in the project');
       this.hint.hidden = false;
       this.renderCompiler();
       return;
@@ -239,12 +240,12 @@ export class BuildOutput {
     const header = buildHeader(state);
     this.headerEl.hidden = false;
     this.headerEl.className = `bo-header ${header.tone}`;
-    if (this.headerText.textContent !== header.text) this.headerText.textContent = header.text;
+    uiText(this.headerText, header.text);
 
     this.renderUsage(state);
     this.renderList(part, state);
     this.hint.hidden = state.status !== 'idle';
-    this.hint.textContent = state.status === 'idle' ? 'No build yet. Press Build or Run.' : '';
+    uiText(this.hint, state.status === 'idle' ? 'No build yet. Press Build or Run.' : '');
 
     // A finished build may have downloaded the compiler or changed what is stored: ask again.
     const finished = (state.status === 'succeeded' || state.status === 'failed') && this.lastStatus !== state.status;
@@ -339,7 +340,7 @@ export class BuildOutput {
       toggle.type = 'button';
       toggle.className = 'bo-toggle';
       toggle.setAttribute('aria-expanded', String(expanded));
-      toggle.textContent = expanded ? 'Hide details' : 'Show details';
+      uiText(toggle, expanded ? 'Hide details' : 'Show details');
       head.append(toggle);
     }
     row.append(head);
@@ -379,7 +380,7 @@ export class BuildOutput {
     if (!pre) return;
     pre.hidden = !pre.hidden;
     toggle.setAttribute('aria-expanded', String(!pre.hidden));
-    toggle.textContent = pre.hidden ? 'Show details' : 'Hide details';
+    uiText(toggle, pre.hidden ? 'Show details' : 'Hide details');
   }
 
   private openFromHead(head: HTMLElement): void {
@@ -434,30 +435,30 @@ export class BuildOutput {
     }
     const text = document.createElement('div');
     text.className = 'bo-compiler-text';
-    text.textContent = note.text;
+    uiText(text, note.text);
     const nodes: HTMLElement[] = [text];
     if (note.kind === 'download') {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'bo-button bo-download';
-      button.textContent = this.downloading ? 'Downloading…' : note.button;
+      uiText(button, this.downloading ? 'Downloading…' : 'Download compiler now ({size})', { size: formatBytes(note.downloadBytes) });
       button.disabled = this.downloading;
       nodes.push(button);
       if (this.downloadError) {
         const error = document.createElement('div');
         error.className = 'bo-compiler-error';
-        error.textContent = this.downloadError;
+        uiText(error, this.downloadError);
         nodes.push(error);
       }
     } else {
       const hint = document.createElement('div');
       hint.className = 'bo-compiler-hint';
-      hint.textContent = note.hint;
+      uiText(hint, note.hint);
       nodes.push(hint);
       if (note.reason) {
         const reason = document.createElement('div');
         reason.className = 'bo-compiler-hint';
-        reason.textContent = note.reason;
+        uiText(reason, note.reason);
         nodes.push(reason);
       }
     }

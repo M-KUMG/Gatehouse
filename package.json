@@ -1,7 +1,7 @@
 {
   "name": "gatehouse",
-  "version": "0.2.4",
-  "description": "Gatehouse: simulator for Arduino and RP2040 boards and circuits",
+  "version": "0.3.0",
+  "description": "Gatehouse: simulator for microcontroller boards and circuits",
   "main": "main.js",
   "private": true,
   "scripts": {

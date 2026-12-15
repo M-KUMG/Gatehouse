@@ -18,12 +18,12 @@ describe('board ids in natural order', () => {
 
 describe('board labels', () => {
   it('take the number from the board id, not the part id', () => {
-    expect(boardLabel({ typeId: 'uno', boardId: 'uno-2' })).toBe('Arduino Uno #2');
-    expect(boardLabel({ typeId: 'uno', boardId: 'uno-10' })).toBe('Arduino Uno #10');
+    expect(boardLabel({ typeId: 'uno', boardId: 'uno-2' })).toBe('Uno #2');
+    expect(boardLabel({ typeId: 'uno', boardId: 'uno-10' })).toBe('Uno #10');
   });
 
   it('are just the type name when there is no board id yet', () => {
-    expect(boardLabel({ typeId: 'uno' })).toBe('Arduino Uno');
+    expect(boardLabel({ typeId: 'uno' })).toBe('Uno');
     expect(boardLabel({ typeId: 'nope', boardId: 'uno-1' })).toBe('Board #1');
   });
 
@@ -36,6 +36,6 @@ describe('board labels', () => {
     expect(p.scene.parts.map((x) => x.boardId)).not.toEqual(['uno-1', 'uno-2', 'uno-3']);
     const boards = listBoards(p);
     expect(boards.map((b) => b.boardId)).toEqual(['uno-1', 'uno-2', 'uno-3']);
-    expect(boards.map((b) => b.label)).toEqual(['Arduino Uno #1', 'Arduino Uno #2', 'Arduino Uno #3']);
+    expect(boards.map((b) => b.label)).toEqual(['Uno #1', 'Uno #2', 'Uno #3']);
   });
 });

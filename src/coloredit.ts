@@ -6,6 +6,7 @@
 // A popup next to the bar when it cannot unfold.
 
 import './coloredit.css';
+import { t, uiAttribute, uiText } from './i18n';
 import type { FoldHost, FoldHostProvider } from './barfold';
 import type { ScreenRect } from './grid';
 import { LED_DEFAULT_COLOR, hexToHs, hsToHex, isLedColor, ledColorName, type Hs } from './ledcolor';
@@ -56,7 +57,7 @@ export class ColorEditor {
     wheel.className = 'color-wheel';
     wheel.tabIndex = 0;
     wheel.setAttribute('role', 'slider');
-    wheel.setAttribute('aria-label', 'LED color: hue round the wheel, saturation from the middle');
+    uiAttribute(wheel, 'aria-label', 'LED color: hue round the wheel, saturation from the middle');
     const bubble = document.createElement('div');
     bubble.className = 'color-bubble';
     wheel.append(bubble);
@@ -75,7 +76,7 @@ export class ColorEditor {
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'color-reset';
-    reset.textContent = 'Default red';
+    uiText(reset, 'Default red');
     info.append(title, hexText, reset);
     el.append(wheel, info);
 
@@ -88,10 +89,10 @@ export class ColorEditor {
       bubble.style.setProperty('--x', `${p.x}px`);
       bubble.style.setProperty('--y', `${p.y}px`);
       swatch.style.background = hex;
-      name.textContent = ledColorName(hex);
-      hexText.textContent = isDefault ? `${LED_DEFAULT_COLOR} (default)` : hex;
+      uiText(name, ledColorName(hex));
+      uiText(hexText, isDefault ? '{hex} (default)' : '{hex}', { hex: isDefault ? LED_DEFAULT_COLOR : hex });
       reset.disabled = isDefault;
-      wheel.setAttribute('aria-valuetext', `${ledColorName(hex)} ${hex}`);
+      uiAttribute(wheel, 'aria-valuetext', '{color} {hex}', { color: () => t(ledColorName(hex)), hex });
     };
     const change = (next: Hs, glide: boolean): void => {
       hs = next;

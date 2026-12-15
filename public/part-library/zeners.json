@@ -8,6 +8,30 @@
     }
   },
   {
+    "name": "1N4729A",
+    "hint": "3.6 V · 1 W",
+    "datasheet": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+    "settings": {
+      "value": 3.6
+    }
+  },
+  {
+    "name": "1N4730A",
+    "hint": "3.9 V · 1 W",
+    "datasheet": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+    "settings": {
+      "value": 3.9
+    }
+  },
+  {
+    "name": "1N4731A",
+    "hint": "4.3 V · 1 W",
+    "datasheet": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+    "settings": {
+      "value": 4.3
+    }
+  },
+  {
     "name": "1N4732A",
     "hint": "4.7 V · 1 W",
     "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
@@ -24,11 +48,43 @@
     }
   },
   {
+    "name": "1N4734A",
+    "hint": "5.6 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 5.6
+    }
+  },
+  {
     "name": "1N4735A",
     "hint": "6.2 V · 1 W",
     "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
     "settings": {
       "value": 6.2
+    }
+  },
+  {
+    "name": "1N4736A",
+    "hint": "6.8 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 6.8
+    }
+  },
+  {
+    "name": "1N4737A",
+    "hint": "7.5 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 7.5
+    }
+  },
+  {
+    "name": "1N4738A",
+    "hint": "8.2 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 8.2
     }
   },
   {
@@ -40,11 +96,35 @@
     }
   },
   {
+    "name": "1N4740A",
+    "hint": "10 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 10
+    }
+  },
+  {
+    "name": "1N4741A",
+    "hint": "11 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 11
+    }
+  },
+  {
     "name": "1N4742A",
     "hint": "12 V · 1 W",
     "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
     "settings": {
       "value": 12
+    }
+  },
+  {
+    "name": "1N4743A",
+    "hint": "13 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 13
     }
   },
   {
@@ -56,11 +136,99 @@
     }
   },
   {
+    "name": "1N4745A",
+    "hint": "16 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 16
+    }
+  },
+  {
+    "name": "1N4746A",
+    "hint": "18 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 18
+    }
+  },
+  {
+    "name": "1N4747A",
+    "hint": "20 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 20
+    }
+  },
+  {
+    "name": "1N4748A",
+    "hint": "22 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 22
+    }
+  },
+  {
     "name": "1N4749A",
     "hint": "24 V · 1 W",
     "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
     "settings": {
       "value": 24
+    }
+  },
+  {
+    "name": "1N4750A",
+    "hint": "27 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 27
+    }
+  },
+  {
+    "name": "1N4751A",
+    "hint": "30 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 30
+    }
+  },
+  {
+    "name": "1N4752A",
+    "hint": "33 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 33
+    }
+  },
+  {
+    "name": "1N4753A",
+    "hint": "36 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 36
+    }
+  },
+  {
+    "name": "1N4754A",
+    "hint": "39 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 39
+    }
+  },
+  {
+    "name": "1N4755A",
+    "hint": "43 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 43
+    }
+  },
+  {
+    "name": "1N4756A",
+    "hint": "47 V · 1 W",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf",
+    "settings": {
+      "value": 47
     }
   }
 ]

@@ -1,5 +1,23 @@
 [
   {
+    "name": "4058075435162",
+    "hint": "LEDVANCE Classic P40 filament E27 · 230 V, 4 W",
+    "datasheet": "https://ledvance.com/gtin/4058075435162",
+    "settings": {
+      "value": 4,
+      "volts": 230
+    }
+  },
+  {
+    "name": "4058075591158",
+    "hint": "LEDVANCE Classic A40 filament E27 · 230 V, 4.8 W",
+    "datasheet": "https://www.ledvance.com/en/gtin/4058075591158",
+    "settings": {
+      "value": 4.8,
+      "volts": 230
+    }
+  },
+  {
     "name": "4052899326927",
     "hint": "LEDVANCE Classic A40 frosted E27 · 230 V, 4.9 W",
     "datasheet": "https://www.ledvance.com/en/gtin/4052899326927",
@@ -18,11 +36,38 @@
     }
   },
   {
+    "name": "4058075115910",
+    "hint": "LEDVANCE Classic A75 frosted filament E27 · 230 V, 7.5 W",
+    "datasheet": "https://www.ledvance.com/en/gtin/4058075115910",
+    "settings": {
+      "value": 7.5,
+      "volts": 230
+    }
+  },
+  {
+    "name": "4058075112445",
+    "hint": "LEDVANCE Classic A75 clear filament 4000 K E27 · 230 V, 7.5 W",
+    "datasheet": "https://ledvance.com/gtin/4058075112445",
+    "settings": {
+      "value": 7.5,
+      "volts": 230
+    }
+  },
+  {
     "name": "4052899326873",
     "hint": "LEDVANCE Classic A60 frosted E27 · 230 V, 8.5 W",
     "datasheet": "https://www.ledvance.com/en/gtin/4052899326873",
     "settings": {
       "value": 8.5,
+      "volts": 230
+    }
+  },
+  {
+    "name": "4058075124660",
+    "hint": "LEDVANCE Classic A100 frosted filament E27 · 230 V, 11 W",
+    "datasheet": "https://ledvance.com/gtin/4058075124660",
+    "settings": {
+      "value": 11,
       "volts": 230
     }
   }

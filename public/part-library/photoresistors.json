@@ -1,11 +1,41 @@
 [
   {
+    "name": "PDV-P8001",
+    "hint": "Advanced Photonix CdS · 3–11 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8001.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 7000,
+      "ldrGamma": 0.6,
+      "ratedWatts": 0.09
+    }
+  },
+  {
     "name": "PDV-P9001",
     "hint": "Advanced Photonix CdS · 4–11 kΩ at 10 lx, midpoint used",
     "datasheet": "https://www.advancedphotonix.com/media/pages/our-products/light-dependent-resistor-ldr/pdv-p9001/32a1cb20a0-1718287430/ds-pdv-p9001.pdf",
     "settings": {
       "ldrOhmsAt10Lux": 7500,
       "ldrGamma": 0.65,
+      "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "PDV-P8101",
+    "hint": "Advanced Photonix CdS · 4–11 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8101.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 7500,
+      "ldrGamma": 0.65,
+      "ratedWatts": 0.1
+    }
+  },
+  {
+    "name": "GL5516",
+    "hint": "Senba CdS · 5–10 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 7500,
+      "ldrGamma": 0.5,
       "ratedWatts": 0.09
     }
   },
@@ -30,6 +60,26 @@
     }
   },
   {
+    "name": "PDV-P9002",
+    "hint": "Advanced Photonix CdS · 9–20 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://www.advancedphotonix.com/wp-content/uploads/2022/03/DS-PDV-P9002.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 14500,
+      "ldrGamma": 0.6,
+      "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "GL5528",
+    "hint": "Senba CdS · 10–20 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 15000,
+      "ldrGamma": 0.6,
+      "ratedWatts": 0.1
+    }
+  },
+  {
     "name": "PDV-P8103",
     "hint": "Advanced Photonix CdS · 16–33 kΩ at 10 lx, midpoint used",
     "datasheet": "https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8103.pdf",
@@ -37,6 +87,76 @@
       "ldrOhmsAt10Lux": 24500,
       "ldrGamma": 0.75,
       "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "GL5537-1",
+    "hint": "Senba CdS · 20–30 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 25000,
+      "ldrGamma": 0.6,
+      "ratedWatts": 0.1
+    }
+  },
+  {
+    "name": "GL5537-2",
+    "hint": "Senba CdS · 30–50 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 40000,
+      "ldrGamma": 0.7,
+      "ratedWatts": 0.1
+    }
+  },
+  {
+    "name": "PDV-P9004",
+    "hint": "Advanced Photonix CdS · 27–60 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://static.datasheets.com/doc/26359212-advanced-photonix-pdv-p9004-ds.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 43500,
+      "ldrGamma": 0.85,
+      "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "PDV-P9007",
+    "hint": "Advanced Photonix CdS · 10–100 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P9007.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 55000,
+      "ldrGamma": 0.8,
+      "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "PDV-P9005",
+    "hint": "Advanced Photonix CdS · 50–94 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/apx/ldr-cds/pdv-p9005-photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 72000,
+      "ldrGamma": 0.9,
+      "ratedWatts": 0.09
+    }
+  },
+  {
+    "name": "GL5539",
+    "hint": "Senba CdS · 50–100 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 75000,
+      "ldrGamma": 0.8,
+      "ratedWatts": 0.1
+    }
+  },
+  {
+    "name": "GL5549",
+    "hint": "Senba CdS · 100–200 kΩ at 10 lx, midpoint used",
+    "datasheet": "https://cdn.shopify.com/s/files/1/0699/1344/4452/files/GL55_Series_Photoresistor.pdf",
+    "settings": {
+      "ldrOhmsAt10Lux": 150000,
+      "ldrGamma": 0.9,
+      "ratedWatts": 0.1
     }
   }
 ]

@@ -31,6 +31,7 @@
 import { BoardClock, type SimClock } from './boardclock';
 import type { BuildInput } from './build/compiler';
 import { endTerminal, findContacts } from './contacts';
+import { t } from './i18n';
 import type { Scene, WireEnd } from './model';
 import type { IdleSkipMode, SerialBytes } from './mcu/board';
 import { BoardRuntimes, type BoardPartInfo, type BoardRuntime } from './mcu/runtime';
@@ -413,14 +414,14 @@ export class Simulation implements SimView {
   /** One line for the status bar. */
   status(): string {
     const r = this.result;
-    if (!r || r.reference === 'empty') return 'Drag parts onto the grid, then drag from pin to pin to wire them';
-    if (!r.converged) return 'Simulation failed: the solver found no stable operating point';
-    const clock = this.time > 0 || this.timeRunning ? `simulated ${this.time.toFixed(3)} s · ` : '';
-    const nets = `${clock}${r.connectedNets} ${r.connectedNets === 1 ? 'net' : 'nets'}`;
-    const time = `solved in ${this.solveMs < 0.05 ? '<0.1' : this.solveMs.toFixed(1)} ms`;
-    if (r.reference === 'battery') return `No ground part: using battery − as reference · ${nets}, ${time}`;
-    if (r.reference === 'floating') return `No ground or battery: using the first net as reference · ${nets}, ${time}`;
-    return `Simulating: ${nets}, ${time}`;
+    if (!r || r.reference === 'empty') return t('Drag parts onto the grid, then drag from pin to pin to wire them');
+    if (!r.converged) return t('Simulation failed: the solver found no stable operating point');
+    const clock = this.time > 0 || this.timeRunning ? t('simulated {seconds} s · ', { seconds: this.time.toFixed(3) }) : '';
+    const nets = clock + t(r.connectedNets === 1 ? '{count} net' : '{count} nets', { count: r.connectedNets });
+    const time = t('solved in {ms} ms', { ms: this.solveMs < 0.05 ? '<0.1' : this.solveMs.toFixed(1) });
+    if (r.reference === 'battery') return t('No ground part: using battery − as reference · {nets}, {time}', { nets, time });
+    if (r.reference === 'floating') return t('No ground or battery: using the first net as reference · {nets}, {time}', { nets, time });
+    return t('Simulating: {nets}, {time}', { nets, time });
   }
 
   // ---- Engine output ----

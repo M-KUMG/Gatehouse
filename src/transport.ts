@@ -5,6 +5,7 @@
 // bar's `file-button` class so a restyle covers both. UI-only state: nothing
 // here is saved or recorded in the undo history.
 
+import { currentLanguage, t, uiAttribute } from './i18n';
 import './transport.css';
 import { attachDrop } from './droplight';
 import type { SimClock } from './boardclock';
@@ -44,9 +45,10 @@ export class TransportBar {
     attachDrop(el, '.file-button');
     this.toggleButton = button(() => this.toggle());
     this.resetButton = button(() => this.reset());
+    uiAttribute(this.resetButton, 'aria-label', 'Reset');
     this.resetButton.innerHTML = ICONS.reset;
     this.speedSelect.className = 'transport-speed';
-    this.speedSelect.title = 'Simulation speed (simulated time per real second; all boards and the circuit together)';
+    uiAttribute(this.speedSelect, 'title', 'Simulation speed (simulated time per real second; all boards and the circuit together)');
     for (const s of SPEEDS) {
       const o = document.createElement('option');
       o.value = String(s);
@@ -90,7 +92,7 @@ export class TransportBar {
       hasReactiveParts: this.sim.hasReactiveParts,
       boardCount: this.sim.boardCount,
     });
-    const key = JSON.stringify(v);
+    const key = currentLanguage() + JSON.stringify(v);
     if (key === this.shown) return;
     this.shown = key;
     // Rewrite the icon only when it really changed. While running this method runs every frame (the
@@ -100,10 +102,9 @@ export class TransportBar {
       this.icon = v.icon;
       this.toggleButton.innerHTML = ICONS[v.icon];
     }
-    this.toggleButton.title = v.toggleTitle;
-    this.toggleButton.setAttribute('aria-label', v.icon === 'pause' ? 'Pause' : 'Start');
-    this.resetButton.title = v.resetTitle;
-    this.resetButton.setAttribute('aria-label', 'Reset');
+    this.toggleButton.title = t(v.toggleTitle);
+    this.toggleButton.setAttribute('aria-label', t(v.icon === 'pause' ? 'Pause' : 'Start'));
+    this.resetButton.title = t(v.resetTitle);
     this.timeEl.textContent = v.time;
     this.timeEl.title = v.timeTitle;
     this.behindEl.textContent = v.behind ?? '';

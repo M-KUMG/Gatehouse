@@ -57,18 +57,18 @@ describe('board labels', () => {
   const named = { ...plain, state: { name: 'Blinker' } };
 
   it('boardLabel is the custom name when set, else the default', () => {
-    expect(boardLabel(plain)).toBe('Arduino Uno #2');
+    expect(boardLabel(plain)).toBe('Uno #2');
     expect(boardLabel(named)).toBe('Blinker');
-    expect(boardLabel({ ...plain, state: {} })).toBe('Arduino Uno #2');
-    expect(boardLabel({ ...plain, state: { name: '' } })).toBe('Arduino Uno #2');
-    expect(defaultBoardLabel(named)).toBe('Arduino Uno #2');
+    expect(boardLabel({ ...plain, state: {} })).toBe('Uno #2');
+    expect(boardLabel({ ...plain, state: { name: '' } })).toBe('Uno #2');
+    expect(defaultBoardLabel(named)).toBe('Uno #2');
     expect(customBoardName(named)).toBe('Blinker');
     expect(customBoardName(plain)).toBeUndefined();
   });
 
   it('boardLabelWithId (the Serial console list) adds the folder id after a custom name only', () => {
     expect(boardLabelWithId(named)).toBe('Blinker (uno-2)');
-    expect(boardLabelWithId(plain)).toBe('Arduino Uno #2');
+    expect(boardLabelWithId(plain)).toBe('Uno #2');
   });
 });
 
@@ -89,7 +89,7 @@ describe('renameBoard', () => {
     expect(Object.keys(p.scene.files)).toEqual(['uno-1', 'uno-2']);
     expect(renameBoard(p, a.id, '   ')).toEqual({ ok: true });
     expect(a.state).toBeUndefined(); // nothing else was in the state
-    expect(boardLabel(a)).toBe('Arduino Uno #1');
+    expect(boardLabel(a)).toBe('Uno #1');
   });
 
   it('keeps other state fields when the name goes away', () => {
@@ -104,7 +104,7 @@ describe('renameBoard', () => {
     const p = new Project();
     const a = add(p);
     renameBoard(p, a.id, 'Blinker');
-    expect(renameBoard(p, a.id, 'Arduino Uno #1')).toEqual({ ok: true });
+    expect(renameBoard(p, a.id, 'Uno #1')).toEqual({ ok: true });
     expect(a.state).toBeUndefined();
   });
 
@@ -152,8 +152,8 @@ describe('renameBoard', () => {
     renameBoard(p, ids[2].id, 'Alpha');
     const boards = listBoards(p);
     expect(boards.map((b) => b.boardId)).toEqual(['uno-1', 'uno-2', 'uno-3']);
-    expect(boards.map((b) => b.label)).toEqual(['Zulu', 'Arduino Uno #2', 'Alpha']);
-    expect(boards.map((b) => b.defaultLabel)).toEqual(['Arduino Uno #1', 'Arduino Uno #2', 'Arduino Uno #3']);
+    expect(boards.map((b) => b.label)).toEqual(['Zulu', 'Uno #2', 'Alpha']);
+    expect(boards.map((b) => b.defaultLabel)).toEqual(['Uno #1', 'Uno #2', 'Uno #3']);
   });
 });
 
@@ -179,7 +179,7 @@ describe('renaming and undo', () => {
     expect(p.scene.find(id)?.state?.name).toBe('Blinker');
     expect(undo.undo()).toBe(true);
     expect(p.scene.find(id)?.state?.name).toBeUndefined();
-    expect(boardLabel(p.scene.find(id)!)).toBe('Arduino Uno #1');
+    expect(boardLabel(p.scene.find(id)!)).toBe('Uno #1');
     expect(undo.undo()).toBe(true); // the step before: placing the board
     expect(p.scene.find(id)).toBeUndefined();
     expect(undo.redo()).toBe(true);
@@ -237,7 +237,7 @@ describe('saving and opening a named board', () => {
     expect(read.file).toEqual(file);
     const p = new Project();
     p.load(read.file);
-    expect(listBoards(p).map((b) => b.label)).toEqual(['Büro Alarm 🚨', 'Arduino Uno #2']);
+    expect(listBoards(p).map((b) => b.label)).toEqual(['Büro Alarm 🚨', 'Uno #2']);
   });
 });
 

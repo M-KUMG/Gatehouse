@@ -5,6 +5,7 @@
 // window). Rules and texts: buildcardmodel.ts.
 
 import './buildcard.css';
+import { uiAttribute, uiText } from './i18n';
 import type { BoardBuildState, BuildLog } from './build/buildlog';
 import type { DownloadProgress } from './build/compiler';
 import { formatBytesPair } from './build/buildtext';
@@ -130,21 +131,21 @@ export class BuildCard {
     el.hidden = false;
     el.classList.toggle('error', mode === 'error');
     if (mode === 'error') {
-      this.title.textContent = 'The compiler could not be downloaded';
-      this.note.textContent = error;
+      uiText(this.title, 'The compiler could not be downloaded');
+      uiText(this.note, '{error}', { error });
       this.note.classList.add('error');
       this.bar.hidden = true;
       this.amount.textContent = '';
       this.pack.textContent = '';
-      el.title = 'Click to close';
+      uiAttribute(el, 'title', 'Click to close');
       return;
     }
     const s = this.last;
-    this.title.textContent = mode === 'finishing' ? 'Compiler downloaded' : 'Downloading the compiler (first time only)';
-    this.note.textContent = 'Cached for offline use afterwards';
+    uiText(this.title, mode === 'finishing' ? 'Compiler downloaded' : 'Downloading the compiler (first time only)');
+    uiText(this.note, 'Cached for offline use afterwards');
     this.note.classList.remove('error');
     this.bar.hidden = false;
-    el.title = '';
+    uiAttribute(el, 'title', '');
     if (!s) return;
     this.maxPercent = mode === 'finishing' ? 100 : Math.max(this.maxPercent, s.percent);
     this.fill.style.width = `${this.maxPercent}%`;

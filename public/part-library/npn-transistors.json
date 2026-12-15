@@ -1,0 +1,305 @@
+[
+  {
+    "name": "BC546B",
+    "hint": "onsemi · TO-92 C-B-E · 65 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 277.91,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 65,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC547A",
+    "hint": "onsemi · TO-92 C-B-E · 45 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 172.5,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC547B",
+    "hint": "onsemi · TO-92 C-B-E · 45 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 277.91,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC547C",
+    "hint": "onsemi · TO-92 C-B-E · 45 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 498.32,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC548B",
+    "hint": "onsemi · TO-92 C-B-E · 30 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 277.91,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 30,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC548C",
+    "hint": "onsemi · TO-92 C-B-E · 30 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "settings": {
+      "transistorBeta": 498.32,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 30,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC546A",
+    "hint": "onsemi · TO-92 C-B-E · 65 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+    "settings": {
+      "transistorBeta": 172.5,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 65,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "BC546C",
+    "hint": "onsemi · TO-92 C-B-E · 65 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+    "settings": {
+      "transistorBeta": 498.32,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 65,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "BC549B",
+    "hint": "onsemi · TO-92 C-B-E · 30 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+    "settings": {
+      "transistorBeta": 277.91,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 30,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "BC549C",
+    "hint": "onsemi · TO-92 C-B-E · 30 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+    "settings": {
+      "transistorBeta": 498.32,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 30,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "BC550C",
+    "hint": "onsemi · TO-92 C-B-E · 45 V / 100 mA · estimated DC model",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+    "settings": {
+      "transistorBeta": 498.32,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "BC337-16",
+    "hint": "Diotec · TO-92 C-B-E · 45 V / 800 mA · estimated DC model",
+    "datasheet": "https://diotec.com/request/datasheet/bc337.pdf",
+    "settings": {
+      "transistorBeta": 159.44,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.8,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC337-25",
+    "hint": "Diotec · TO-92 C-B-E · 45 V / 800 mA · estimated DC model",
+    "datasheet": "https://diotec.com/request/datasheet/bc337.pdf",
+    "settings": {
+      "transistorBeta": 249.13,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.8,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC337-40",
+    "hint": "Diotec · TO-92 C-B-E · 45 V / 800 mA · estimated DC model",
+    "datasheet": "https://diotec.com/request/datasheet/bc337.pdf",
+    "settings": {
+      "transistorBeta": 398.6,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 0.8,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC338-25",
+    "hint": "Diotec · TO-92 C-B-E · 25 V / 800 mA · estimated DC model",
+    "datasheet": "https://diotec.com/request/datasheet/bc337.pdf",
+    "settings": {
+      "transistorBeta": 249.13,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 25,
+      "transistorAmps": 0.8,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "BC338-40",
+    "hint": "Diotec · TO-92 C-B-E · 25 V / 800 mA · estimated DC model",
+    "datasheet": "https://diotec.com/request/datasheet/bc337.pdf",
+    "settings": {
+      "transistorBeta": 398.6,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 25,
+      "transistorAmps": 0.8,
+      "transistorDriveMax": 5,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "ZTX450",
+    "hint": "Diodes · E-Line C-B-E · 45 V / 1 A · estimated DC model",
+    "datasheet": "https://www.diodes.com/assets/Datasheets/ZTX450.pdf",
+    "settings": {
+      "transistorBeta": 158.4,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 45,
+      "transistorAmps": 1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 1
+    }
+  },
+  {
+    "name": "ZTX451",
+    "hint": "Diodes · E-Line C-B-E · 60 V / 1 A · estimated DC model",
+    "datasheet": "https://www.diodes.com/assets/Datasheets/ZTX450.pdf",
+    "settings": {
+      "transistorBeta": 79.2,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 60,
+      "transistorAmps": 1,
+      "transistorDriveMax": 5,
+      "ratedWatts": 1
+    }
+  },
+  {
+    "name": "ZTX651",
+    "hint": "Diodes · E-Line C-B-E · 60 V / 2 A · estimated DC model",
+    "datasheet": "https://www.diodes.com/assets/Datasheets/ZTX650.pdf",
+    "settings": {
+      "transistorBeta": 162.69,
+      "transistorIs": 3.603e-13,
+      "transistorVolts": 60,
+      "transistorAmps": 2,
+      "transistorDriveMax": 5,
+      "ratedWatts": 1
+    }
+  },
+  {
+    "name": "2N3904",
+    "hint": "onsemi · TO-92 E-B-C · 40 V / 200 mA · estimated DC model",
+    "pinout": "EBC",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+    "settings": {
+      "transistorBeta": 172.6,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 40,
+      "transistorAmps": 0.2,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "2N4401",
+    "hint": "onsemi · TO-92 E-B-C · 40 V / 600 mA · estimated DC model",
+    "pinout": "EBC",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf",
+    "settings": {
+      "transistorBeta": 172.6,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 40,
+      "transistorAmps": 0.6,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "PN2222A",
+    "hint": "onsemi · TO-92 E-B-C · 40 V / 1 A · estimated DC model",
+    "pinout": "EBC",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/pn2222a-d.pdf",
+    "settings": {
+      "transistorBeta": 158.4,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 40,
+      "transistorAmps": 1,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  },
+  {
+    "name": "2N5550",
+    "hint": "onsemi · TO-92 E-B-C · 140 V / 600 mA · estimated DC model",
+    "pinout": "EBC",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf",
+    "settings": {
+      "transistorBeta": 117.37,
+      "transistorIs": 2.403e-14,
+      "transistorVolts": 140,
+      "transistorAmps": 0.6,
+      "transistorDriveMax": 6,
+      "ratedWatts": 0.625
+    }
+  }
+]

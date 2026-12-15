@@ -8,9 +8,57 @@
     }
   },
   {
+    "name": "077010L",
+    "hint": "Legrand Mosaic one-way · 10 AX, 250 V AC",
+    "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/mosaic-1way-switch-10ax-2-modules-white-250v-ac-10ax-rating-2-modules-modular-rocker-glossy-white-thermoplastic-ip31-077010l",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "730000",
+    "hint": "Legrand Synergy one-way · 10 AX, 250 V AC",
+    "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/synergy-single-pole-switch-1-gang-1-way-10-ax-250-v-white-730000",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "WDA101002",
+    "hint": "Schneider one-way · 10 AX, 250 V AC",
+    "datasheet": "https://www.se.com/ww/en/product/WDA101002/oneway-switch-10ax-250v-ac-black/",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "MGU3.101.18N",
+    "hint": "Schneider Unica one-way, 1 module · 10 AX, 250 V AC",
+    "datasheet": "https://www.se.com/ww/en/product/MGU3.101.18N/unica---rocker-switch---1-way---10-ax-250-vac---1-m---white/",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "MGU3.201T.18",
+    "hint": "Schneider Unica one-way, 2 modules · 10 AX, 250 V AC",
+    "datasheet": "https://www.se.com/ww/en/product/MGU3.201T.18/unica-rocker-switch-1way-10-ax-250-vac-2-m-white/",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
     "name": "KB31_1",
     "hint": "Schneider Vivace one-way · 16 AX, 250 V AC",
     "datasheet": "https://www.se.com/in/en/product/KB31_1/switch-vivce-250v-16ax-1-gang-1-way-white/",
+    "settings": {
+      "contactAmps": 16
+    }
+  },
+  {
+    "name": "E8331L1_WE",
+    "hint": "Schneider AvatarOn one-way · 16 AX, 250 V AC",
+    "datasheet": "https://shop.se.com/pro/ae/en/product/e8331l1-we-avataron-switch-16ax-250v-1-way-white/",
     "settings": {
       "contactAmps": 16
     }

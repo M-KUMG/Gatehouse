@@ -6,6 +6,7 @@
 
 import { attachDrop } from './droplight';
 import { formatHint, type MenuItemId, type MenuModel } from './contextmenumodel';
+import { uiText } from './i18n';
 import { isMacPlatform } from './shortcuts';
 
 const EDGE = 8; // px kept free between the menu and the window edges
@@ -68,12 +69,12 @@ export class ContextMenu {
       b.disabled = entry.disabled === true;
       const label = document.createElement('span');
       label.className = 'context-menu-label';
-      label.textContent = entry.label;
+      uiText(label, entry.label);
       b.appendChild(label);
       if (entry.hint) {
         const hint = document.createElement('span');
         hint.className = 'context-menu-hint';
-        hint.textContent = formatHint(entry.hint, this.mac);
+        uiText(hint, formatHint(entry.hint, this.mac));
         b.appendChild(hint);
       }
       b.addEventListener('click', () => {

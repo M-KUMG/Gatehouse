@@ -6,6 +6,7 @@
 import type { FoldHost, FoldHostProvider } from './barfold';
 import type { ScreenRect } from './grid';
 import { leave } from './leave';
+import { uiAttribute, uiText } from './i18n';
 import type { FileOpResult } from './project/boardfiles';
 
 const GAP = 8;
@@ -42,14 +43,14 @@ export class NameEditor {
     const el = document.createElement('div');
     el.className = 'value-editor name-editor';
     const label = document.createElement('label');
-    label.textContent = 'Board name';
+    uiText(label, 'Board name');
     const input = document.createElement('input');
     input.type = 'text';
     input.spellcheck = false;
     input.autocomplete = 'off';
     input.placeholder = placeholder;
     input.value = text;
-    input.title = 'Display name only: the board folder keeps its name. Empty restores the default name.';
+    uiAttribute(input, 'title', 'Display name only: the board folder keeps its name. Empty restores the default name.');
     label.append(input);
     const error = document.createElement('div');
     error.className = 'name-error';

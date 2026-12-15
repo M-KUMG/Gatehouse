@@ -1,6 +1,7 @@
 // Small modal question and a passing message (toast), in the app's style.
 
 import { leave } from '../leave';
+import { uiAttribute, uiText } from '../i18n';
 
 export interface Choice<T> {
   label: string;
@@ -9,7 +10,8 @@ export interface Choice<T> {
 }
 
 /** Ask a question; resolves with the chosen button's value (Escape picks `cancel`). */
-export function ask<T>(title: string, message: string, choices: readonly Choice<T>[], cancel: T): Promise<T> {
+export function ask<T>(title: string, message: string, choices: readonly Choice<T>[], cancel: T,
+  params?: Record<string, string | number | (() => string)>): Promise<T> {
   return new Promise((resolve) => {
     const backdrop = document.createElement('div');
     backdrop.className = 'dialog-backdrop';
@@ -18,9 +20,9 @@ export function ask<T>(title: string, message: string, choices: readonly Choice<
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     const h = document.createElement('h3');
-    h.textContent = title;
+    uiText(h, title);
     const p = document.createElement('p');
-    p.textContent = message;
+    uiText(p, message, params);
     const row = document.createElement('div');
     row.className = 'dialog-buttons';
     box.append(h, p, row);
@@ -43,7 +45,7 @@ export function ask<T>(title: string, message: string, choices: readonly Choice<
       const b = document.createElement('button');
       b.type = 'button';
       b.className = choice.primary ? 'dialog-button primary' : 'dialog-button';
-      b.textContent = choice.label;
+      uiText(b, choice.label);
       b.addEventListener('click', () => finish(choice.value));
       row.append(b);
       if (choice.primary || !focus) focus = b;
@@ -62,8 +64,8 @@ export function toast(message: string, kind: 'info' | 'error' = 'info'): void {
   const el = document.createElement('div');
   el.className = `toast ${kind}`;
   el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
-  el.textContent = message;
-  el.title = 'Click to close';
+  uiText(el, message);
+  uiAttribute(el, 'title', 'Click to close');
   el.addEventListener('click', () => leave(el));
   document.body.append(el);
   current = el;

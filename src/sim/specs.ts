@@ -230,6 +230,12 @@ export function specStress(typeId: string, r: PartResult, model: ComponentModel)
       rated = model.ratedContactAmps;
     } else if (limit.label === 'V' && model.kind === 'buzzer') {
       rated = model.ratedMaxVolts;
+    } else if (model.kind === 'npn' || model.kind === 'pnp' || model.kind === 'mosfet') {
+      const ratings = model.ratings;
+      if (limit.label === 'Vce' || limit.label === 'Vds') rated = ratings?.voltage;
+      if (limit.label === 'Ic' || limit.label === 'Id') rated = ratings?.current;
+      if (limit.label === 'Veb' || limit.label === 'Vgs') rated = ratings?.drive;
+      if (limit.label === 'Pd') rated = ratings?.power;
     }
     if (rated === undefined) return { l: limit, v: limit.measure(r, model) };
     const scale = rated / limit.rated;

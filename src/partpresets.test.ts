@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readPartCatalog } from './partpresets';
-import { getPart, hasPartSettings, PARTS, placedPartName } from './parts';
+import { burnReason, getPart, hasPartSettings, PARTS, placedPartName } from './parts';
+import { BC547, BC557, GENERIC_IGBT, GENERIC_PIGBT, LOGIC_NMOS, POWER_PMOS } from './sim';
 import { decodeGth, encodeGth } from './project/gth';
 import { Project } from './project/project';
 import { fromFileMap, toFileMap } from './project/storage';
@@ -9,6 +10,24 @@ import { fromFileMap, toFileMap } from './project/storage';
 const library = new URL('../public/part-library/', import.meta.url);
 
 describe('part presets', () => {
+  it('retains legacy transistor curves and applies model and rating overrides', () => {
+    for (const [id, original] of Object.entries({ bjt: BC547, pnp: BC557, nmos: LOGIC_NMOS, pmos: POWER_PMOS,
+      igbt: GENERIC_IGBT, pigbt: GENERIC_PIGBT })) {
+      const type = getPart(id)!;
+      expect(type.catalog).toBeDefined();
+      expect(type.sim?.({})).toMatchObject(original);
+      expect(type.sim?.(type.defaults ?? {})).toMatchObject(original);
+    }
+    const mosfet = getPart('pmos')!;
+    expect(mosfet.sim?.({ transistorThreshold: 2.4, transistorGain: 6 })).toMatchObject({ vth: -2.4, kp: 6 });
+    expect(getPart('bjt')?.sim?.({ transistorBeta: 150, transistorIs: 3e-14 })).toMatchObject({ bf: 150, is: 3e-14 });
+    const igbt = getPart('igbt')!;
+    const sample = { voltage: 1, current: 50, power: 50, pins: { c: 50 } };
+    expect(burnReason(igbt, sample, {})).toBeNull();
+    expect(burnReason(igbt, sample, { transistorPulseAmps: 40 })).toMatch(/collector current/);
+    expect(igbt.validateSettings?.({ transistorAmps: 30, transistorPulseAmps: 20 })).toBeTruthy();
+  });
+
   it('registers, validates, and round-trips every bundled catalog entry', () => {
     const project = new Project();
     const files = [];

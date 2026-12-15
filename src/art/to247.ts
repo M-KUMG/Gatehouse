@@ -1,4 +1,5 @@
 import { svgDoc, type PartArt } from './common';
+import { fitMarking } from './marking';
 
 // IGBT in a TO-247 package seen from the front: black epoxy body with the
 // mounting hole near the top, the metal tab peeking out above it, a printed
@@ -34,7 +35,8 @@ const defs = `
   <stop offset="0" stop-color="#7d838b"/><stop offset=".42" stop-color="#f1f3f5"/><stop offset="1" stop-color="#666b72"/>
 </linearGradient>`;
 
-function to247(code: string, pinLetters: readonly [string, string, string], burned = false): string {
+/** `mark`: a part number printed big (the "IGBT" word becomes the small line then). */
+function to247(code: string, pinLetters: readonly [string, string, string], burned = false, mark?: { name: string; size: number }): string {
   const body = `
 ${lead(20)}${lead(40)}${lead(60)}
 <path d="M13 1H67V9H13Z" fill="url(#tab)"/>
@@ -46,8 +48,8 @@ ${lead(20)}${lead(40)}${lead(60)}
 <path d="M13 87.8H67" stroke="#000" stroke-opacity=".6" stroke-width="1"/>
 <path d="${BODY}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width=".7"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#b4b7bd" text-anchor="middle">
-  <text x="40" y="50" font-size="13" font-weight="bold">IGBT</text>
-  <text x="40" y="61" font-size="6.5" fill-opacity=".8">${code}</text>
+  <text x="40" y="50" font-size="${mark?.size ?? 13}" font-weight="bold">${mark?.name ?? 'IGBT'}</text>
+  <text x="40" y="61" font-size="6.5" fill-opacity=".8">${mark ? 'IGBT' : code}</text>
   <text x="20" y="84" font-size="6" fill-opacity=".75">${pinLetters[0]}</text>
   <text x="40" y="84" font-size="6" fill-opacity=".75">${pinLetters[1]}</text>
   <text x="60" y="84" font-size="6" fill-opacity=".75">${pinLetters[2]}</text>
@@ -63,3 +65,19 @@ export const IGBT_ART: PartArt = { cols: 4, rows: 8, svg: to247('G20N60', ['G', 
 export const PIGBT_ART: PartArt = { cols: 4, rows: 8, svg: to247('P-CH 20P60', ['G', 'E', 'C']) };
 export const IGBT_BURNED_SVG = to247('G20N60', ['G', 'C', 'E'], true);
 export const PIGBT_BURNED_SVG = to247('P-CH 20P60', ['G', 'E', 'C'], true);
+
+const cache = new Map<string, string>();
+/**
+ * The IGBT printed with a chosen part number (cached per name; the body is 60
+ * wide), or null when it does not fit (the default marking stays). `p`: the
+ * P-channel lead order.
+ */
+export function igbtArt(name: string | undefined, p: boolean, burned: boolean): { key: string; svg: string } | null {
+  const size = name === undefined ? null : fitMarking(name, 52, 13, 5);
+  if (name === undefined || size === null) return null;
+  const key = `${burned ? 'burned' : 'n'}:${name}`;
+  const id = `${p ? 'p' : 'n'}${key}`;
+  let svg = cache.get(id);
+  if (!svg) cache.set(id, svg = to247('', p ? ['G', 'E', 'C'] : ['G', 'C', 'E'], burned, { name, size }));
+  return { key, svg };
+}

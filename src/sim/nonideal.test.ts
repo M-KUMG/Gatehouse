@@ -165,7 +165,7 @@ describe('BJT leakage (collector-base 20 GOhm: ICBO 1.5 nA at 30 V)', () => {
       [battery(30), BC557, ground],
       [['1.pos', '2.e'], ['2.b', '2.e'], ['2.c', '1.neg'], ['1.neg', '3.gnd']],
     ));
-    expect(-r.parts[2].pins.c).toBeCloseTo(30 / (BC557 as Bjt).rleak! + 30e-12, 12);
+    expect(-r.parts[2].pins.c).toBeCloseTo(30 / BC557.rleak! + 30e-12, 12);
   });
 });
 

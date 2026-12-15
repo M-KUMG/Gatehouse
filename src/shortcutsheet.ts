@@ -4,6 +4,7 @@
 // (rotate, delete, undo ...) reacts to a key press behind it. UI-only state.
 // The list itself is in shortcuts.ts.
 
+import { uiAttribute, uiText } from './i18n';
 import { folderHost } from './project/folderhost';
 import { formatKey, isMacPlatform, shortcutGroups } from './shortcuts';
 
@@ -36,18 +37,18 @@ export class ShortcutSheet {
     card.className = 'shortcut-sheet';
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-modal', 'true');
-    card.setAttribute('aria-label', 'Keyboard shortcuts');
+    uiAttribute(card, 'aria-label', 'Keyboard shortcuts');
 
     const header = document.createElement('div');
     header.className = 'shortcut-header';
     const title = document.createElement('h2');
     title.className = 'shortcut-title';
-    title.textContent = 'Keyboard shortcuts';
+    uiText(title, 'Keyboard shortcuts');
     this.closeButton.type = 'button';
     this.closeButton.className = 'shortcut-close';
     this.closeButton.textContent = '×';
-    this.closeButton.title = 'Close (Esc)';
-    this.closeButton.setAttribute('aria-label', 'Close the shortcuts');
+    uiAttribute(this.closeButton, 'title', 'Close (Esc)');
+    uiAttribute(this.closeButton, 'aria-label', 'Close the shortcuts');
     this.closeButton.addEventListener('click', () => this.close());
     header.append(title, this.closeButton);
 
@@ -57,19 +58,19 @@ export class ShortcutSheet {
       const section = document.createElement('section');
       section.className = 'shortcut-group';
       const heading = document.createElement('h3');
-      heading.textContent = group.title;
+      uiText(heading, group.title);
       const list = document.createElement('dl');
       for (const item of group.items) {
         const row = document.createElement('div');
         row.className = 'shortcut-row';
         const label = document.createElement('dt');
-        label.textContent = item.label;
+        uiText(label, item.label);
         const keys = document.createElement('dd');
         item.keys.forEach((chord, i) => {
           if (i > 0) {
             const or = document.createElement('span');
             or.className = 'shortcut-or';
-            or.textContent = 'or';
+            uiText(or, 'or');
             keys.appendChild(or);
           }
           const combo = document.createElement('span');
@@ -78,7 +79,7 @@ export class ShortcutSheet {
             if (j > 0) combo.append('+');
             const cap = document.createElement('kbd');
             cap.className = 'shortcut-key';
-            cap.textContent = formatKey(key, this.mac);
+            uiText(cap, formatKey(key, this.mac));
             combo.appendChild(cap);
           });
           keys.appendChild(combo);
@@ -98,8 +99,8 @@ export class ShortcutSheet {
     help.type = 'button';
     help.className = 'help-button';
     help.textContent = '?';
-    help.title = 'Keyboard shortcuts (?)';
-    help.setAttribute('aria-label', 'Keyboard shortcuts');
+    uiAttribute(help, 'title', 'Keyboard shortcuts (?)');
+    uiAttribute(help, 'aria-label', 'Keyboard shortcuts');
     help.addEventListener('click', () => this.toggle());
     buttonParent.appendChild(help);
 

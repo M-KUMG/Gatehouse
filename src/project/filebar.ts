@@ -3,6 +3,8 @@
 // Export: see filecommands.ts), the Windows menu (added by main.ts), Undo,
 // Redo, and the project name with a dot while there are unsaved changes.
 
+import { uiAttribute, uiText } from '../i18n';
+import { DEFAULT_PROJECT_NAME } from './format';
 import { closeWhenPointerLeaves, setBarMenuOpen } from '../barmenu';
 import { attachDrop } from '../droplight';
 import { fileMenu, type FileCommand } from './filecommands';
@@ -40,7 +42,7 @@ export function createFileBar(parent: HTMLElement, actions: FileBarActions, fold
   name.className = 'project-name';
   const dot = document.createElement('span');
   dot.className = 'dirty-dot';
-  dot.title = 'Unsaved changes';
+  uiAttribute(dot, 'title', 'Unsaved changes');
   dot.textContent = '●';
   const undo = button('Undo (Ctrl+Z)', ICONS.undo, actions.undo);
   const redo = button('Redo (Ctrl+Y or Ctrl+Shift+Z)', ICONS.redo, actions.redo);
@@ -52,8 +54,7 @@ export function createFileBar(parent: HTMLElement, actions: FileBarActions, fold
   return {
     element: bar,
     show: (projectName, dirty) => {
-      name.textContent = projectName;
-      name.title = dirty ? `${projectName} (unsaved changes)` : projectName;
+      uiText(name, projectName === DEFAULT_PROJECT_NAME ? DEFAULT_PROJECT_NAME : '{name}', { name: projectName });
       dot.style.visibility = dirty ? 'visible' : 'hidden';
     },
     showHistory: (canUndo, canRedo) => {
@@ -70,8 +71,8 @@ function createFileMenu(run: (command: FileCommand) => void, folders: boolean): 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'file-button file-menu-button';
-  trigger.textContent = 'File';
-  trigger.title = 'New project, open, save, import and export';
+  uiText(trigger, 'File');
+  uiAttribute(trigger, 'title', 'New project, open, save, import and export');
   trigger.setAttribute('aria-haspopup', 'menu');
   trigger.setAttribute('aria-expanded', 'false');
 
@@ -117,7 +118,7 @@ function createFileMenu(run: (command: FileCommand) => void, folders: boolean): 
     item.className = 'windows-menu-item file-menu-item';
     item.setAttribute('role', 'menuitem');
     const label = document.createElement('span');
-    label.textContent = entry.label;
+    uiText(label, entry.label);
     item.append(label);
     if (entry.keys) {
       const keys = document.createElement('span');
@@ -125,7 +126,7 @@ function createFileMenu(run: (command: FileCommand) => void, folders: boolean): 
       keys.textContent = entry.keys;
       item.append(keys);
     }
-    if (entry.title) item.title = entry.title;
+    if (entry.title) uiAttribute(item, 'title', entry.title);
     item.addEventListener('click', () => {
       setOpen(false);
       run(entry.command);
@@ -144,8 +145,8 @@ function button(title: string, icon: string, onClick: () => void): HTMLButtonEle
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'file-button';
-  b.title = title;
-  b.setAttribute('aria-label', title);
+  uiAttribute(b, 'title', title);
+  uiAttribute(b, 'aria-label', title);
   b.innerHTML = icon;
   b.addEventListener('click', onClick);
   return b;

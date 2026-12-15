@@ -1,5 +1,38 @@
 [
   {
+    "name": "CMI-9650C-030",
+    "hint": "Same Sky · 3 V DC, 15 mA",
+    "datasheet": "https://www.sameskydevices.com/product/resource/cmi-9650c-030.pdf",
+    "settings": {
+      "value": 3,
+      "buzzerMinVolts": 2,
+      "buzzerMaxVolts": 5,
+      "buzzerRatedAmps": 0.015
+    }
+  },
+  {
+    "name": "CMI-9605IC-0380T",
+    "hint": "Same Sky · 3 V DC, 30 mA",
+    "datasheet": "https://www.sameskydevices.com/product/resource/cmi-9605ic-0380t.pdf",
+    "settings": {
+      "value": 3,
+      "buzzerMinVolts": 2,
+      "buzzerMaxVolts": 5,
+      "buzzerRatedAmps": 0.03
+    }
+  },
+  {
+    "name": "CMI-1295IC-0385T",
+    "hint": "Same Sky · 3 V DC, 30 mA",
+    "datasheet": "https://www.sameskydevices.com/product/resource/cmi-1295ic-0385t.pdf",
+    "settings": {
+      "value": 3,
+      "buzzerMinVolts": 2,
+      "buzzerMaxVolts": 5,
+      "buzzerRatedAmps": 0.03
+    }
+  },
+  {
     "name": "CMI-9605IC-0580T",
     "hint": "Same Sky · 5 V DC, 30 mA",
     "datasheet": "https://www.sameskydevices.com/product/resource/cmi-9605ic-0580t.pdf",
@@ -22,6 +55,17 @@
     }
   },
   {
+    "name": "CMI-1295IC-0585T",
+    "hint": "Same Sky · 5 V DC, 30 mA",
+    "datasheet": "https://www.sameskydevices.com/product/resource/cmi-1295ic-0585t.pdf",
+    "settings": {
+      "value": 5,
+      "buzzerMinVolts": 4,
+      "buzzerMaxVolts": 7,
+      "buzzerRatedAmps": 0.03
+    }
+  },
+  {
     "name": "CMI-9650C-120",
     "hint": "Same Sky · 12 V DC, 30 mA",
     "datasheet": "https://www.sameskydevices.com/product/resource/cmi-9650c-120.pdf",
@@ -29,6 +73,17 @@
       "value": 12,
       "buzzerMinVolts": 10,
       "buzzerMaxVolts": 13,
+      "buzzerRatedAmps": 0.03
+    }
+  },
+  {
+    "name": "CMI-1295-1285T",
+    "hint": "Same Sky · 12 V DC, 30 mA",
+    "datasheet": "https://www.sameskydevices.com/product/resource/cmi-1295-1285t.pdf",
+    "settings": {
+      "value": 12,
+      "buzzerMinVolts": 8,
+      "buzzerMaxVolts": 16,
       "buzzerRatedAmps": 0.03
     }
   }

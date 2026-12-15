@@ -190,6 +190,34 @@
   transform-origin: top center;
 }
 
+/* The list inside the bar is revealed by the bar's own growth: clipped from the top down over the same
+   glide as the bar, the text fading in a little behind it (like the part editor's fold). No slide or scale. */
+.file-bar .windows-menu-list {
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity var(--gh-fade) ease 120ms,
+    clip-path var(--gh-glide) var(--gh-ease-glide),
+    display var(--gh-glide) allow-discrete;
+}
+
+.file-bar .windows-menu-list[hidden] {
+  opacity: 0;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity var(--gh-fade-fast) ease,
+    clip-path var(--gh-glide) var(--gh-ease-glide),
+    display var(--gh-glide) allow-discrete;
+}
+
+@starting-style {
+  .file-bar .windows-menu-list:not([hidden]) {
+    opacity: 0;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
 /* Dialogs and toasts */
 .dialog-backdrop {
   animation: gh-fade-in var(--gh-fade-fast) ease-out;
@@ -338,6 +366,8 @@
     animation: none;
   }
 
+  .file-bar .windows-menu-list,
+  .file-bar .windows-menu-list[hidden],
   .windows-menu-list,
   .file-bar,
   .shortcut-backdrop,

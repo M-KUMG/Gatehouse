@@ -5,6 +5,7 @@
 // offset, duty) gets one row per field; the popup then stays open after each
 // change and closes when the focus leaves it.
 
+import { t, uiAttribute, uiText } from './i18n';
 import { leave } from './leave';
 import type { FoldHost, FoldHostProvider } from './barfold';
 import { DEFAULT_DIODE_SETTINGS, DEFAULT_SCHOTTKY_SETTINGS, isDiodeField } from './diodepresets';
@@ -12,6 +13,7 @@ import { formatSI, parseSI } from './format';
 import type { ScreenRect } from './grid';
 import type { PlacedPart } from './model';
 import { partPresetName } from './partpresets';
+import { applyPresetOrientation } from './presetorient';
 import { partPresetSearch } from './partpresetsearch';
 import { getPart, type ExtraField, type PartState } from './parts';
 
@@ -64,7 +66,7 @@ export class ValueEditor {
     feedback.className = 'value-editor-error';
     feedback.setAttribute('role', 'status');
     const showError = (message: string | null): void => {
-      feedback.textContent = message;
+      uiText(feedback, message ?? '');
       feedback.hidden = !message;
     };
     showError(null);
@@ -73,7 +75,7 @@ export class ValueEditor {
     const numberRow = (labelText: string, unitText: string, key: keyof PartState, current: number | undefined,
       min: number, max: number, options?: readonly number[], defaultValue?: ExtraField['defaultValue']): void => {
       const label = document.createElement('label');
-      label.textContent = labelText;
+      uiText(label, labelText);
       const unit = document.createElement('span');
       unit.className = 'value-editor-unit';
       unit.textContent = unitText;
@@ -105,12 +107,13 @@ export class ValueEditor {
         input.spellcheck = false;
         // A fraction such as a duty cycle is shown as 0.5, not as "500m".
         const formatted = (n: number) => key === 'duty' ? String(+n.toFixed(4))
-          : !unitText || unitText === '°C' ? String(n) : formatSI(n, '', 6).trim().replace(' ', '');
+          : !unitText || unitText === '°C' || (n !== 0 && Math.abs(n) < 1e-12)
+            ? String(n) : formatSI(n, '', 6).trim().replace(' ', '');
         input.value = current === undefined ? '' : formatted(current);
         if (defaultValue) {
           const refresh = () => {
             input.placeholder = formatted(defaultValue(part.state ?? {}));
-            input.title = 'Clear and press Enter to restore the default.';
+            uiAttribute(input, 'title', 'Clear and press Enter to restore the default.');
           };
           refresh();
           refreshDefaults.push(refresh);
@@ -123,7 +126,7 @@ export class ValueEditor {
           if (e.key === 'Enter') {
             const value = defaultValue && input.value.trim() === '' ? undefined : parseSI(input.value);
             const valid = value === undefined || (value !== null && value >= min && value <= max);
-            const error = valid ? set(key, value) : `Enter a value between ${min} and ${max} ${unitText}.`;
+            const error = valid ? set(key, value) : t('Enter a value between {min} and {max} {unit}.', { min, max, unit: unitText });
             input.classList.toggle('invalid', error !== null);
             showError(error);
           }
@@ -141,12 +144,12 @@ export class ValueEditor {
 
     const choiceRow = (labelText: string, key: keyof PartState, current: string, choices: readonly string[]): void => {
       const label = document.createElement('label');
-      label.textContent = labelText;
+      uiText(label, labelText);
       const select = document.createElement('select');
       for (const c of choices) {
         const option = document.createElement('option');
         option.value = c;
-        option.textContent = c;
+        uiText(option, c);
         option.selected = c === current;
         select.appendChild(option);
       }
@@ -178,6 +181,7 @@ export class ValueEditor {
       showError(error);
       if (error) return false;
       part.state = state;
+      applyPresetOrientation(type, preset, part); // the real leg order, same undo step as the settings
       for (const key of catalog.keys) {
         const value = preset.settings[key];
         if (value !== undefined) presetFields.get(key)?.(value);

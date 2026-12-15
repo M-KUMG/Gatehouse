@@ -10,11 +10,51 @@
     }
   },
   {
+    "name": "VB 1,5/1/9",
+    "hint": "BLOCK · 230 V to 9 V, 1.5 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-1519",
+    "settings": {
+      "value": 9,
+      "volts": 230,
+      "transformerVa": 1.5
+    }
+  },
+  {
+    "name": "VB 2,0/1/9",
+    "hint": "BLOCK · 230 V to 9 V, 2 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-2019",
+    "settings": {
+      "value": 9,
+      "volts": 230,
+      "transformerVa": 2
+    }
+  },
+  {
+    "name": "VB 2,3/1/9",
+    "hint": "BLOCK · 230 V to 9 V, 2.3 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-2319",
+    "settings": {
+      "value": 9,
+      "volts": 230,
+      "transformerVa": 2.3
+    }
+  },
+  {
     "name": "VB 2,8/1/6",
     "hint": "BLOCK · 230 V to 6 V, 2.8 VA",
     "datasheet": "https://www.block.eu/en_EN/productversion/vb-2816",
     "settings": {
       "value": 6,
+      "volts": 230,
+      "transformerVa": 2.8
+    }
+  },
+  {
+    "name": "VB 2,8/1/9",
+    "hint": "BLOCK · 230 V to 9 V, 2.8 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-2819",
+    "settings": {
+      "value": 9,
       "volts": 230,
       "transformerVa": 2.8
     }
@@ -37,6 +77,46 @@
       "value": 15,
       "volts": 230,
       "transformerVa": 2.8
+    }
+  },
+  {
+    "name": "VB 2,8/1/18",
+    "hint": "BLOCK · 230 V to 18 V, 2.8 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-28118",
+    "settings": {
+      "value": 18,
+      "volts": 230,
+      "transformerVa": 2.8
+    }
+  },
+  {
+    "name": "VB 2,8/1/24",
+    "hint": "BLOCK · 230 V to 24 V, 2.8 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-28124",
+    "settings": {
+      "value": 24,
+      "volts": 230,
+      "transformerVa": 2.8
+    }
+  },
+  {
+    "name": "VB 3,2/1/9",
+    "hint": "BLOCK · 230 V to 9 V, 3.2 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-3219",
+    "settings": {
+      "value": 9,
+      "volts": 230,
+      "transformerVa": 3.2
+    }
+  },
+  {
+    "name": "VB 3,2/1/12",
+    "hint": "BLOCK · 230 V to 12 V, 3.2 VA",
+    "datasheet": "https://www.block.eu/en_EN/productversion/vb-32112",
+    "settings": {
+      "value": 12,
+      "volts": 230,
+      "transformerVa": 3.2
     }
   }
 ]

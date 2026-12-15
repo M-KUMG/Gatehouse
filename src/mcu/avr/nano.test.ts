@@ -6,12 +6,12 @@ import { parseIntelHex } from '../hex';
 import { BLINK_HEX } from '../programs/blink';
 import { NANO_SPEC, UNO_CLOCK_HZ, UNO_IO, UNO_SPEC } from './uno';
 
-describe('Arduino Nano part', () => {
+describe('Nano part', () => {
   const nano = getPart('nano')!;
   const uno = getPart('uno')!;
 
   it('is registered next to the Uno with the same board settings', () => {
-    expect(nano.name).toBe('Arduino Nano');
+    expect(nano.name).toBe('Nano');
     const ids = PARTS.map((p) => p.id);
     expect(ids.indexOf('nano')).toBe(ids.indexOf('uno') + 1);
     expect(isBoardType('nano')).toBe(true);
@@ -40,10 +40,10 @@ describe('Arduino Nano part', () => {
     for (const [a, b] of nano.links ?? []) expect([ids.includes(a), ids.includes(b)]).toEqual([true, true]);
   });
 
-  it('names boards nano-N and "Arduino Nano #N"', () => {
+  it('names boards nano-N and "Nano #N"', () => {
     expect(boardSlug('nano')).toBe('nano');
     expect(nextBoardId({}, 'nano')).toBe('nano-1');
-    expect(boardLabel({ typeId: 'nano', boardId: 'nano-3' })).toBe('Arduino Nano #3');
+    expect(boardLabel({ typeId: 'nano', boardId: 'nano-3' })).toBe('Nano #3');
   });
 
   it('runs Blink like the Uno through NANO_SPEC, and leaves UNO_SPEC alone', () => {

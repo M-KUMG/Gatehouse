@@ -1,10 +1,37 @@
 [
   {
+    "name": "CFR-25JB-52-10R",
+    "hint": "Yageo carbon film · 10 Ω · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 10,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-47R",
+    "hint": "Yageo carbon film · 47 Ω · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 47,
+      "ratedWatts": 0.25
+    }
+  },
+  {
     "name": "CFR-25JB-52-100R",
     "hint": "Yageo carbon film · 100 Ω · 0.25 W",
     "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
     "settings": {
       "value": 100,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-150R",
+    "hint": "Yageo carbon film · 150 Ω · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 150,
       "ratedWatts": 0.25
     }
   },
@@ -36,11 +63,38 @@
     }
   },
   {
+    "name": "CFR-25JB-52-680R",
+    "hint": "Yageo carbon film · 680 Ω · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 680,
+      "ratedWatts": 0.25
+    }
+  },
+  {
     "name": "CFR-25JB-52-1K",
     "hint": "Yageo carbon film · 1 kΩ · 0.25 W",
     "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
     "settings": {
       "value": 1000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-2K2",
+    "hint": "Yageo carbon film · 2.2 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 2200,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-3K3",
+    "hint": "Yageo carbon film · 3.3 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 3300,
       "ratedWatts": 0.25
     }
   },
@@ -54,11 +108,38 @@
     }
   },
   {
+    "name": "CFR-25JB-52-6K8",
+    "hint": "Yageo carbon film · 6.8 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 6800,
+      "ratedWatts": 0.25
+    }
+  },
+  {
     "name": "CFR-25JB-52-10K",
     "hint": "Yageo carbon film · 10 kΩ · 0.25 W",
     "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
     "settings": {
       "value": 10000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-22K",
+    "hint": "Yageo carbon film · 22 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 22000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-47K",
+    "hint": "Yageo carbon film · 47 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 47000,
       "ratedWatts": 0.25
     }
   },
@@ -72,11 +153,38 @@
     }
   },
   {
+    "name": "CFR-25JB-52-220K",
+    "hint": "Yageo carbon film · 220 kΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 220000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "CFR-25JB-52-1M",
+    "hint": "Yageo carbon film · 1 MΩ · 0.25 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 1000000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
     "name": "CFR-50JB-52-100R",
     "hint": "Yageo carbon film · 100 Ω · 0.5 W",
     "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
     "settings": {
       "value": 100,
+      "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "CFR-50JB-52-330R",
+    "hint": "Yageo carbon film · 330 Ω · 0.5 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 330,
       "ratedWatts": 0.5
     }
   },
@@ -90,12 +198,111 @@
     }
   },
   {
+    "name": "CFR-50JB-52-4K7",
+    "hint": "Yageo carbon film · 4.7 kΩ · 0.5 W",
+    "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+    "settings": {
+      "value": 4700,
+      "ratedWatts": 0.5
+    }
+  },
+  {
     "name": "CFR-50JB-52-10K",
     "hint": "Yageo carbon film · 10 kΩ · 0.5 W",
     "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
     "settings": {
       "value": 10000,
       "ratedWatts": 0.5
+    }
+  },
+  {
+    "name": "MFR-25FBF52-100R",
+    "hint": "Yageo metal film 1% · 100 Ω · 0.25 W",
+    "datasheet": "https://www.pdp8online.com/mfm/board/datasheets/Yageo_MFR.pdf",
+    "settings": {
+      "value": 100,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "MFR-25FBF52-1K",
+    "hint": "Yageo metal film 1% · 1 kΩ · 0.25 W",
+    "datasheet": "https://www.pdp8online.com/mfm/board/datasheets/Yageo_MFR.pdf",
+    "settings": {
+      "value": 1000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "MFR-25FBF52-4K7",
+    "hint": "Yageo metal film 1% · 4.7 kΩ · 0.25 W",
+    "datasheet": "https://www.pdp8online.com/mfm/board/datasheets/Yageo_MFR.pdf",
+    "settings": {
+      "value": 4700,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "MFR-25FBF52-10K",
+    "hint": "Yageo metal film 1% · 10 kΩ · 0.25 W",
+    "datasheet": "https://www.pdp8online.com/mfm/board/datasheets/Yageo_MFR.pdf",
+    "settings": {
+      "value": 10000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "MFR-25FBF52-100K",
+    "hint": "Yageo metal film 1% · 100 kΩ · 0.25 W",
+    "datasheet": "https://www.pdp8online.com/mfm/board/datasheets/Yageo_MFR.pdf",
+    "settings": {
+      "value": 100000,
+      "ratedWatts": 0.25
+    }
+  },
+  {
+    "name": "SQP500JB-10R",
+    "hint": "Yageo cement · 10 Ω · 5 W",
+    "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/SQP500JB-0R47",
+    "settings": {
+      "value": 10,
+      "ratedWatts": 5
+    }
+  },
+  {
+    "name": "SQP500JB-47R",
+    "hint": "Yageo cement · 47 Ω · 5 W",
+    "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/SQP500JB-0R47",
+    "settings": {
+      "value": 47,
+      "ratedWatts": 5
+    }
+  },
+  {
+    "name": "SQP500JB-100R",
+    "hint": "Yageo cement · 100 Ω · 5 W",
+    "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/SQP500JB-0R47",
+    "settings": {
+      "value": 100,
+      "ratedWatts": 5
+    }
+  },
+  {
+    "name": "SQP500JB-220R",
+    "hint": "Yageo cement · 220 Ω · 5 W",
+    "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/SQP500JB-0R47",
+    "settings": {
+      "value": 220,
+      "ratedWatts": 5
+    }
+  },
+  {
+    "name": "SQP500JB-470R",
+    "hint": "Yageo cement · 470 Ω · 5 W",
+    "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/SQP500JB-0R47",
+    "settings": {
+      "value": 470,
+      "ratedWatts": 5
     }
   }
 ]

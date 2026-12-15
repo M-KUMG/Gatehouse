@@ -1,5 +1,16 @@
 [
   {
+    "name": "G5V-1 DC3",
+    "hint": "Omron signal relay · 3 V DC SPDT, 60 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 3,
+      "coilOhms": 60,
+      "pullVolts": 2.4,
+      "releaseVolts": 0.3
+    }
+  },
+  {
     "name": "SRD-05VDC-SL-C",
     "hint": "Songle · 5 V DC SPDT, 70 Ω",
     "datasheet": "https://docs.baud-dance.com/assets/files/%E7%BB%A7%E7%94%B5%E5%99%A8SRD-5VDC-SL-C-70ce928566405a30bf507703caa472bf.pdf",
@@ -18,6 +29,17 @@
       "value": 5,
       "coilOhms": 63,
       "pullVolts": 3.75,
+      "releaseVolts": 0.5
+    }
+  },
+  {
+    "name": "G5V-1 DC5",
+    "hint": "Omron signal relay · 5 V DC SPDT, 166.7 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 5,
+      "coilOhms": 166.7,
+      "pullVolts": 4,
       "releaseVolts": 0.5
     }
   },
@@ -44,6 +66,28 @@
     }
   },
   {
+    "name": "G5V-1 DC6",
+    "hint": "Omron signal relay · 6 V DC SPDT, 240 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 6,
+      "coilOhms": 240,
+      "pullVolts": 4.8,
+      "releaseVolts": 0.6
+    }
+  },
+  {
+    "name": "JS1-6V-F",
+    "hint": "Panasonic · 6 V DC SPDT, 100 Ω",
+    "datasheet": "https://www.mouser.com/datasheet/2/315/mech_eng_js-1075694.pdf",
+    "settings": {
+      "value": 6,
+      "coilOhms": 100,
+      "pullVolts": 4.2,
+      "releaseVolts": 0.6
+    }
+  },
+  {
     "name": "SRD-09VDC-SL-C",
     "hint": "Songle · 9 V DC SPDT, 225 Ω",
     "datasheet": "https://docs.baud-dance.com/assets/files/%E7%BB%A7%E7%94%B5%E5%99%A8SRD-5VDC-SL-C-70ce928566405a30bf507703caa472bf.pdf",
@@ -51,6 +95,28 @@
       "value": 9,
       "coilOhms": 225,
       "pullVolts": 6.75,
+      "releaseVolts": 0.9
+    }
+  },
+  {
+    "name": "G5V-1 DC9",
+    "hint": "Omron signal relay · 9 V DC SPDT, 540 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 9,
+      "coilOhms": 540,
+      "pullVolts": 7.2,
+      "releaseVolts": 0.9
+    }
+  },
+  {
+    "name": "JS1-9V-F",
+    "hint": "Panasonic · 9 V DC SPDT, 225 Ω",
+    "datasheet": "https://www.mouser.com/datasheet/2/315/mech_eng_js-1075694.pdf",
+    "settings": {
+      "value": 9,
+      "coilOhms": 225,
+      "pullVolts": 6.3,
       "releaseVolts": 0.9
     }
   },
@@ -73,6 +139,17 @@
       "value": 12,
       "coilOhms": 360,
       "pullVolts": 9,
+      "releaseVolts": 1.2
+    }
+  },
+  {
+    "name": "G5V-1 DC12",
+    "hint": "Omron signal relay · 12 V DC SPDT, 960 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 12,
+      "coilOhms": 960,
+      "pullVolts": 9.6,
       "releaseVolts": 1.2
     }
   },
@@ -106,6 +183,28 @@
       "value": 24,
       "coilOhms": 1440,
       "pullVolts": 18,
+      "releaseVolts": 2.4
+    }
+  },
+  {
+    "name": "G5V-1 DC24",
+    "hint": "Omron signal relay · 24 V DC SPDT, 3840 Ω, 1 A contacts",
+    "datasheet": "https://files.tapr.org/product_docs/TUC52/g5v-1.pdf",
+    "settings": {
+      "value": 24,
+      "coilOhms": 3840,
+      "pullVolts": 19.2,
+      "releaseVolts": 2.4
+    }
+  },
+  {
+    "name": "JS1-24V-F",
+    "hint": "Panasonic · 24 V DC SPDT, 1600 Ω",
+    "datasheet": "https://www.mouser.com/datasheet/2/315/mech_eng_js-1075694.pdf",
+    "settings": {
+      "value": 24,
+      "coilOhms": 1600,
+      "pullVolts": 16.8,
       "releaseVolts": 2.4
     }
   }

@@ -69,6 +69,14 @@ describe('searchParts on the real parts', () => {
   it('puts a name that starts with the query first', () => {
     expect(find('res')[0]).toBe('resistor');
   });
+
+  it('finds Polish display names with or without diacritics and retains English aliases', () => {
+    const label = (part: (typeof PARTS)[number]) => part.id === 'relay' ? 'Przekaźnik' : part.name;
+    for (const query of ['przekaźnik', 'przekaznik', 'relay']) {
+      expect(searchParts(PARTS, query, undefined, label)[0]?.id).toBe('relay');
+    }
+    expect(matchesQuery('Płytki Arduino', 'plytki')).toBe(true);
+  });
 });
 
 describe('searchNamed', () => {

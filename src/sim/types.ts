@@ -103,7 +103,7 @@ export type ComponentModel =
    * and source lead resistances (ohms, internal nodes like a diode's rs).
    * Pins: g, d, s.
    */
-  | { kind: 'mosfet'; polarity: 1 | -1; vth: number; kp: number; lambda: number; rd?: number; rs?: number }
+  | { kind: 'mosfet'; polarity: 1 | -1; vth: number; kp: number; lambda: number; rd?: number; rs?: number; ratings?: TransistorRatings }
   /**
    * Insulated-gate bipolar transistor, expanded by the solver into the usual
    * equivalent circuit (no device physics of its own; see solve.ts): a
@@ -119,7 +119,7 @@ export type ComponentModel =
    */
   | {
     kind: 'igbt'; polarity: 1 | -1; vth: number; kp: number; lambda: number;
-    is: number; bf: number; br: number; rc?: number; rleak?: number;
+    is: number; bf: number; br: number; rc?: number; rleak?: number; ratings?: import('./ratings').IgbtRatings;
   }
   /**
    * Capacitor of `farads` with an optional equivalent series resistance
@@ -175,7 +175,15 @@ export type ComponentModel =
   | { kind: 'board'; rails: Record<string, number>; io: Record<string, PinDrive> };
 
 /** Optional non-idealities of a bipolar transistor model (see the `npn` model). */
+export interface TransistorRatings {
+  voltage?: number;
+  current?: number;
+  drive?: number;
+  power?: number;
+}
+
 export interface BjtExtras {
+  ratings?: TransistorRatings;
   rb?: number;
   rc?: number;
   re?: number;

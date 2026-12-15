@@ -1,0 +1,182 @@
+[
+  {
+    "name": "IRLZ44N",
+    "hint": "Infineon · TO-220 · 55 V / 47 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/part/IRLZ44N",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 9.8039,
+      "transistorVolts": 55,
+      "transistorAmps": 47,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRLZ34N",
+    "hint": "Infineon · TO-220 · 55 V / 30 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/part/IRLZ34N",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 5.6497,
+      "transistorVolts": 55,
+      "transistorAmps": 30,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRFZ44N",
+    "hint": "Infineon · TO-220 · 55 V / 49 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.infineon.com/part/IRFZ44N",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 8.658,
+      "transistorVolts": 55,
+      "transistorAmps": 49,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRLZ24N",
+    "hint": "Infineon · TO-220 · 55 V / 18 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/dgdl/irlz24npbf.pdf",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 3.2051,
+      "transistorVolts": 55,
+      "transistorAmps": 18,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRL540N",
+    "hint": "Infineon · TO-220 · 100 V / 36 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/dgdl/irl540npbf.pdf",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 5.3763,
+      "transistorVolts": 100,
+      "transistorAmps": 36,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRL2505",
+    "hint": "Infineon · TO-220 · 55 V / 104 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/dgdl/irl2505pbf.pdf",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 27.7778,
+      "transistorVolts": 55,
+      "transistorAmps": 104,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRL3803",
+    "hint": "Infineon · TO-220 · 30 V / 140 A · DC fit at |VGS| = 4.5 V",
+    "datasheet": "https://www.infineon.com/dgdl/irl3803pbf.pdf",
+    "settings": {
+      "transistorThreshold": 1.5,
+      "transistorGain": 41.6667,
+      "transistorVolts": 30,
+      "transistorAmps": 140,
+      "transistorDriveMax": 16
+    }
+  },
+  {
+    "name": "IRF540N",
+    "hint": "Infineon · TO-220 · 100 V / 33 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.infineon.com/dgdl/irf540npbf.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 3.3223,
+      "transistorVolts": 100,
+      "transistorAmps": 33,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF3205",
+    "hint": "Infineon · TO-220 · 55 V / 110 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.infineon.com/dgdl/irf3205pbf.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 20.4082,
+      "transistorVolts": 55,
+      "transistorAmps": 110,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF1404",
+    "hint": "Infineon · TO-220 · 40 V / 202 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.infineon.com/dgdl/irf1404pbf.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 47.619,
+      "transistorVolts": 40,
+      "transistorAmps": 202,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF520",
+    "hint": "Vishay · TO-220 · 100 V / 9.2 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.vishay.com/docs/91017/irf520.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 0.5311,
+      "transistorVolts": 100,
+      "transistorAmps": 9.2,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF530",
+    "hint": "Vishay · TO-220 · 100 V / 14 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.vishay.com/docs/91019/irf530.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 0.8985,
+      "transistorVolts": 100,
+      "transistorAmps": 14,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF640",
+    "hint": "Vishay · TO-220 · 200 V / 18 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.vishay.com/docs/91036/irf640.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 0.7981,
+      "transistorVolts": 200,
+      "transistorAmps": 18,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF740",
+    "hint": "Vishay · TO-220 · 400 V / 10 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.vishay.com/docs/91054/91054.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 0.2602,
+      "transistorVolts": 400,
+      "transistorAmps": 10,
+      "transistorDriveMax": 20
+    }
+  },
+  {
+    "name": "IRF840",
+    "hint": "Vishay · TO-220 · 500 V / 8 A · DC fit at |VGS| = 10 V",
+    "datasheet": "https://www.vishay.com/docs/91070/91070.pdf",
+    "settings": {
+      "transistorThreshold": 3,
+      "transistorGain": 0.1683,
+      "transistorVolts": 500,
+      "transistorAmps": 8,
+      "transistorDriveMax": 20
+    }
+  }
+]

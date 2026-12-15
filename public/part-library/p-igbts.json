@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Generic P-channel IGBT",
+    "hint": "Gatehouse reference model · complementary DC model",
+    "settings": {
+      "transistorThreshold": 4.5,
+      "transistorGain": 2,
+      "transistorDriftOhms": 0.023,
+      "transistorVolts": 650,
+      "transistorAmps": 20,
+      "transistorPulseAmps": 60,
+      "transistorDriveMax": 20
+    }
+  }
+]

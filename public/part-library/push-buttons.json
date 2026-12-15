@@ -8,9 +8,57 @@
     }
   },
   {
+    "name": "B3F-1002",
+    "hint": "Omron 6 mm tactile button · 50 mA at up to 24 V DC",
+    "datasheet": "https://components.omron.com/us-en/system/files/2025-06/ds_related_pdf/Y272-E1.pdf",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
+    "name": "B3F-1020",
+    "hint": "Omron 6 mm tactile button · 50 mA at up to 24 V DC",
+    "datasheet": "https://components.omron.com/us-en/system/files/2025-06/ds_related_pdf/Y272-E1.pdf",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
+    "name": "B3F-4000",
+    "hint": "Omron 12 mm tactile button · 50 mA at up to 24 V DC",
+    "datasheet": "https://components.omron.com/us-en/system/files/2025-06/ds_related_pdf/Y272-E1.pdf",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
+    "name": "B3F-5000",
+    "hint": "Omron 12 mm tactile button · 50 mA at up to 24 V DC",
+    "datasheet": "https://components.omron.com/us-en/system/files/2025-06/ds_related_pdf/Y272-E1.pdf",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
     "name": "SKHHAKA010",
     "hint": "Alps Alpine 6 mm tactile button · 50 mA at 12 V DC",
     "datasheet": "https://tech.alpsalpine.com/e/products/detail/SKHHAKA010/",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
+    "name": "PTS645SM43SMTR92 LFS",
+    "hint": "C&K 6 mm tactile button · 50 mA at 12 V DC",
+    "datasheet": "https://octopart.com/part/c-k-components/PTS645SM43SMTR92LFS",
+    "settings": {
+      "contactAmps": 0.05
+    }
+  },
+  {
+    "name": "TL1105F250Q",
+    "hint": "E-Switch 6 mm tactile button · 50 mA at 12 V DC",
+    "datasheet": "https://www.datasheets.com/e-switch/tl1105f250q",
     "settings": {
       "contactAmps": 0.05
     }

@@ -214,5 +214,245 @@
       "diodeForwardAmps": 1,
       "diodeReverseVolts": 1000
     }
+  },
+  {
+    "name": "1N5400",
+    "hint": "3 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88516/1n5400.pdf",
+    "settings": {
+      "diodeIs": 1.2e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.022,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 50
+    }
+  },
+  {
+    "name": "1N5401",
+    "hint": "3 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88516/1n5400.pdf",
+    "settings": {
+      "diodeIs": 1.2e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.022,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 100
+    }
+  },
+  {
+    "name": "1N5407",
+    "hint": "3 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88516/1n5400.pdf",
+    "settings": {
+      "diodeIs": 1.2e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.022,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 800
+    }
+  },
+  {
+    "name": "UF4001",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.vishay.com/docs/88755/uf4001.pdf",
+    "settings": {
+      "diodeIs": 2.5e-9,
+      "diodeN": 1.7,
+      "diodeRs": 0.078,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 50
+    }
+  },
+  {
+    "name": "UF4002",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.vishay.com/docs/88755/uf4001.pdf",
+    "settings": {
+      "diodeIs": 2.5e-9,
+      "diodeN": 1.7,
+      "diodeRs": 0.078,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 100
+    }
+  },
+  {
+    "name": "UF4003",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.vishay.com/docs/88755/uf4001.pdf",
+    "settings": {
+      "diodeIs": 2.5e-9,
+      "diodeN": 1.7,
+      "diodeRs": 0.078,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 200
+    }
+  },
+  {
+    "name": "UF4005",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.vishay.com/docs/88755/uf4001.pdf",
+    "settings": {
+      "diodeIs": 2e-10,
+      "diodeN": 1.65,
+      "diodeRs": 0.22,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 600
+    }
+  },
+  {
+    "name": "UF4006",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.vishay.com/docs/88755/uf4001.pdf",
+    "settings": {
+      "diodeIs": 2e-10,
+      "diodeN": 1.65,
+      "diodeRs": 0.22,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 800
+    }
+  },
+  {
+    "name": "1N4933",
+    "hint": "Fast-recovery rectifier",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4933-d.pdf",
+    "settings": {
+      "diodeIs": 1.5e-9,
+      "diodeN": 1.8,
+      "diodeRs": 0.1,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 50
+    }
+  },
+  {
+    "name": "1N4937",
+    "hint": "Fast-recovery rectifier",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/1n4933-d.pdf",
+    "settings": {
+      "diodeIs": 1.5e-9,
+      "diodeN": 1.8,
+      "diodeRs": 0.1,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 600
+    }
+  },
+  {
+    "name": "BA157",
+    "hint": "Fast-switching rectifier",
+    "datasheet": "https://www.vishay.com/docs/88536/ba157.pdf",
+    "settings": {
+      "diodeIs": 1.6e-9,
+      "diodeN": 1.8,
+      "diodeRs": 0.16,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 400
+    }
+  },
+  {
+    "name": "BA159",
+    "hint": "Fast-switching rectifier",
+    "datasheet": "https://www.vishay.com/docs/88536/ba157.pdf",
+    "settings": {
+      "diodeIs": 1.6e-9,
+      "diodeN": 1.8,
+      "diodeRs": 0.16,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 1000
+    }
+  },
+  {
+    "name": "MUR120",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/mur120-d.pdf",
+    "settings": {
+      "diodeIs": 1e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.039,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 200
+    }
+  },
+  {
+    "name": "MUR160",
+    "hint": "Ultrafast rectifier",
+    "datasheet": "https://www.onsemi.com/pdf/datasheet/mur120-d.pdf",
+    "settings": {
+      "diodeIs": 9.9e-11,
+      "diodeN": 1.7,
+      "diodeRs": 0.088,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 600
+    }
+  },
+  {
+    "name": "1N5395",
+    "hint": "1.5 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88514/1n5391.pdf",
+    "settings": {
+      "diodeIs": 2.3e-9,
+      "diodeN": 1.7,
+      "diodeRs": 0.072,
+      "diodeForwardAmps": 1.5,
+      "diodeReverseVolts": 400
+    }
+  },
+  {
+    "name": "1N5399",
+    "hint": "1.5 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88514/1n5391.pdf",
+    "settings": {
+      "diodeIs": 2.3e-9,
+      "diodeN": 1.7,
+      "diodeRs": 0.072,
+      "diodeForwardAmps": 1.5,
+      "diodeReverseVolts": 1000
+    }
+  },
+  {
+    "name": "P600J",
+    "hint": "6 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88692/p600a.pdf",
+    "settings": {
+      "diodeIs": 1.5e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.0035,
+      "diodeForwardAmps": 6,
+      "diodeReverseVolts": 600
+    }
+  },
+  {
+    "name": "P600M",
+    "hint": "6 A silicon rectifier",
+    "datasheet": "https://www.vishay.com/docs/88692/p600a.pdf",
+    "settings": {
+      "diodeIs": 1.1e-8,
+      "diodeN": 1.6,
+      "diodeRs": 0.004,
+      "diodeForwardAmps": 6,
+      "diodeReverseVolts": 1000
+    }
+  },
+  {
+    "name": "1N4150",
+    "hint": "Small-signal fast switching diode",
+    "datasheet": "https://www.vishay.com/docs/85522/1n4150.pdf",
+    "settings": {
+      "diodeIs": 7.1e-9,
+      "diodeN": 1.9,
+      "diodeRs": 0.46,
+      "diodeForwardAmps": 0.3,
+      "diodeReverseVolts": 50
+    }
+  },
+  {
+    "name": "BAS16",
+    "hint": "SMD switching diode",
+    "datasheet": "https://www.vishay.com/docs/86366/bas16.pdf",
+    "settings": {
+      "diodeIs": 2.52e-9,
+      "diodeN": 1.752,
+      "diodeRs": 0.568,
+      "diodeForwardAmps": 0.25,
+      "diodeReverseVolts": 75
+    }
   }
 ]

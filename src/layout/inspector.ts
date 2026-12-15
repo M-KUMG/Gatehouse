@@ -26,12 +26,14 @@
 // - UI-only state (not saved in the project, no undo step, no unsaved mark).
 //   Drawing happens only when something changed, at most once per frame.
 
+import { t, uiAttribute, uiText } from '../i18n';
+import { displayPartName } from '../partlabel';
 import './serialconsole.css';
 import './scope.css';
 import './inspector.css';
 import { isBoardPart } from '../boardcontrols';
 import type { PlacedPart, Scene } from '../model';
-import { boardLabelWithId, getPart, placedPartName } from '../parts';
+import { boardLabelWithId, getPart } from '../parts';
 import type { ComponentModel } from '../sim';
 import { defaultPlot, inspect, quantityValues, type InspectPart, type Quantity } from '../sim/inspect';
 import { autoRange, columns, valueAt } from '../scope/analog';
@@ -139,7 +141,7 @@ export class ScopeWindow {
     this.plot.className = 'inspector-plot';
     this.canvas.className = 'scope-canvas';
     this.canvas.tabIndex = 0;
-    this.canvas.setAttribute('aria-label', 'Graph of the part values');
+    uiAttribute(this.canvas, 'aria-label', 'Graph of the part values');
     this.hint.className = 'serial-hint';
     this.plot.append(this.canvas);
     body.append(this.table, this.plot, this.hint);
@@ -280,20 +282,20 @@ export class ScopeWindow {
   }
 
   private updateHeader(part: PlacedPart | null): void {
-    const title = part ? partTitle(part) : 'No part selected';
+    const title = part ? partTitle(part) : t('No part selected');
     if (this.title.textContent !== title) this.title.textContent = title;
     const pinned = this.follower.pinned !== null;
-    const mode = part ? (pinned ? 'pinned' : 'follows the selection') : '';
+    const mode = part ? t(pinned ? 'pinned' : 'follows the selection') : '';
     if (this.mode.textContent !== mode) this.mode.textContent = mode;
-    const label = pinned ? 'Follow selection' : 'Pin to this part';
+    const label = t(pinned ? 'Follow selection' : 'Pin to this part');
     if (this.pinButton.textContent !== label) this.pinButton.textContent = label;
-    this.pinButton.title = pinned ? 'Show the selected part again' : 'Keep showing this part whatever is selected';
+    this.pinButton.title = t(pinned ? 'Show the selected part again' : 'Keep showing this part whatever is selected');
     this.pinButton.classList.toggle('scope-on', pinned);
     this.pinButton.disabled = !part && !pinned;
     const hint = !part
-      ? 'Select a part on the grid to see its values here. With several selected, the last one added is shown.'
+      ? t('Select a part on the grid to see its values here. With several selected, the last one added is shown.')
       : this.quantities.length === 0
-        ? `${getPart(part.typeId)?.name ?? 'This part'} has no values of its own.`
+        ? t('{part} has no values of its own.', { part: t(getPart(part.typeId)?.name ?? 'This part') })
         : '';
     if (this.hint.textContent !== hint) this.hint.textContent = hint;
     this.hint.hidden = hint === '';
@@ -305,7 +307,7 @@ export class ScopeWindow {
     const header = document.createElement('div');
     header.className = 'scope-list-header inspector-header';
     header.style.height = `${AXIS_H}px`;
-    header.textContent = this.quantities.length > 0 ? 'Value · tick to graph' : '';
+    uiText(header, this.quantities.length > 0 ? 'Value · tick to graph' : '');
     items.push(header);
     let inPins = false;
     for (const q of this.quantities) {
@@ -313,7 +315,7 @@ export class ScopeWindow {
         inPins = true;
         const group = document.createElement('div');
         group.className = 'inspector-group';
-        group.textContent = 'Pin voltages (against the reference)';
+        uiText(group, 'Pin voltages (against the reference)');
         items.push(group);
       }
       const row = this.makeRow(q);
@@ -335,7 +337,7 @@ export class ScopeWindow {
       check.type = 'checkbox';
       check.className = 'inspector-check';
       check.checked = this.partId !== null && (this.plotted.get(this.partId) ?? []).includes(q.id);
-      check.title = `Graph ${q.label}`;
+      uiAttribute(check, 'title', 'Graph {quantity}', { quantity: () => t(q.label) });
       check.addEventListener('change', () => this.togglePlot(q.id, check!.checked));
       swatch = document.createElement('span');
       swatch.className = 'inspector-swatch';
@@ -344,7 +346,7 @@ export class ScopeWindow {
     }
     const label = document.createElement('span');
     label.className = 'inspector-label';
-    label.textContent = q.label;
+    uiText(label, q.label);
     const value = document.createElement('span');
     value.className = 'inspector-value';
     value.textContent = formatQuantity(q);
@@ -623,12 +625,12 @@ export class ScopeWindow {
 export function partTitle(part: PlacedPart): string {
   if (isBoardPart(part)) return boardLabelWithId(part);
   const type = getPart(part.typeId);
-  return `${type ? placedPartName(type, part.state) : part.typeId} #${part.id}`;
+  return `${type ? displayPartName(type, part.state) : part.typeId} #${part.id}`;
 }
 
 function button(b: HTMLButtonElement, text: string, title: string): void {
   b.type = 'button';
   b.className = 'serial-button';
-  b.textContent = text;
-  b.title = title;
+  uiText(b, text);
+  uiAttribute(b, 'title', title);
 }

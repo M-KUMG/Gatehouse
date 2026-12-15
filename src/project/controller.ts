@@ -5,6 +5,7 @@
 // (reset on every load; its shortcuts live in the editor, see interaction.ts).
 
 import { APP_NAME } from '../app';
+import { t } from '../i18n';
 import { ask, toast } from './dialog';
 import { closeAnswer, closeHost } from './closehost';
 import { commandForKey, type FileCommand } from './filecommands';
@@ -14,7 +15,7 @@ import { askSaveLocation } from './saveasdialog';
 import { projectFromBytes, projectToGth, type ReadFile } from './diskfile';
 import { fileNameFor, projectNameFromFile } from './filename';
 import { chooseFileToOpen, chooseSaveTarget, type SaveTarget } from './files';
-import { ProjectError, type ProjectFile } from './format';
+import { DEFAULT_PROJECT_NAME, ProjectError, type ProjectFile } from './format';
 import { fromFileMap, toFileMap } from './storage';
 import type { Project } from './project';
 import { readAutosave, startAutosave } from './autosave';
@@ -190,13 +191,14 @@ export class ProjectController {
     if (!this.project.dirty) return 'close';
     const choice = await ask<'cancel' | 'discard' | 'save'>(
       'Save changes?',
-      `"${this.project.name}" has changes that are not saved.`,
+      '"{name}" has changes that are not saved.',
       [
         { label: 'Cancel', value: 'cancel' },
         { label: "Don't save", value: 'discard' },
         { label: 'Save', value: 'save', primary: true },
       ],
       'cancel',
+      { name: this.displayName(this.project.name) },
     );
     if (choice === 'save') {
       // Electron: into the project's folder (the Save popup asks for one first if it has none yet).
@@ -209,8 +211,8 @@ export class ProjectController {
   private confirmFolder(name: string, kind: 'project' | 'other'): Promise<boolean> {
     const detail =
       kind === 'project'
-        ? `"${name}" already holds a ${APP_NAME} project. Saving here replaces its project files.`
-        : `"${name}" is not empty. ${APP_NAME} will add gatehouse.json and a "boards" folder to it and leave your other files alone.`;
+        ? '"{name}" already holds a {app} project. Saving here replaces its project files.'
+        : '"{name}" is not empty. {app} will add gatehouse.json and a "boards" folder to it and leave your other files alone.';
     return ask(
       'Save into this folder?',
       detail,
@@ -219,6 +221,7 @@ export class ProjectController {
         { label: 'Save here', value: true, primary: true },
       ],
       false,
+      { name, app: APP_NAME },
     );
   }
 
@@ -241,17 +244,22 @@ export class ProjectController {
     this.hooks.afterLoad(file);
   }
 
+  private displayName(name: string): string | (() => string) {
+    return name === DEFAULT_PROJECT_NAME ? () => t(DEFAULT_PROJECT_NAME) : name;
+  }
+
   private async offerRestore(file: ProjectFile, dirty: boolean): Promise<void> {
-    const count = `${file.parts.length} ${file.parts.length === 1 ? 'part' : 'parts'}`;
     const restore = await ask(
       'Restore last session?',
-      `"${file.name}" (${count}) was open when ${APP_NAME} was last closed` +
-        `${dirty ? ', with unsaved changes' : ''}. This copy is kept in the browser only.`,
+      dirty
+        ? '"{name}" was open with unsaved changes when {app} was last closed. Parts: {count}. This copy is kept in the browser only.'
+        : '"{name}" was open when {app} was last closed. Parts: {count}. This copy is kept in the browser only.',
       [
         { label: 'Start empty', value: false },
         { label: 'Restore', value: true, primary: true },
       ],
       false,
+      { name: this.displayName(file.name), count: file.parts.length, app: APP_NAME },
     );
     // Something may have been built while the question was open.
     if (restore && (this.project.empty || (await this.confirmDiscard()))) {
@@ -266,12 +274,13 @@ export class ProjectController {
     if (!this.project.dirty) return true;
     return ask(
       'Unsaved changes',
-      `"${this.project.name}" has changes that are not saved. Discard them?`,
+      '"{name}" has changes that are not saved. Discard them?',
       [
         { label: 'Cancel', value: false },
         { label: 'Discard changes', value: true, primary: true },
       ],
       false,
+      { name: this.displayName(this.project.name) },
     );
   }
 

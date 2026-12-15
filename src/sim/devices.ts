@@ -38,7 +38,7 @@ const BJT_RLEAK = 2e10;
  * 0.5 mA and 0.21 V at 100 mA / 5 mA (datasheet typical 0.09 / 0.2 V, max
  * 0.25 / 0.6 V); 0.08 V at 10 mA / 1 mA.
  */
-export const BC547: ComponentModel = {
+export const BC547: Extract<ComponentModel, { kind: 'npn' }> = {
   kind: 'npn', is: 1.8e-14, bf: 300 / (1 + (5 - 0.65) / BC547_VAF), br: 1,
   rb: 10, rc: 1, re: 0.3, vaf: BC547_VAF, rleak: BJT_RLEAK,
 };
@@ -50,7 +50,7 @@ export const BC547: ComponentModel = {
  * RB 10, RC 1.5, RE 0.3 ohm: Vec(sat) about 0.1 V at 10 mA / 0.5 mA and
  * 0.26 V at 100 mA / 5 mA (datasheet max 0.3 / 0.65 V).
  */
-export const BC557: ComponentModel = {
+export const BC557: Extract<ComponentModel, { kind: 'pnp' }> = {
   kind: 'pnp', is: 6e-14, bf: 250 / (1 + (5 - 0.63) / BC557_VAF), br: 1,
   rb: 10, rc: 1.5, re: 0.3, vaf: BC557_VAF, rleak: BJT_RLEAK,
 };
@@ -73,7 +73,7 @@ export const D1N4148 = { kind: 'diode', is: 2.52e-9, n: 1.752, rs: 0.568 } satis
  * maximum); saturation current at 5 V is kp / 2 * 3^2 = 58 A. Plus 0.5 mOhm
  * of lead resistance at the drain and at the source (26.6 mOhm in all at 5 V).
  */
-export const LOGIC_NMOS: ComponentModel = {
+export const LOGIC_NMOS: Extract<ComponentModel, { kind: 'mosfet' }> = {
   kind: 'mosfet', polarity: 1, vth: 2.0, kp: 13, lambda: 0.02, rd: TO220_LEAD_OHMS, rs: TO220_LEAD_OHMS,
 };
 
@@ -82,7 +82,7 @@ export const LOGIC_NMOS: ComponentModel = {
  * about 120 mOhm at Vgs = -10 V (datasheet 117 mOhm), 0.4 ohm at -5 V; plus
  * the TO-220 lead resistances like the N-channel part.
  */
-export const POWER_PMOS: ComponentModel = {
+export const POWER_PMOS: Extract<ComponentModel, { kind: 'mosfet' }> = {
   kind: 'mosfet', polarity: -1, vth: -3.0, kp: 1.2, lambda: 0.02, rd: TO220_LEAD_OHMS, rs: TO220_LEAD_OHMS,
 };
 
@@ -98,12 +98,12 @@ export const POWER_PMOS: ComponentModel = {
  *   Vge 15 V: 26 A   / 1.7 V
  * Off-state leakage through rleak (10 MOhm, times 1 + bf): 0.12 mA at 600 V.
  */
-export const GENERIC_IGBT: ComponentModel = {
+export const GENERIC_IGBT: Extract<ComponentModel, { kind: 'igbt' }> = {
   kind: 'igbt', polarity: 1, vth: 4.5, kp: 2, lambda: 0.01, is: 2.5e-12, bf: 1, br: 0.1, rc: 0.023, rleak: 1e7,
 };
 
 /** The P-channel complement of GENERIC_IGBT (P-MOSFET + NPN): the same curves with every sign reversed. */
-export const GENERIC_PIGBT: ComponentModel = { ...GENERIC_IGBT, polarity: -1, vth: -4.5 } as ComponentModel;
+export const GENERIC_PIGBT: Extract<ComponentModel, { kind: 'igbt' }> = { ...GENERIC_IGBT, polarity: -1, vth: -4.5 };
 
 const MAX_EXP_ARG = 80;
 

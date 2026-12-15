@@ -1,5 +1,50 @@
 [
   {
+    "name": "RDER71H221K0K1H03B",
+    "hint": "Murata X7R ceramic · 220 pF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 2.2e-10,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDER71H471K0K1H03B",
+    "hint": "Murata X7R ceramic · 470 pF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 4.7e-10,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDER71H102K0K1H03B",
+    "hint": "Murata X7R ceramic · 1 nF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 1e-9,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDER72A102K0K1H03B",
+    "hint": "Murata X7R ceramic · 1 nF · 100 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 1e-9,
+      "volts": 100
+    }
+  },
+  {
+    "name": "RDER71H222K0K1H03B",
+    "hint": "Murata X7R ceramic · 2.2 nF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 2.2e-9,
+      "volts": 50
+    }
+  },
+  {
     "name": "RDER71H472K0K1H03B",
     "hint": "Murata X7R ceramic · 4.7 nF · 50 V",
     "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
@@ -18,12 +63,39 @@
     }
   },
   {
+    "name": "RDER72A103K0K1H03B",
+    "hint": "Murata X7R ceramic · 10 nF · 100 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 1e-8,
+      "volts": 100
+    }
+  },
+  {
+    "name": "RDER71H223K0K1H03B",
+    "hint": "Murata X7R ceramic · 22 nF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 2.2e-8,
+      "volts": 50
+    }
+  },
+  {
     "name": "RDER71H473K0K1H03B",
     "hint": "Murata X7R ceramic · 47 nF · 50 V",
     "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
     "settings": {
       "value": 4.7e-8,
       "volts": 50
+    }
+  },
+  {
+    "name": "RDER72A473K1K1H03B",
+    "hint": "Murata X7R ceramic · 47 nF · 100 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 4.7e-8,
+      "volts": 100
     }
   },
   {
@@ -45,12 +117,57 @@
     }
   },
   {
+    "name": "RDER71H224K1K1H03B",
+    "hint": "Murata X7R ceramic · 220 nF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 2.2e-7,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDER71H474K1K1H03B",
+    "hint": "Murata X7R ceramic · 470 nF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 4.7e-7,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDEC71E105K0K1H03B",
+    "hint": "Murata X7S ceramic · 1 µF · 25 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 0.000001,
+      "volts": 25
+    }
+  },
+  {
+    "name": "RDER71H105K2K1H03B",
+    "hint": "Murata X7R ceramic · 1 µF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 0.000001,
+      "volts": 50
+    }
+  },
+  {
     "name": "RDER72A105K2K1H03B",
     "hint": "Murata X7R ceramic · 1 µF · 100 V",
     "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
     "settings": {
       "value": 0.000001,
       "volts": 100
+    }
+  },
+  {
+    "name": "RDER71H225K2K1H03B",
+    "hint": "Murata X7R ceramic · 2.2 µF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 0.0000022,
+      "volts": 50
     }
   },
   {
@@ -68,6 +185,24 @@
     "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
     "settings": {
       "value": 0.00001,
+      "volts": 25
+    }
+  },
+  {
+    "name": "RDEC71H106K3K1H03B",
+    "hint": "Murata X7S ceramic · 10 µF · 50 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 0.00001,
+      "volts": 50
+    }
+  },
+  {
+    "name": "RDEC71E226K3K1H03B",
+    "hint": "Murata X7S ceramic · 22 µF · 25 V",
+    "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/RDE_X7R_X7S_25V-100V_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130222",
+    "settings": {
+      "value": 0.000022,
       "volts": 25
     }
   }

@@ -18,6 +18,7 @@ const QUICK_WINDOW_MS = 600; // right after a bubble went away, the next one app
 export function installTooltips(): void {
   const bubble = new TipBubble('below');
   let current: HTMLElement | null = null; // the element whose tip is being tracked
+  let shownText = '';
   let timer = 0;
   let lastHidden = 0;
 
@@ -40,7 +41,10 @@ export function installTooltips(): void {
 
   /** Put the title back (screen readers and the next hover use it). */
   const give = (el: HTMLElement): void => {
-    if (el.dataset.tip !== undefined && !el.hasAttribute('title')) el.setAttribute('title', el.dataset.tip);
+    if (el.dataset.tip !== undefined) {
+      if (!el.hasAttribute('title')) el.setAttribute('title', el.dataset.tip);
+      delete el.dataset.tip;
+    }
   };
 
   const hideBubble = (): void => {
@@ -55,14 +59,22 @@ export function installTooltips(): void {
     if (!text || !el.isConnected) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) return;
+    shownText = text;
     bubble.show(el, text, preferredVerticalSide({ left: r.left, top: r.top, width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight }));
   };
+
+  const updates = new MutationObserver(() => {
+    if (!current) return;
+    take(current);
+    if (bubble.visible && textOf(current) !== shownText) showNow(current);
+  });
 
   const enter = (el: HTMLElement, immediate: boolean): void => {
     if (el === current) return;
     leave();
     current = el;
     take(el);
+    updates.observe(el, { attributes: true, attributeFilter: ['title', 'data-tip'] });
     if (!textOf(el)) return;
     const wait = immediate || performance.now() - lastHidden < QUICK_WINDOW_MS ? 0 : SHOW_DELAY_MS;
     if (wait === 0) showNow(el);
@@ -70,6 +82,7 @@ export function installTooltips(): void {
   };
 
   function leave(): void {
+    updates.disconnect();
     hideBubble();
     if (current) give(current);
     current = null;
@@ -96,16 +109,6 @@ export function installTooltips(): void {
     true,
   );
 
-  // Code may set a new title while the element is hovered (e.g. Start becomes Pause): keep the bubble current.
-  document.addEventListener(
-    'pointermove',
-    () => {
-      if (!current || current.getAttribute('title') === null) return;
-      take(current);
-      if (bubble.visible) showNow(current);
-    },
-    true,
-  );
 
   document.addEventListener('pointerdown', hideBubble, true);
 

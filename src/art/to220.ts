@@ -1,4 +1,5 @@
 import { svgDoc, type PartArt } from './common';
+import { fitMarking } from './marking';
 
 // Power transistor in a TO-220 package seen from the front: tinned metal
 // tab with its mounting hole on top, black epoxy body, three flat leads that
@@ -34,7 +35,7 @@ const defs = `
   <stop offset="0" stop-color="#7d838b"/><stop offset=".42" stop-color="#f1f3f5"/><stop offset="1" stop-color="#666b72"/>
 </linearGradient>`;
 
-function to220(marking: string, code: string): string {
+function to220(marking: string, code: string | null, size = 11): string {
   const body = `
 ${lead(20)}${lead(40)}${lead(60)}
 <path d="${TAB}" fill="url(#tab)" fill-rule="evenodd"/>
@@ -45,8 +46,8 @@ ${lead(20)}${lead(40)}${lead(60)}
 <path d="M6 99.8H74" stroke="#000" stroke-opacity=".6" stroke-width="1"/>
 <path d="${BODY}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width=".7"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#b4b7bd" text-anchor="middle">
-  <text x="40" y="66" font-size="11" font-weight="bold">${marking}</text>
-  <text x="40" y="78" font-size="6.5" fill-opacity=".8">${code}</text>
+  <text x="40" y="${code === null ? 72 : 66}" font-size="${size}" font-weight="bold">${marking}</text>${code === null ? '' : `
+  <text x="40" y="78" font-size="6.5" fill-opacity=".8">${code}</text>`}
 </g>
 <circle cx="40" cy="90" r="3" fill="#000" fill-opacity=".3"/>`;
   return svgDoc(4, 7, defs, body);
@@ -56,3 +57,16 @@ ${lead(20)}${lead(40)}${lead(60)}
 export const NMOS_ART: PartArt = { cols: 4, rows: 7, svg: to220('N-FET', 'LL 2318') };
 /** P-channel MOSFET. */
 export const PMOS_ART: PartArt = { cols: 4, rows: 7, svg: to220('P-FET', 'P 2318') };
+
+const cache = new Map<string, string>();
+/**
+ * The MOSFET printed with a chosen part number (cached per name; the body is
+ * 74 wide), or null when it does not fit (the default marking stays).
+ */
+export function mosfetArt(name: string | undefined): { key: string; svg: string } | null {
+  const size = name === undefined ? null : fitMarking(name, 64, 11, 6);
+  if (name === undefined || size === null) return null;
+  let svg = cache.get(name);
+  if (!svg) cache.set(name, svg = to220(name, null, size));
+  return { key: `n:${name}`, svg };
+}

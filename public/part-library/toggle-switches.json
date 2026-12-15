@@ -16,9 +16,49 @@
     }
   },
   {
+    "name": "WT11T",
+    "hint": "NKK sealed SPST, screw terminals · 10 A at 125 V AC or 30 V DC",
+    "datasheet": "https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=WT11T",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "WT11L",
+    "hint": "NKK sealed SPST, wire leads · 10 A at 125 V AC or 30 V DC",
+    "datasheet": "https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=WT11L",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "631H/2",
+    "hint": "APEM panel-mount SPST · 15 A at 250 V AC",
+    "datasheet": "https://at.farnell.com/en-AT/apem/631h-2/switch-spst-15a-250vac-solder/dp/1082324",
+    "settings": {
+      "contactAmps": 15
+    }
+  },
+  {
+    "name": "2FA53-73",
+    "hint": "Carling panel-mount SPST · 15 A at 125 V AC",
+    "datasheet": "https://export.farnell.com/carling-technologies/2fa53-73-tabs/switch-toggle-spst-15a-125vac/dp/2787237",
+    "settings": {
+      "contactAmps": 15
+    }
+  },
+  {
     "name": "S1A",
     "hint": "NKK panel-mount SPST · 15 A AC, 20 A DC",
     "datasheet": "https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=S1A",
+    "settings": {
+      "contactAmps": 20
+    }
+  },
+  {
+    "name": "S1F",
+    "hint": "NKK panel-mount SPST · 15 A AC, 20 A DC",
+    "datasheet": "https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=S1F",
     "settings": {
       "contactAmps": 20
     }

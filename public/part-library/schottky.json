@@ -82,5 +82,161 @@
       "diodeForwardAmps": 0.2,
       "diodeReverseVolts": 30
     }
+  },
+  {
+    "name": "1N5820",
+    "hint": "3 A axial Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88526/1n5820.pdf",
+    "settings": {
+      "diodeIs": 0.000021,
+      "diodeN": 1.08,
+      "diodeRs": 0.025,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 20
+    }
+  },
+  {
+    "name": "1N5821",
+    "hint": "3 A axial Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88526/1n5820.pdf",
+    "settings": {
+      "diodeIs": 0.000013,
+      "diodeN": 1.08,
+      "diodeRs": 0.027,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 30
+    }
+  },
+  {
+    "name": "SS12",
+    "hint": "1 A SMD Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88746/ss12.pdf",
+    "settings": {
+      "diodeIs": 0.000016,
+      "diodeN": 1.06,
+      "diodeRs": 0.108,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 20
+    }
+  },
+  {
+    "name": "SS16",
+    "hint": "1 A SMD Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88746/ss12.pdf",
+    "settings": {
+      "diodeIs": 3.5e-8,
+      "diodeN": 1.06,
+      "diodeRs": 0.13,
+      "diodeForwardAmps": 1,
+      "diodeReverseVolts": 60
+    }
+  },
+  {
+    "name": "SS32",
+    "hint": "3 A SMD Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88751/ss32.pdf",
+    "settings": {
+      "diodeIs": 0.00006,
+      "diodeN": 1.06,
+      "diodeRs": 0.042,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 20
+    }
+  },
+  {
+    "name": "SS36",
+    "hint": "3 A SMD Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88751/ss32.pdf",
+    "settings": {
+      "diodeIs": 5.1e-8,
+      "diodeN": 1.06,
+      "diodeRs": 0.043,
+      "diodeForwardAmps": 3,
+      "diodeReverseVolts": 60
+    }
+  },
+  {
+    "name": "SB520",
+    "hint": "5 A axial Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88721/sb520.pdf",
+    "settings": {
+      "diodeIs": 0.000012,
+      "diodeN": 1.06,
+      "diodeRs": 0.015,
+      "diodeForwardAmps": 5,
+      "diodeReverseVolts": 20
+    }
+  },
+  {
+    "name": "SB540",
+    "hint": "5 A axial Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88721/sb520.pdf",
+    "settings": {
+      "diodeIs": 0.000012,
+      "diodeN": 1.06,
+      "diodeRs": 0.015,
+      "diodeForwardAmps": 5,
+      "diodeReverseVolts": 40
+    }
+  },
+  {
+    "name": "SB560",
+    "hint": "5 A axial Schottky rectifier",
+    "datasheet": "https://www.vishay.com/docs/88721/sb520.pdf",
+    "settings": {
+      "diodeIs": 3.7e-7,
+      "diodeN": 1.06,
+      "diodeRs": 0.026,
+      "diodeForwardAmps": 5,
+      "diodeReverseVolts": 60
+    }
+  },
+  {
+    "name": "BAT42",
+    "hint": "Small-signal Schottky diode",
+    "datasheet": "https://www.vishay.com/docs/85660/bat42.pdf",
+    "settings": {
+      "diodeIs": 9.2e-8,
+      "diodeN": 1.05,
+      "diodeRs": 1.5,
+      "diodeForwardAmps": 0.2,
+      "diodeReverseVolts": 30
+    }
+  },
+  {
+    "name": "BAT43",
+    "hint": "Small-signal Schottky diode",
+    "datasheet": "https://www.vishay.com/docs/85660/bat42.pdf",
+    "settings": {
+      "diodeIs": 1.6e-7,
+      "diodeN": 1.05,
+      "diodeRs": 1.6,
+      "diodeForwardAmps": 0.2,
+      "diodeReverseVolts": 30
+    }
+  },
+  {
+    "name": "BAT46",
+    "hint": "100 V small-signal Schottky diode",
+    "datasheet": "https://www.vishay.com/docs/85662/bat46.pdf",
+    "settings": {
+      "diodeIs": 2.5e-8,
+      "diodeN": 1.1,
+      "diodeRs": 1.4,
+      "diodeForwardAmps": 0.15,
+      "diodeReverseVolts": 100
+    }
+  },
+  {
+    "name": "BAT85S",
+    "hint": "Small-signal Schottky diode",
+    "datasheet": "https://www.vishay.com/docs/85513/bat85s.pdf",
+    "settings": {
+      "diodeIs": 3.7e-8,
+      "diodeN": 1.05,
+      "diodeRs": 2.8,
+      "diodeForwardAmps": 0.2,
+      "diodeReverseVolts": 30
+    }
   }
 ]

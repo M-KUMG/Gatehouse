@@ -1,4 +1,5 @@
 import { attachDrop } from './droplight';
+import { t, uiAttribute, uiText } from './i18n';
 import { loadPartCatalog, type PartCatalog, type PartPreset } from './partpresets';
 import { searchNamed } from './partsearch';
 import type { PartType } from './parts';
@@ -14,12 +15,13 @@ export function partPresetSearch(type: PartType, catalog: PartCatalog, current: 
   input.spellcheck = false;
   input.autocomplete = 'off';
   const { label } = catalog;
+  const params = { family: () => t(label) };
   const listId = `${type.id}-preset-options`;
   input.setAttribute('role', 'combobox');
-  input.setAttribute('aria-label', `Search ${label} presets`);
+  uiAttribute(input, 'aria-label', 'Search {family} presets', params);
   input.setAttribute('aria-autocomplete', 'list');
   input.setAttribute('aria-controls', listId);
-  input.placeholder = current ?? `Search ${label} presets`;
+  uiAttribute(input, 'placeholder', current ? '{name}' : 'Search {family} presets', current ? { name: current } : params);
 
   const fold = document.createElement('div');
   fold.className = 'part-preset-fold';
@@ -28,7 +30,7 @@ export function partPresetSearch(type: PartType, catalog: PartCatalog, current: 
   list.className = 'part-preset-options';
   list.id = listId;
   list.setAttribute('role', 'listbox');
-  list.setAttribute('aria-label', `${label} presets`);
+  uiAttribute(list, 'aria-label', '{family} presets', params);
   const status = document.createElement('div');
   status.className = 'part-preset-status';
   status.setAttribute('role', 'status');
@@ -66,7 +68,7 @@ export function partPresetSearch(type: PartType, catalog: PartCatalog, current: 
     if (!apply(preset)) return;
     current = preset.name;
     input.value = '';
-    input.placeholder = preset.name;
+    uiAttribute(input, 'placeholder', '{name}', { name: preset.name });
     setOpen(false);
   };
 
@@ -90,9 +92,10 @@ export function partPresetSearch(type: PartType, catalog: PartCatalog, current: 
       return option;
     });
     list.replaceChildren(...options);
-    status.textContent = loading ? 'Loading presets…' : !presets ? 'Presets are unavailable. Search again to retry.'
-      : matches.length === 0 ? `No matching ${label} presets.` : '';
-    status.hidden = status.textContent === '';
+    const message = loading ? 'Loading presets…' : !presets ? 'Presets are unavailable. Search again to retry.'
+      : matches.length === 0 ? 'No matching {family} presets.' : '';
+    uiText(status, message, params);
+    status.hidden = message === '';
   };
 
   const show = (): void => {

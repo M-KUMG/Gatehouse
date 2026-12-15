@@ -28,6 +28,7 @@ import {
   tabMenuItems,
 } from './panels';
 import { installDropPreview } from './droppreview';
+import { onLanguageChange, refreshTranslations, t } from '../i18n';
 import { browserStorage, clearLayout, loadLayout, saveLayout, type LayoutStorage } from './persist';
 
 // 'absolute': the drop preview is ONE overlay that glides from window to window
@@ -74,6 +75,16 @@ export class DockLayout {
     // One card for the "where will it land" preview, which also glides from window to window.
     installDropPreview(host);
     this.restore();
+    const translateTabs = (): void => {
+      for (const panel of this.api.panels) {
+        const title = panel.id === EDITOR_ID ? 'Circuit' : findWindow(panel.id)?.title;
+        if (title) panel.api.setTitle(t(title));
+      }
+    };
+    translateTabs();
+    onLanguageChange(translateTabs);
+    // Dockview can detach a hidden pane. Refresh its labels when it returns after a language change.
+    this.api.onDidActivePanelChange(() => queueMicrotask(() => refreshTranslations(host)));
     this.api.onDidLayoutChange(this.scheduleSave);
     this.api.onDidAddPanel(this.changed);
     this.api.onDidRemovePanel(this.changed);
@@ -108,7 +119,7 @@ export class DockLayout {
     }
     if (id === EDITOR_ID) return this.reset(); // can not happen (it is never closed), but never leave the app without its grid
     const spec = findWindow(id);
-    if (spec) this.api.addPanel({ id, component: id, title: spec.title, ...this.defaultPlace(id) });
+    if (spec) this.api.addPanel({ id, component: id, title: t(spec.title), ...this.defaultPlace(id) });
   }
 
   /** Close a window; the Circuit panel stays. */
@@ -147,7 +158,7 @@ export class DockLayout {
 
   private buildDefault(): void {
     this.api.clear();
-    this.api.addPanel({ id: EDITOR_ID, component: EDITOR_ID, title: 'Circuit' });
+    this.api.addPanel({ id: EDITOR_ID, component: EDITOR_ID, title: t('Circuit') });
   }
 
   private editorPanel(): IDockviewPanel | undefined {

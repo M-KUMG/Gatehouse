@@ -29,6 +29,7 @@
 //   at most once per animation frame; every row is planned per pixel column
 //   (timeaxis.ts planTrace), so a million edges cost the same as a few.
 
+import { t, uiAttribute, uiText } from '../i18n';
 import './serialconsole.css';
 import './scope.css';
 import { boardsInOrder } from '../boardcontrols';
@@ -181,15 +182,15 @@ export class LogicAnalyzerWindow {
     const bar = document.createElement('div');
     bar.className = 'scope-bar';
     this.boardSelect.className = 'serial-select';
-    this.boardSelect.setAttribute('aria-label', 'Board');
-    this.boardSelect.title = 'Board of the pin to add';
+    uiAttribute(this.boardSelect, 'aria-label', 'Board');
+    uiAttribute(this.boardSelect, 'title', 'Board of the pin to add');
     this.pinSelect.className = 'serial-select';
-    this.pinSelect.setAttribute('aria-label', 'Pin');
-    this.pinSelect.title = 'Pin to add as a channel';
+    uiAttribute(this.pinSelect, 'aria-label', 'Pin');
+    uiAttribute(this.pinSelect, 'title', 'Pin to add as a channel');
     button(this.addButton, 'Add channel', 'Record this pin from now on while its board runs');
     this.busKind.className = 'serial-select';
-    this.busKind.setAttribute('aria-label', 'Decoder type');
-    this.busKind.title = 'Bus to decode on the board above';
+    uiAttribute(this.busKind, 'aria-label', 'Decoder type');
+    uiAttribute(this.busKind, 'title', 'Bus to decode on the board above');
     this.busKind.append(option('i2c', 'I2C (SDA, SCL)'), option('spi', 'SPI (MOSI, MISO, SCK, CS)'));
     button(this.addBusButton, 'Add decoder', 'Record the bus pins and decode them (the board above; pins can be changed in the row)');
     button(this.holdButton, 'Hold', 'Freeze the display (recording goes on)');
@@ -211,7 +212,7 @@ export class LogicAnalyzerWindow {
     this.plot.className = 'scope-plot';
     this.canvas.className = 'scope-canvas';
     this.canvas.tabIndex = 0;
-    this.canvas.setAttribute('aria-label', 'Traces');
+    uiAttribute(this.canvas, 'aria-label', 'Traces');
     this.hint.className = 'serial-hint';
     this.plot.append(this.canvas);
     body.append(this.list, this.plot, this.hint);
@@ -289,7 +290,8 @@ export class LogicAnalyzerWindow {
         ? 'No board in the project'
         : 'Pick a board and a pin, then Add channel; or add an I2C / SPI decoder. Pins are recorded while their board runs.'
       : '';
-    if (this.hint.textContent !== hint) this.hint.textContent = hint;
+    const displayHint = t(hint);
+    if (this.hint.textContent !== displayHint) this.hint.textContent = displayHint;
     this.hint.hidden = hint === '';
     if (this.dirty) this.scheduleDraw();
   }
@@ -317,7 +319,7 @@ export class LogicAnalyzerWindow {
     const sel = this.boardSelect;
     if (signature !== this.boardOptions || sel.options.length === 0) {
       this.boardOptions = signature;
-      sel.replaceChildren(...(items.length > 0 ? items.map(([v, t]) => option(v, t)) : [option('', 'No board')]));
+      sel.replaceChildren(...(items.length > 0 ? items.map(([v, t]) => option(v, t)) : [option('', 'No board', true)]));
     }
     if (sel.value !== this.boardChoice) sel.value = this.boardChoice;
     sel.disabled = items.length === 0;
@@ -420,8 +422,7 @@ export class LogicAnalyzerWindow {
     const header = document.createElement('div');
     header.className = 'scope-list-header';
     header.style.height = `${AXIS_H}px`;
-    header.textContent = this.channels.length > 0 ? 'Channels' : '';
-    header.textContent = this.channels.length + this.buses.length > 0 ? 'Channels' : '';
+    uiText(header, this.channels.length + this.buses.length > 0 ? 'Channels' : '');
     const rows = [...this.channels.map((ch) => this.channelRow(ch)), ...this.buses.map((b) => this.busRow(b))];
     this.list.replaceChildren(header, ...rows);
   }
@@ -439,8 +440,8 @@ export class LogicAnalyzerWindow {
     name.className = 'scope-name';
     name.value = ch.name;
     name.spellcheck = false;
-    name.setAttribute('aria-label', 'Channel name');
-    name.title = 'Rename the channel';
+    uiAttribute(name, 'aria-label', 'Channel name');
+    uiAttribute(name, 'title', 'Rename the channel');
     name.addEventListener('keydown', (e) => {
       e.stopPropagation(); // typing belongs to the field, not to the grid or the project shortcuts
       if (e.key === 'Enter' || e.key === 'Escape') name.blur();
@@ -454,8 +455,8 @@ export class LogicAnalyzerWindow {
     remove.type = 'button';
     remove.className = 'scope-remove';
     remove.textContent = '×';
-    remove.title = 'Remove the channel (stops recording it)';
-    remove.setAttribute('aria-label', 'Remove channel');
+    uiAttribute(remove, 'title', 'Remove the channel (stops recording it)');
+    uiAttribute(remove, 'aria-label', 'Remove channel');
     remove.addEventListener('click', () => this.removeChannel(ch));
     top.append(name, remove);
 
@@ -508,8 +509,8 @@ export class LogicAnalyzerWindow {
     name.className = 'scope-name';
     name.value = row.name;
     name.spellcheck = false;
-    name.setAttribute('aria-label', 'Decoder name');
-    name.title = 'Rename the decoder';
+    uiAttribute(name, 'aria-label', 'Decoder name');
+    uiAttribute(name, 'title', 'Rename the decoder');
     name.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.key === 'Enter' || e.key === 'Escape') name.blur();
@@ -523,8 +524,8 @@ export class LogicAnalyzerWindow {
     remove.type = 'button';
     remove.className = 'scope-remove';
     remove.textContent = '×';
-    remove.title = 'Remove the decoder (stops recording pins nothing else uses)';
-    remove.setAttribute('aria-label', 'Remove decoder');
+    uiAttribute(remove, 'title', 'Remove the decoder (stops recording pins nothing else uses)');
+    uiAttribute(remove, 'aria-label', 'Remove decoder');
     remove.addEventListener('click', () => this.removeBus(row));
     top.append(name, remove);
     el.append(top);
@@ -533,7 +534,7 @@ export class LogicAnalyzerWindow {
     const pins = part ? pinItems(part) : [];
     const pinPicker = (index: number, label: string, optional: boolean): HTMLLabelElement => {
       const items: [string, string][] = [...(optional ? ([['', '–']] as [string, string][]) : []), ...pins];
-      const picker = select(`${label} pin`, items, row.pins[index] ?? '');
+      const picker = select('{signal} pin', items, row.pins[index] ?? '', { signal: label });
       picker.addEventListener('change', () => {
         const old = row.pins[index];
         const chosen = picker.value === '' ? null : picker.value;
@@ -554,8 +555,14 @@ export class LogicAnalyzerWindow {
       el.append(line(pinPicker(0, 'SDA', false), pinPicker(1, 'SCL', false)));
       return el;
     }
-    const mode = select('SPI mode', [['0', 'Mode 0'], ['1', 'Mode 1'], ['2', 'Mode 2'], ['3', 'Mode 3']], String(row.spi.mode));
-    mode.title = 'SPI mode: clock idle level and the edge the data is read on (0: low, rising; 1: low, falling; 2: high, falling; 3: high, rising)';
+    const mode = select('SPI mode', [], String(row.spi.mode));
+    for (const number of [0, 1, 2, 3]) {
+      const item = option(String(number), '');
+      uiText(item, 'Mode {number}', { number });
+      mode.add(item);
+    }
+    mode.value = String(row.spi.mode);
+    uiAttribute(mode, 'title', 'SPI mode: clock idle level and the edge the data is read on (0: low, rising; 1: low, falling; 2: high, falling; 3: high, rising)');
     mode.addEventListener('change', () => {
       row.spi = { ...row.spi, mode: Number(mode.value) as SpiMode };
       this.invalidate();
@@ -849,23 +856,24 @@ function pinItems(part: PlacedPart): [string, string][] {
 function button(b: HTMLButtonElement, text: string, title: string): void {
   b.type = 'button';
   b.className = 'serial-button';
-  b.textContent = text;
-  b.title = title;
+  uiText(b, text);
+  uiAttribute(b, 'title', title);
 }
 
-function option(value: string, text: string): HTMLOptionElement {
+function option(value: string, text: string, localize = false): HTMLOptionElement {
   const o = document.createElement('option');
   o.value = value;
-  o.textContent = text;
+  if (localize) uiText(o, text);
+  else o.textContent = text;
   return o;
 }
 
-function select(label: string, items: readonly [string, string][], value: string): HTMLSelectElement {
+function select(label: string, items: readonly [string, string][], value: string, params?: Record<string, string>): HTMLSelectElement {
   const s = document.createElement('select');
   s.className = 'serial-select scope-small-select';
-  s.setAttribute('aria-label', label);
-  s.title = label;
-  s.append(...items.map(([v, t]) => option(v, t)));
+  uiAttribute(s, 'aria-label', label, params);
+  uiAttribute(s, 'title', label, params);
+  s.append(...items.map(([v, t]) => option(v, t, true)));
   s.value = value;
   return s;
 }
@@ -874,7 +882,7 @@ function field(text: string, control: HTMLElement): HTMLLabelElement {
   const l = document.createElement('label');
   l.className = 'serial-field';
   const span = document.createElement('span');
-  span.textContent = text;
+  uiText(span, text);
   l.append(span, control);
   return l;
 }

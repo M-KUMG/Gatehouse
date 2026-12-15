@@ -9,12 +9,39 @@
     }
   },
   {
+    "name": "MB4S",
+    "hint": "Vishay · 0.5 A average, 400 V peak reverse",
+    "datasheet": "https://www.vishay.com/en/product/88661/",
+    "settings": {
+      "value": 0.5,
+      "volts": 400
+    }
+  },
+  {
     "name": "MB6S",
     "hint": "Vishay · 0.5 A average, 600 V peak reverse",
     "datasheet": "https://www.vishay.com/en/product/88661/",
     "settings": {
       "value": 0.5,
       "volts": 600
+    }
+  },
+  {
+    "name": "DF06M",
+    "hint": "Vishay · 1 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88571/dfm.pdf",
+    "settings": {
+      "value": 1,
+      "volts": 600
+    }
+  },
+  {
+    "name": "DF10M",
+    "hint": "Vishay · 1 A average, 1000 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88571/dfm.pdf",
+    "settings": {
+      "value": 1,
+      "volts": 1000
     }
   },
   {
@@ -27,12 +54,30 @@
     }
   },
   {
+    "name": "W02G",
+    "hint": "Vishay · 1.5 A average, 200 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88769/w005g.pdf",
+    "settings": {
+      "value": 1.5,
+      "volts": 200
+    }
+  },
+  {
     "name": "W04G",
     "hint": "Vishay · 1.5 A average, 400 V peak reverse",
     "datasheet": "https://www.vishay.com/docs/88769/w005g.pdf",
     "settings": {
       "value": 1.5,
       "volts": 400
+    }
+  },
+  {
+    "name": "W06G",
+    "hint": "Vishay · 1.5 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88769/w005g.pdf",
+    "settings": {
+      "value": 1.5,
+      "volts": 600
     }
   },
   {
@@ -54,6 +99,15 @@
     }
   },
   {
+    "name": "GBU4J",
+    "hint": "Vishay · 4 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88614/gbu4a.pdf",
+    "settings": {
+      "value": 4,
+      "volts": 600
+    }
+  },
+  {
     "name": "GBU4M",
     "hint": "Vishay · 4 A average, 1000 V peak reverse",
     "datasheet": "https://www.vishay.com/docs/88614/gbu4a.pdf",
@@ -63,11 +117,83 @@
     }
   },
   {
+    "name": "KBU6J",
+    "hint": "Vishay · 6 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/98732/kbu6.pdf",
+    "settings": {
+      "value": 6,
+      "volts": 600
+    }
+  },
+  {
+    "name": "GBU6J",
+    "hint": "Vishay · 6 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88615/gbu6a.pdf",
+    "settings": {
+      "value": 6,
+      "volts": 600
+    }
+  },
+  {
     "name": "KBU6M",
     "hint": "Vishay · 6 A average, 1000 V peak reverse",
     "datasheet": "https://www.vishay.com/docs/98732/kbu6.pdf",
     "settings": {
       "value": 6,
+      "volts": 1000
+    }
+  },
+  {
+    "name": "GBU6M",
+    "hint": "Vishay · 6 A average, 1000 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88615/gbu6a.pdf",
+    "settings": {
+      "value": 6,
+      "volts": 1000
+    }
+  },
+  {
+    "name": "GBU8J",
+    "hint": "Vishay · 8 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88616/gbu8a.pdf",
+    "settings": {
+      "value": 8,
+      "volts": 600
+    }
+  },
+  {
+    "name": "GBU8M",
+    "hint": "Vishay · 8 A average, 1000 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88616/gbu8a.pdf",
+    "settings": {
+      "value": 8,
+      "volts": 1000
+    }
+  },
+  {
+    "name": "GBPC1210",
+    "hint": "Vishay · 12 A average, 1000 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+    "settings": {
+      "value": 12,
+      "volts": 1000
+    }
+  },
+  {
+    "name": "GBPC2506",
+    "hint": "Vishay · 25 A average, 600 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+    "settings": {
+      "value": 25,
+      "volts": 600
+    }
+  },
+  {
+    "name": "GBPC3510",
+    "hint": "Vishay · 35 A average, 1000 V peak reverse",
+    "datasheet": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+    "settings": {
+      "value": 35,
       "volts": 1000
     }
   }

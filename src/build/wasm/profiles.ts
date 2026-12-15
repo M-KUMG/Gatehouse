@@ -12,11 +12,11 @@ export interface BoardProfile {
   mcu: string;
   /** GCC multilib / ld emulation (avr5 for the ATmega328P). */
   arch: string;
-  /** F_CPU value as Arduino defines it. */
+  /** F_CPU value for the target board. */
   fCpu: string;
   /** Preprocessor defines (without -D), board and MCU ones included. */
   defines: readonly string[];
-  /** Arduino core variant name (the pins_arduino.h folder). */
+  /** Core variant name (the pins_arduino.h folder). */
   variant: string;
   /** Include directories in the tools' filesystem, before the sketch's own. */
   systemIncludeDirs: readonly string[];
@@ -26,7 +26,7 @@ export interface BoardProfile {
   /** cc1plus flags that the avr-gcc driver would add for this MCU. */
   targetFlags: readonly string[];
   /**
-   * Compile flags: Arduino's C++ recipe without -c (cc1plus emits assembly),
+   * Compile flags: The core’s C++ recipe without -c (cc1plus emits assembly),
    * -flto (no LTO plugin) and -MMD (dependency files are not used: the object
    * cache key includes every sketch header). -g stays so ld can name the
    * source line of an undefined reference; it does not change the hex.
@@ -91,13 +91,13 @@ const avr328 = (id: string, name: string, boardDefine: string, notes?: string): 
 });
 
 export const BOARD_PROFILES: Readonly<Record<string, BoardProfile>> = {
-  uno: avr328('uno', 'Arduino Uno', 'ARDUINO_AVR_UNO'),
+  uno: avr328('uno', 'Uno', 'ARDUINO_AVR_UNO'),
   nano: avr328(
     'nano',
-    'Arduino Nano',
+    'Nano',
     'ARDUINO_AVR_NANO',
     'Built with the Uno\'s "standard" variant: the sysroot pack has no "eightanaloginputs" variant, so A6 and A7 are not defined. ' +
-      'The precompiled core was built for the Uno (ARDUINO_AVR_UNO), which is the same ATmega328P code.',
+      'The precompiled core was built for the Uno, which is the same ATmega328P code.',
   ),
 };
 

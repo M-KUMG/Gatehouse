@@ -9,6 +9,7 @@
 // barposition.ts.
 
 import { clampPosition, keyStep, parseSavedPositions, type BarPosition } from './barposition';
+import { uiAttribute } from './i18n';
 
 const STORAGE_KEY = 'gatehouse.bars';
 const DRAG_THRESHOLD = 3; // px of movement before a press on the bar counts as a drag
@@ -50,8 +51,8 @@ export function makeDraggable({ id, bar, area, label }: DraggableBarOptions): vo
   grip.className = 'bar-grip';
   grip.tabIndex = 0;
   grip.setAttribute('role', 'button');
-  grip.setAttribute('aria-label', `Move the ${label} (arrow keys; double click to put it back)`);
-  grip.title = `Drag to move the ${label} · double click to put it back`;
+  uiAttribute(grip, 'aria-label', `Move the ${label} (arrow keys; double click to put it back)`);
+  uiAttribute(grip, 'title', `Drag to move the ${label} · double click to put it back`);
   grip.innerHTML =
     '<svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true" fill="currentColor">' +
     '<circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/>' +

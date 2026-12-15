@@ -4,6 +4,7 @@
 // user in localStorage). UI-only state: nothing here is saved in the project
 // or recorded in the undo history. The show rule is in welcomemodel.ts.
 
+import { uiAttribute, uiText } from './i18n';
 import { APP_NAME } from './app';
 import { shouldShowWelcome } from './welcomemodel';
 
@@ -42,7 +43,7 @@ export class Welcome {
     root.className = 'welcome';
     root.hidden = true;
     root.setAttribute('role', 'region');
-    root.setAttribute('aria-label', 'Getting started');
+    uiAttribute(root, 'aria-label', 'Getting started');
 
     const card = document.createElement('div');
     card.className = 'welcome-card';
@@ -51,8 +52,8 @@ export class Welcome {
     close.type = 'button';
     close.className = 'welcome-close';
     close.textContent = '×';
-    close.title = 'Hide this for good';
-    close.setAttribute('aria-label', 'Hide the getting started card for good');
+    uiAttribute(close, 'title', 'Hide this for good');
+    uiAttribute(close, 'aria-label', 'Hide the getting started card for good');
     close.addEventListener('click', () => {
       this.dismissed = true;
       rememberDismissed();
@@ -61,10 +62,10 @@ export class Welcome {
 
     const title = document.createElement('h2');
     title.className = 'welcome-title';
-    title.textContent = `Welcome to ${APP_NAME}`;
+    uiText(title, 'Welcome to {app}', { app: APP_NAME });
     const text = document.createElement('p');
     text.className = 'welcome-text';
-    text.textContent = 'Build a circuit and run real Arduino code on it. Pick a way to start:';
+    uiText(text, 'Build a circuit and run microcontroller code on it. Pick a way to start:');
 
     const list = document.createElement('div');
     list.className = 'welcome-actions';
@@ -74,10 +75,10 @@ export class Welcome {
       b.className = i === 0 ? 'welcome-action primary' : 'welcome-action';
       const name = document.createElement('span');
       name.className = 'welcome-action-name';
-      name.textContent = action.name;
+      uiText(name, action.name);
       const hint = document.createElement('span');
       hint.className = 'welcome-action-hint';
-      hint.textContent = action.hint;
+      uiText(hint, action.hint);
       b.append(name, hint);
       b.addEventListener('click', action.run);
       list.appendChild(b);
@@ -85,7 +86,7 @@ export class Welcome {
 
     const tip = document.createElement('p');
     tip.className = 'welcome-tip';
-    tip.textContent = 'Or drag any part from the menu on the right, or search for one. Press ? for the keyboard shortcuts.';
+    uiText(tip, 'Or drag any part from the menu on the right, or search for one. Press ? for the keyboard shortcuts.');
 
     card.append(close, title, text, list, tip);
     root.appendChild(card);

@@ -39,6 +39,8 @@ import './motion.css';
 import './solid.css'; // the Solid look (graphics setting), only active under data-graphics="solid"
 import { initGraphics } from './graphics';
 import { createGraphicsMenu } from './layout/graphicsmenu';
+import { createLanguageMenu } from './layout/languagemenu';
+import { onLanguageChange } from './i18n';
 
 initGraphics(); // before the interface is built, so it never shows the wrong look first
 
@@ -188,6 +190,8 @@ const controller = new ProjectController(
 const bar = controller.fileBar.element;
 bar.insertBefore(createWindowsMenu(layout), bar.querySelector('.project-name'));
 bar.insertBefore(createGraphicsMenu(), bar.querySelector('.project-name'));
+bar.insertBefore(createLanguageMenu(), bar.querySelector('.project-name'));
+onLanguageChange(view.requestRender);
 // The two small bars on the grid can be grabbed and moved (position saved per user, not in the project).
 makeDraggable({ id: 'file', bar, area: editorArea, label: 'file bar' });
 makeDraggable({ id: 'transport', bar: transport.element, area: editorArea, label: 'run controls' });
@@ -247,7 +251,7 @@ new ShortcutSheet(editorArea);
 const startExample = EXAMPLES.find((ex) => ex.name === 'LED + switch');
 const blinkExample = EXAMPLES.find((ex) => ex.name === 'Uno blink');
 const welcome = new Welcome(editorArea, [
-  { name: 'Add an Arduino board', hint: 'Place an Uno in the middle of the grid', run: () => void editor.placeAtCentre('uno') },
+  { name: 'Add a board', hint: 'Place an Uno in the middle of the grid', run: () => void editor.placeAtCentre('uno') },
   ...(startExample ? [{ name: 'Try a simple circuit', hint: startExample.hint, run: () => editor.loadExample(startExample.state) }] : []),
   ...(blinkExample ? [{ name: 'Run the blinking board', hint: blinkExample.hint, run: () => editor.loadExample(blinkExample.state) }] : []),
   { name: 'Open a project…', hint: 'Load a .gth file you saved earlier', run: () => void controller.open() },

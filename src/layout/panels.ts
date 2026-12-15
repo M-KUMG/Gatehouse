@@ -3,6 +3,7 @@
 // placeholder text is only the fallback for a window the app gives no content).
 
 import type { IContentRenderer, ITabRenderer } from 'dockview';
+import { refreshTranslations, uiText } from '../i18n';
 
 /**
  * Panel id and component name of the Circuit panel (the grid editor with the
@@ -40,7 +41,7 @@ export function placeholderRenderer(spec: WindowSpec): IContentRenderer {
   element.dataset.ghWindow = spec.id;
   const text = document.createElement('div');
   text.className = 'gh-window-placeholder';
-  text.textContent = spec.placeholder;
+  uiText(text, spec.placeholder);
   element.append(text);
   return { element, init: () => {} };
 }
@@ -53,7 +54,10 @@ export function contentRenderer(spec: WindowSpec, content: HTMLElement): IConten
   const element = document.createElement('div');
   element.className = 'gh-window-host';
   element.dataset.ghWindow = spec.id;
-  return { element, init: () => element.append(content) };
+  return { element, init: () => {
+    element.append(content);
+    refreshTranslations(element);
+  } };
 }
 
 /**

@@ -8,6 +8,54 @@
     }
   },
   {
+    "name": "730001",
+    "hint": "Legrand Synergy two-way, white · 10 AX, 250 V AC",
+    "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/synergy-single-pole-switch-1-gang-2-way-10-ax-250-v-white-730001",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "077011",
+    "hint": "Legrand Mosaic two-way · 10 AX, 250 V AC",
+    "datasheet": "https://assets.legrand.com/general/mediagrp/np-ft-gt/f00414en-08.pdf",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "752106",
+    "hint": "Legrand Valena Life two-way · 10 AX, 250 V AC",
+    "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/two-way-switch-valena-life-10-ax-250-v-with-cover-plate-white-752106",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "832001",
+    "hint": "Legrand Synergy Sleek two-way · 10 AX, 250 V AC",
+    "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/synergy-sleek-1-gang-2-way-switch-10ax-brushed-stainless-steel-832001",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "MGU3.103T.18N",
+    "hint": "Schneider Unica two-way, 1 module · 10 AX, 250 V AC",
+    "datasheet": "https://se.com/ww/en/product/MGU3.103T.18N/unica---rocker-switch---2-way---10-ax-250-vac---1-m---white/",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
+    "name": "MGU3.203T.18",
+    "hint": "Schneider Unica two-way, 2 modules · 10 AX, 250 V AC",
+    "datasheet": "https://www.se.com/ww/en/product/MGU3.203T.18/unica---rocker-switch---2-way---10-ax-250-vac---2-m---white/",
+    "settings": {
+      "contactAmps": 10
+    }
+  },
+  {
     "name": "752027",
     "hint": "Legrand Valena In’Matic two-way · 16 AX, 250 V AC",
     "datasheet": "https://www.legrand.com/ecatalogue/en/catalog/products/two-way-switch-valena-inmatic-16-ax-250-v-752027",

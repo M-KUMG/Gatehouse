@@ -2,7 +2,6 @@
 // the location text, and which messages can be clicked (they name a file that
 // exists in the board's tree and a line). No DOM.
 
-import { formatBytes } from '../build/buildtext';
 import type { BuildMessage, Severity } from '../build/wasm/diagnostics';
 import type { CompilerStatus } from '../build/wasm/worker/packs';
 
@@ -83,7 +82,7 @@ export function startsExpanded(m: Pick<BuildMessage, 'severity'>): boolean {
 // ---- the compiler row ---------------------------------------------------------------
 
 export type CompilerNote =
-  | { kind: 'download'; text: string; button: string }
+  | { kind: 'download'; text: string; downloadBytes: number }
   | { kind: 'unavailable'; text: string; hint: string; reason: string };
 
 const DEV_HINT = 'In development, run npm run toolchain:fetch and npm run toolchain:packs, then reload. Boards still run their .hex file.';
@@ -95,7 +94,7 @@ export function compilerNote(status: CompilerStatus | null): CompilerNote | null
     return {
       kind: 'download',
       text: 'The compiler is not downloaded yet. It downloads by itself the first time you build, and stays stored for offline use.',
-      button: `Download compiler now (${formatBytes(status.downloadBytes)})`,
+      downloadBytes: status.downloadBytes,
     };
   }
   const served = /not served/i.test(status.reason);

@@ -1,5 +1,16 @@
 [
   {
+    "name": "RE-140RA-2270",
+    "hint": "Mabuchi · 1.5 V, 8,100 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 1.5,
+      "motorNoLoadRpm": 8100,
+      "motorNoLoadAmps": 0.21,
+      "motorStallAmps": 2.1
+    }
+  },
+  {
     "name": "FA-130RA-18100",
     "hint": "Mabuchi · 3 V, 12,300 rpm unloaded",
     "datasheet": "https://product.mabuchi-motor.com/detail.html?id=10",
@@ -8,6 +19,61 @@
       "motorNoLoadRpm": 12300,
       "motorNoLoadAmps": 0.15,
       "motorStallAmps": 2.1
+    }
+  },
+  {
+    "name": "FA-130RA-2270",
+    "hint": "Mabuchi · 3 V, 16,400 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 3,
+      "motorNoLoadRpm": 16400,
+      "motorNoLoadAmps": 0.23,
+      "motorStallAmps": 3.92
+    }
+  },
+  {
+    "name": "RE-260RA-2670",
+    "hint": "Mabuchi · 3 V, 12,300 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 3,
+      "motorNoLoadRpm": 12300,
+      "motorNoLoadAmps": 0.2,
+      "motorStallAmps": 4.73
+    }
+  },
+  {
+    "name": "RE-280RA-2865",
+    "hint": "Mabuchi · 3 V, 9,200 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 3,
+      "motorNoLoadRpm": 9200,
+      "motorNoLoadAmps": 0.16,
+      "motorStallAmps": 4.7
+    }
+  },
+  {
+    "name": "FA-260RA-2670",
+    "hint": "Mabuchi · 3 V, 12,100 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 3,
+      "motorNoLoadRpm": 12100,
+      "motorNoLoadAmps": 0.21,
+      "motorStallAmps": 4.8
+    }
+  },
+  {
+    "name": "RF-300FA-12350",
+    "hint": "Mabuchi · 3 V, 3,500 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 3,
+      "motorNoLoadRpm": 3500,
+      "motorNoLoadAmps": 0.022,
+      "motorStallAmps": 0.39
     }
   },
   {
@@ -41,6 +107,105 @@
       "motorNoLoadRpm": 13400,
       "motorNoLoadAmps": 0.13,
       "motorStallAmps": 2.55
+    }
+  },
+  {
+    "name": "RF-500TB-14415",
+    "hint": "Mabuchi · 6 V, 3,700 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 6,
+      "motorNoLoadRpm": 3700,
+      "motorNoLoadAmps": 0.028,
+      "motorStallAmps": 0.65
+    }
+  },
+  {
+    "name": "RS-380SH-4045",
+    "hint": "Mabuchi · 7.2 V, 16,200 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 7.2,
+      "motorNoLoadRpm": 16200,
+      "motorNoLoadAmps": 0.5,
+      "motorStallAmps": 21.6
+    }
+  },
+  {
+    "name": "RF-370CA-15370",
+    "hint": "Mabuchi · 12 V, 5,600 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 5600,
+      "motorNoLoadAmps": 0.026,
+      "motorStallAmps": 1.06
+    }
+  },
+  {
+    "name": "FC-280SD-18165",
+    "hint": "Mabuchi · 12 V, 12,200 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 12200,
+      "motorNoLoadAmps": 0.095,
+      "motorStallAmps": 3.25
+    }
+  },
+  {
+    "name": "FK-280PA-20150",
+    "hint": "Mabuchi · 12 V, 12,000 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 12000,
+      "motorNoLoadAmps": 0.1,
+      "motorStallAmps": 3.8
+    }
+  },
+  {
+    "name": "RS-555VC-3267",
+    "hint": "Mabuchi · 12 V, 3,300 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 3300,
+      "motorNoLoadAmps": 0.16,
+      "motorStallAmps": 7
+    }
+  },
+  {
+    "name": "RS-540SH-5045",
+    "hint": "Mabuchi · 12 V, 17,500 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 17500,
+      "motorNoLoadAmps": 0.95,
+      "motorStallAmps": 37
+    }
+  },
+  {
+    "name": "RS-550PC-7524",
+    "hint": "Mabuchi · 12 V, 20,600 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 12,
+      "motorNoLoadRpm": 20600,
+      "motorNoLoadAmps": 1.35,
+      "motorStallAmps": 76.5
+    }
+  },
+  {
+    "name": "RS-385PH-16140",
+    "hint": "Mabuchi · 24 V, 9,100 rpm unloaded",
+    "datasheet": "https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "settings": {
+      "value": 24,
+      "motorNoLoadRpm": 9100,
+      "motorNoLoadAmps": 0.09,
+      "motorStallAmps": 2.2
     }
   }
 ]

@@ -33,6 +33,7 @@
 // CodeMirror's own undo / redo and search keys work. Open tabs are session
 // state; they are not saved in the project.
 
+import { uiAttribute, uiText } from '../i18n';
 import './codeeditor.css';
 import { boardTree, listBoards, readBoardFile, writeBoardFile, type FileOpResult } from '../project/boardfiles';
 import { toast } from '../project/dialog';
@@ -116,7 +117,7 @@ export class CodeEditor {
 
     this.strip.className = 'ce-tabs';
     this.strip.setAttribute('role', 'tablist');
-    this.strip.setAttribute('aria-label', 'Open files');
+    uiAttribute(this.strip, 'aria-label', 'Open files');
     const body = document.createElement('div');
     body.className = 'ce-body';
     this.note.className = 'ce-note';
@@ -125,7 +126,7 @@ export class CodeEditor {
     this.note.hidden = true;
     this.surfaceEl.className = 'ce-surface';
     this.empty.className = 'ce-empty';
-    this.empty.textContent = 'Open a file from the File explorer';
+    uiText(this.empty, 'Open a file from the File explorer');
     body.append(this.surfaceEl, this.empty);
     el.append(this.strip, this.note, body);
     this.renderStrip();
@@ -429,7 +430,7 @@ export class CodeEditor {
     close.type = 'button';
     close.className = 'ce-tab-close';
     close.tabIndex = -1;
-    close.title = 'Close';
+    uiAttribute(close, 'title', 'Close');
     close.setAttribute('aria-label', `Close ${label.name}`);
     close.innerHTML = CLOSE_ICON;
     tab.append(close);
