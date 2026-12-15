@@ -219,6 +219,18 @@ Tests: src/sim/v022.test.ts. Not checked: the new parts in a real window (only t
 - Keep separate Diode, Schottky, and Zener catalogs. Use datasheet-backed presets compatible with the part's model and pin layout. The relay catalog applies coil resistance and pull-in and release voltages; contact behavior keeps its generic approximation.
 - Put part-number search below the manual settings in each eligible editor. Selecting a preset fills in its supported parameters, which remain editable. Bundle the catalogs with the app and save the part number and parameter values in the project so circuits work offline and reopen with the same values. Preserve defaults for existing projects.
 
+## 0.4.0 plan (owner, 2026-12-15; not started)
+
+Release 0.4.0 (TypeScript app, one clear theme: the Pico):
+1. **Electrical I2C and SPI.** Pull-ups, open-drain pins, the a4/a5 and d10-d13 pin states, and a way to attach I2C and SPI devices from the editor; today the buses compile and run but are only modelled in the chip (src/mcu/avr/i2c.ts, spi.ts).
+2. **Raspberry Pi Pico (RP2040) running MicroPython.** `rp2040js` (MIT) as the emulator, MicroPython's own firmware (MIT) as the Pico's firmware; the app puts the user's `.py` onto the emulated flash as `main.py` and shows the REPL and serial output. MicroPython only: compiling C for the Pico would need a second wasm compiler and is a separate project. First step is a check of what `rp2040js` covers (GPIO, I2C, SPI, PWM, ADC, USB serial, both cores, PIO); anything it lacks is listed as not supported. No Raspberry Pi or Pico in the product name, only in compatibility text.
+3. **Findable in Google.** `robots.txt`, `sitemap.xml`, searchable titles and descriptions, canonical links, Open Graph preview tags (see the section below).
+
+Experimental track, separate from 0.4.0 and not blocking it (owner's wish: a Rust build of Gatehouse with an experimental glass theme):
+- **Theme.** The liquid glass material is ported from Kyant's Backdrop (Apache-2.0, copyright Kyant; keep the notice in THIRD-PARTY-NOTICES.md and say what was changed). The owner's ViTaskBar (`crates/vitaskbar/src/glass`, `glass.hlsl`) already has a working Rust + HLSL port to reuse and adapt (a wgpu/WGSL version is needed for Gatehouse: naga does not read HLSL, so the shader is rewritten, about 400 lines). Do not use the words "Liquid glass" in UI text; pick our own name.
+- **Rust build, in stages.** (1) A Rust workspace with the circuit solver ported and checked against the TypeScript solver on the same fixtures (same results within a tolerance, deterministic); (2) a native window that draws the grid and parts with the new material; (3) project files (`.gth`) read and written compatibly; (4) emulators: there is no mature Rust AVR or RP2040 emulator, so either port `avr8js` or call into it; decide after (1) and (2). Until then the Rust build cannot run firmware and says so.
+- Lives in its own folder or branch; the TypeScript app stays the shipped product until the Rust build matches it. Honest estimate: months, not a release.
+
 ## Findable in Google (owner's wish, 2026-11-21; release not decided: 0.3.0 or 1.0)
 
 Not started. Expect days to weeks before a new site is indexed; a search for the bare word Gatehouse is hard to win.
