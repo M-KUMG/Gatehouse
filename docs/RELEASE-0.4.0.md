@@ -23,7 +23,9 @@ Real buses and a second board: electrical I2C and SPI on the Uno and Nano, an I2
 - The Windows installer is unsigned, so Windows SmartScreen may show a warning.
 - Hand-test projects for the new features are in `test-projects/` in the repository.
 
-**Something big is coming soon.** Gatehouse Oxide, an experimental low-level build of Gatehouse, is on its way.
+**Something big is coming soon.**
+
+<!-- Oxide -->
 
 ### SHA-256
 
