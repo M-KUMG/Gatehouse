@@ -169,7 +169,7 @@ export class BoardRuntimes {
       time: emu ? emu.cycles / emu.clockHz : 0,
       speed: state === 'running' ? this.speed : 0,
       firmwareName: rt.firmwareName,
-      messages: [...rt.messages],
+      messages: [...rt.messages, ...(emu?.notices?.() ?? [])],
       ...(rt.error !== null ? { error: rt.error } : {}),
       building: rt.building,
     };
@@ -259,6 +259,7 @@ export class BoardRuntimes {
     try {
       const input = this.source(partId);
       if (!input) return { ok: false, errors: ['This board has no files to build from.'] };
+      await this.byId.get(partId)?.spec.prepare?.(); // fetched files the emulator needs (the Pico's firmware)
       return await this.build({ ...input, onEvent });
     } catch (e) {
       return { ok: false, errors: [`The build failed: ${e instanceof Error ? e.message : String(e)}`] };
@@ -306,7 +307,7 @@ export class BoardRuntimes {
       rt.messages = [...result.messages];
       rt.firmwareName = result.name;
       try {
-        rt.emulator = this.createEmulator(rt.spec, parseIntelHex(result.hex, rt.spec.flashBytes).bytes, rt.partId, clockHz);
+        rt.emulator = this.createEmulator(rt.spec, result.image ?? parseIntelHex(result.hex, rt.spec.flashBytes).bytes, rt.partId, clockHz);
         rt.error = null;
       } catch (e) {
         rt.error = `${result.name} is not a valid program. ${e instanceof HexError ? e.message : String(e)}`;
@@ -345,7 +346,9 @@ function finishedLog(result: BuildResult, startedAt: number, finishedAt: number)
   const messages = result.buildMessages ?? result.messages.map((m) => plain('note', m));
   const s = result.size;
   const summary =
-    result.source === 'compiled'
+    result.summary !== undefined
+      ? result.summary
+      : result.source === 'compiled'
       ? `Compiled ${result.name}${s ? `: ${s.flashBytes} bytes of flash (${pct(s.flashBytes, s.flashMax)}%), ${s.ramBytes} bytes of RAM (${pct(s.ramBytes, s.ramMax)}%)` : ''}.`
       : `Running ${result.name} (not compiled).`;
   return {

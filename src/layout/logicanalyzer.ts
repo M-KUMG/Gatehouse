@@ -379,8 +379,12 @@ export class LogicAnalyzerWindow {
     const kind = this.busKind.value === 'spi' ? 'spi' : 'i2c';
     const ids = new Set(pinItems(part).map(([id]) => id));
     const want = (id: string): string | null => (ids.has(id) ? id : null);
-    // The hardware pins of an Uno / Nano; a chip select is left out until the person picks one (an unused select pin would hide every word).
-    const pins = kind === 'i2c' ? [want('a4'), want('a5')] : [want('d11'), want('d12'), want('d13'), null];
+    // The hardware pins of an Uno / Nano (a Pico: I2C0 on GP4 / GP5, SPI0 on GP19 / GP16 / GP18); a chip select is left out
+    // until the person picks one (an unused select pin would hide every word).
+    const pico = part.typeId === 'pico';
+    const pins = kind === 'i2c'
+      ? (pico ? [want('gp4'), want('gp5')] : [want('a4'), want('a5')])
+      : (pico ? [want('gp19'), want('gp16'), want('gp18'), null] : [want('d11'), want('d12'), want('d13'), null]);
     const several = boardsInOrder(this.scene.parts).length > 1;
     const base = kind === 'i2c' ? I2C_DECODER.name : SPI_DECODER.name;
     const row: BusRow = {

@@ -149,6 +149,16 @@ export type ComponentModel =
    */
   | { kind: 'timer555' }
   /**
+   * I2C EEPROM, 24C02 ... 24LC256 (see busdevices.ts): `kbit` size (2..256), power-on contents from `pattern` and the hex text `data`.
+   * Pins: a0, a1, a2, gnd, sda, scl, wp, vcc. The bus logic runs in the bridge (busbridge.ts); the solver sees input loads only.
+   */
+  | { kind: 'eeprom24'; kbit: number; pattern?: string; data?: string }
+  /**
+   * 74HC595 shift register (see busdevices.ts): `q` is the output drive string QA..QH, QH' ('H', 'L' or 'Z', set by the bridge);
+   * each output is a resistor to VCC or GND. Pins: qb..qh, gnd, qhs, srclr, srclk, rclk, oe, ser, qa, vcc.
+   */
+  | { kind: 'shift595'; q: string }
+  /**
    * Dual op-amp (LM358-like): two amplifiers, each a gain-limited controlled
    * source that saturates at the rails (see opamp.ts). Pins: o1, n1, p1, gnd,
    * p2, n2, o2, vcc.

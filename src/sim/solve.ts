@@ -48,6 +48,7 @@ import {
 } from './mainsparts';
 import { DEFAULT_RELAY_LOGIC, decideRelay, expandRelays, isRelayLogic, relayResults, type RelayLogic } from './relay';
 import { breakdownOf, diodeCurrent, diodeStep, type DiodeCurve } from './zener';
+import { chipResults, expandBusChips } from './busdevices';
 import {
   coupledCompanion, secondaryId, transformerParams, transformerResult, type TransformerModel, type TransformerParams,
 } from './transformer';
@@ -769,7 +770,9 @@ export function solveWith(
 ): { result: SimResult; stored: Record<number, ReactiveState> | null; warm: WarmStart | null } {
   // Function generators are time-dependent sources: fix their value for this solve.
   // A relay becomes its coil (an inductor) and two contact switches set by the logic state (relay.ts).
-  const supplied = expandSupplies(resolveSignals(rawInput, time));
+  // A bus chip (24Cxx EEPROM, 74HC595) becomes junction nodes and resistors (busdevices.ts).
+  const chipped = expandBusChips(rawInput);
+  const supplied = expandSupplies(resolveSignals(chipped.input, time));
   const expanded = expandRelays(supplied.input, logic);
   const motored = expandMotors(expanded.input, logic);
   // An incandescent bulb becomes a resistor at its filament's present temperature (bulb.ts).
@@ -777,6 +780,7 @@ export function solveWith(
   // A bridge rectifier becomes four diodes, a changeover switch two switches (mainsparts.ts).
   const mains = expandMains(lit.input);
   const out = solveCore(mains.input, step, time, warm, logic);
+  if (chipped.chips.length > 0) chipResults(out.result, chipped.chips);
   if (mains.parts.length > 0) mainsResults(out.result, mains.parts, logic);
   bulbResults(out.result, rawInput, logic);
   if (motored.motors.length > 0) motorResults(out.result, motored.motors);

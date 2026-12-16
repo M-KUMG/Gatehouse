@@ -27,6 +27,29 @@ const link = (id: number, from: string, to: string, waypoints: [number, number][
   return { id, from: end(from), to: end(to), waypoints: waypoints.map(([col, row]) => ({ col, row })) };
 };
 
+const PICO_BLINK_PY = `# Blink an LED on GP2 (through a 330 ohm resistor) twice a second.
+from machine import Pin
+import time
+
+led = Pin(2, Pin.OUT)
+
+while True:
+    led.toggle()
+    time.sleep_ms(500)
+`;
+
+const PICO_POT_PY = `# Read a potentiometer on ADC0 (GP26) and print the value twice a second.
+from machine import ADC
+import time
+
+pot = ADC(26)  # GP26 is ADC0
+
+while True:
+    raw = pot.read_u16()  # 0 .. 65535 for 0 .. 3.3 V
+    print("ADC0:", raw, "(%.2f V)" % (raw * 3.3 / 65535))
+    time.sleep_ms(500)
+`;
+
 export const EXAMPLES: readonly Example[] = [
   {
     name: 'LED + switch',
@@ -528,6 +551,45 @@ export const EXAMPLES: readonly Example[] = [
       junctions: [],
       // The sketch next to the firmware it stands for (sketches are not compiled yet).
       files: { 'uno-1': { files: { ...defaultTree().files, [FIRMWARE_FILE]: BLINK_HEX }, folders: [] } },
+    },
+  },
+  {
+    name: 'Pico blink',
+    hint: 'Pico running MicroPython: GP2 → 330 Ω → LED → GND. Select the board, press Run and watch the LED; '
+      + 'edit main.py in the Code editor to change the blink.',
+    state: {
+      version: 4,
+      parts: [
+        { ...part(1, 'pico', 0, 0), boardId: 'pico-1' },
+        part(2, 'resistor', -5, 4, 0, { value: 330 }),
+        part(3, 'led', -9, 1),
+      ],
+      wires: [
+        wire(11, '1.gp2', '2.b'),
+        wire(12, '2.a', '3.anode'),
+        wire(13, '3.cathode', '1.gnd2', [[-8, 9]]),
+      ],
+      junctions: [],
+      files: { 'pico-1': { files: { 'main.py': PICO_BLINK_PY }, folders: [] } },
+    },
+  },
+  {
+    name: 'Pico potentiometer',
+    hint: 'Pico reading a potentiometer on ADC0 (GP26) between 3V3 and GND. Press Run, open the serial console '
+      + '(USB serial) and turn the knob: main.py prints the reading twice a second.',
+    state: {
+      version: 4,
+      parts: [
+        { ...part(1, 'pico', 0, 0), boardId: 'pico-1' },
+        part(2, 'pot', 13, 12, 180),
+      ],
+      wires: [
+        wire(11, '1.gp26', '2.w', [[15, 11]]),
+        wire(12, '1.3v3', '2.a', [[16, 6]]),
+        wire(13, '1.gnd6', '2.b', [[12, 14], [12, 12]]),
+      ],
+      junctions: [],
+      files: { 'pico-1': { files: { 'main.py': PICO_POT_PY }, folders: [] } },
     },
   },
 ];

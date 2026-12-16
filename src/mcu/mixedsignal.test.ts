@@ -124,6 +124,25 @@ describe('mixed-signal bridge', () => {
     expect(ms.result!.parts[UNO].volts!.d13 / 5).toBeCloseTo(0.25, 1);
   });
 
+  it('keeps the PWM average when the circuit is edited (a turned potentiometer must not flicker the LED)', () => {
+    const pwm = (t: number): string => withPin(D13, (t * 500) % 1 < 0.25 ? 'H' : 'L');
+    const ms = new MixedSignal();
+    const slots = [slot(new ScriptedBoard(pwm))];
+    ms.setCircuit(ledCircuit('d13', 220), slots);
+    ms.advance(0.2);
+    const on = handLedCurrent(220);
+    // Edit at every phase of the wave: the LED stays at the mean, never at "on" or "off".
+    for (let k = 0; k < 8; k++) {
+      ms.setCircuit(ledCircuit('d13', 220), slots);
+      expect(ms.result!.parts[LED].current / on).toBeGreaterThan(0.15);
+      expect(ms.result!.parts[LED].current / on).toBeLessThan(0.35);
+      ms.advance(0.001);
+    }
+    // A new resistor value is used at once, with the same duty.
+    ms.setCircuit(ledCircuit('d13', 470), slots);
+    expect(ms.result!.parts[LED].current / handLedCurrent(470)).toBeCloseTo(0.25, 1);
+  });
+
   it('a steady blink stays a crisp on/off', () => {
     const blink = (t: number): string => withPin(D13, Math.floor(t / 0.5) % 2 === 0 ? 'H' : 'L');
     const ms = new MixedSignal();

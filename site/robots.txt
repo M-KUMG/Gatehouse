@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gatehouse-sim.duckdns.org/sitemap.xml

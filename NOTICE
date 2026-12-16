@@ -287,3 +287,85 @@ libgcc.a, crtatmega328p.o, libatmega328p.a); their sources are avr-libc 2.0.0
 (BSD licence) and, for libgcc, GCC 7.3.0 with the Arduino patch from the
 archives above. Arduino builds these at
 https://github.com/arduino/toolchain-avr (tag 7.3.0-atmel3.6.1-arduino7).
+
+
+Raspberry Pi Pico board (Gatehouse 0.4.0, planned)
+===================================================
+
+What this covers
+----------------
+
+The Pico board in Gatehouse runs the real firmware of the board in an
+emulator. Gatehouse is an independent project and is not made, approved or
+endorsed by Raspberry Pi Ltd, Wokwi or the MicroPython project; their names
+are used only to say where code comes from. A copy of Gatehouse that includes
+the Pico board contains the parts below. Their licence texts are in
+licenses/pico/ (dist/licenses/pico/ in the built app); where each text was
+taken from, and what could not be confirmed, is in licenses/pico/SOURCES.txt.
+
+Components and licences
+-----------------------
+
+  rp2040js 1.4.3 (the RP2040 emulator; also in THIRD_PARTY_LICENSES.txt when
+  it is a dependency of the build)
+      MIT, Copyright (c) 2021 Uri Shaked. Text: licenses/pico/rp2040js-MIT.txt
+  RP2040 boot ROM, the open-source replacement Gatehouse ships
+  (public/firmware/rp2040/bootrom-open.bin; source and build instructions in
+  firmware-src/rp2040-bootrom/)
+      Built from the boot code of the Raspberry Pi pico-bootrom-rp2040
+      repository (commit 00a4a19114195e20fb817bdfbca1165e157eef37),
+      three-clause BSD, Copyright 2020 Raspberry Pi (Trading) Ltd.
+      Text: licenses/pico/pico-bootrom-BSD-3-Clause.txt
+      The two files of that repository that are not BSD (the floating-point
+      routines mufplib.S and mufplib-double.S by Mark Owen) are NOT used and
+      NOT in the ROM; their licence header is kept in
+      licenses/pico/mufplib-licence-header.txt only as a record. The USB boot
+      code of the original ROM is left out too. In their place the ROM
+      contains: Gatehouse's own table code (MIT), routines of libgcc (GCC
+      with the Runtime Library Exception 3.1, licenses/toolchain/) and
+      fdlibm code of newlib's libm (Sun Microsystems permissive notice and
+      others, licenses/pico/newlib-COPYING.NEWLIB.txt). It is not the real
+      ROM: its floating point is correct but not bit- or cycle-identical to
+      the chip's.
+  Your own RP2040 boot ROM (desktop app only, optional)
+      If you import a bootrom-b1.bin or bootrom-b2.bin from a chip you own,
+      the app keeps it in its per-user data folder and uses it instead of the
+      open-source ROM. Gatehouse does not contain, ship or download it.
+  MicroPython 1.29.0, RPI_PICO firmware (a UF2 file loaded into the
+  emulated flash)
+      MIT, Copyright (c) 2013-2026 Damien P. George and contributors.
+      Text: licenses/pico/MicroPython-MIT.txt (it also lists the licences of
+      the third-party code in the MicroPython tree).
+  Raspberry Pi Pico SDK (in the firmware: start-up code, hardware drivers,
+  second-stage boot loader)
+      Three-clause BSD, Copyright 2020 Raspberry Pi (Trading) Ltd.
+      Text: licenses/pico/pico-sdk-BSD-3-Clause.txt
+  TinyUSB (in the firmware: the USB serial port)
+      MIT, Copyright (c) hathach (tinyusb.org).
+      Text: licenses/pico/TinyUSB-MIT.txt
+  littlefs 2.11 (in the firmware: the file system; also used to build the
+  flash image that holds the user's main.py)
+      Three-clause BSD, Copyright The littlefs authors and Arm Limited.
+      Text: licenses/pico/littlefs-BSD-3-Clause.txt
+  Newlib 4.6.0 (the C library linked into the firmware)
+      Several BSD-style licences, one per source file; the collected
+      notices are licenses/pico/newlib-COPYING.NEWLIB.txt
+  libgcc (compiler runtime in the firmware, and in the open-source boot ROM)
+      GPL with the GCC Runtime Library Exception 3.1 (the texts in
+      licenses/toolchain/; the exception text of GCC 15.2.1 and of the AVR
+      toolchain's 7.3.0 are identical). The firmware's own libgcc (GCC 16.1.0)
+      was not checked, see SOURCES.txt.
+
+lwIP and the Wi-Fi code are not in the plain "Raspberry Pi Pico" firmware
+(not found in the binary); they would be needed for a Pico W, which is not
+part of Gatehouse.
+
+The BSD licences need the copyright notice and the disclaimer when the
+binary is redistributed: this section and licenses/pico/ are that notice.
+The MIT licences need the same. Neither "Raspberry Pi" nor the names of the
+authors may be used to endorse or promote Gatehouse.
+
+Not confirmed (see licenses/pico/SOURCES.txt): the exact list of third-party
+files linked into the firmware (only strings in the UF2 were looked at, no map
+file), and the licence of every file of newlib's libm that ends up in the boot
+ROM (the collected newlib notice is included whole).

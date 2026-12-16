@@ -30,8 +30,8 @@ export default {
   "Back to the main page": "Retour à l’accueil",
   "All releases and notes": "Toutes les versions et leurs notes",
   "No cookies and no tracking on this page.": "Cette page n’utilise ni cookies ni suivi.",
-  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "Neuf langues d'interface : anglais, polonais, russe, français, allemand, espagnol, chinois, japonais et coréen",
-  "Library of 452 real part numbers across 27 component editors, now with transistors": "Bibliothèque de 452 références réelles dans 27 éditeurs, avec désormais les transistors",
-  "The transistor drawing and pin order follow the part you choose": "Le dessin et l'ordre des broches du transistor suivent le composant choisi",
-  "Smoother part bar and menu animations": "Animations plus fluides de la barre du composant et des menus"
+  "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "I2C et SPI électriques sur Uno et Nano, où les résistances de rappel comptent",
+  "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "Nouveaux composants : une EEPROM I2C (de 24C02 à 24LC256) et le registre à décalage 74HC595",
+  "Pico board running MicroPython, with an open-source boot ROM": "Carte Pico sous MicroPython, avec une ROM de démarrage libre",
+  "PWM LEDs no longer flicker while you edit a circuit": "Les LED en PWM ne scintillent plus pendant la modification d'un circuit"
 };

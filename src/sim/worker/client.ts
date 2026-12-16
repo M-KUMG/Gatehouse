@@ -130,6 +130,8 @@ export class RemoteEmulator implements BoardEmulator {
   clockHz = 1;
   cycles = 0;
   bauds: Record<string, number | null> = {};
+  /** From the snapshots (see BoardEmulator.notices). */
+  noticeList: string[] = [];
 
   constructor(
     readonly spec: BoardSpec,
@@ -154,6 +156,10 @@ export class RemoteEmulator implements BoardEmulator {
 
   serialBaud(port: string): number | null {
     return this.bauds[port] ?? null;
+  }
+
+  notices(): string[] {
+    return this.noticeList;
   }
 
   sendSerial(port: string, bytes: readonly number[]): void {

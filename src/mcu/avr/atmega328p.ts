@@ -3,15 +3,17 @@
 // watchdog. No DOM, no timers: time is the CPU's cycle counter and nothing
 // else.
 //
-// I2C and SPI are byte level only (see i2c.ts and spi.ts): device models
-// see the bytes, the pins (a4/a5, d10..d13) are not driven by the buses.
+// I2C and SPI are byte level (see i2c.ts and spi.ts): device models see the
+// bytes. The wires are put on the pins by uno.ts, which also tells this chip
+// what the circuit shows on SDA / SCL (`i2cLines`) and is told when TWCR or
+// SPCR change (`onBusConfig`).
 
 import {
   AVRADC, AVRClock, AVREEPROM, AVRIOPort, AVRSPI, AVRTimer, AVRTWI, AVRUSART, AVRWatchdog, CPU, EEPROMMemoryBackend,
   adcConfig, avrInstruction, clockConfig, eepromConfig, portBConfig, portCConfig, portDConfig, spiConfig,
   timer0Config, timer1Config, timer2Config, twiConfig, usart0Config, watchdogConfig,
 } from 'avr8js';
-import { I2cBus, TwiBusHandler } from './i2c';
+import { I2cBus, TwiBusHandler, type I2cLines } from './i2c';
 import { spiByteEdges, type LineEdge } from './lineedges';
 import { IdleSkipper, SEEK_TIMEOUT, type IdleSkipMode, type IdleSkipStats } from './idleskip';
 import { SpiPort } from './spi';
@@ -32,6 +34,7 @@ interface Parts {
   adc: AVRADC;
   usart: AVRUSART;
   twi: AVRTWI;
+  twiBus: TwiBusHandler;
   spi: AVRSPI;
   watchdog: AVRWatchdog;
   timers: AVRTimer[];
@@ -49,6 +52,10 @@ export class Atmega328p {
   onReset: (() => void) | null = null;
   /** Told the SDA / SCL and SCK / MOSI / MISO edges of every bus operation, stamped with CPU cycles (lineedges.ts). */
   onLineEdges: ((edges: LineEdge[]) => void) | null = null;
+  /** What the circuit shows on SDA / SCL (kept across resets); see I2cLines. Ideal bus until the owner sets `electrical`. */
+  readonly i2cLines: I2cLines = { electrical: false, sda: true, scl: true };
+  /** TWCR or SPCR was written (the bus pins may change owner): the owner recomputes the pins. */
+  onBusConfig: (() => void) | null = null;
   /** Watchdog resets so far. */
   resets = 0;
   private parts: Parts;
@@ -103,6 +110,10 @@ export class Atmega328p {
   get adc(): AVRADC { return this.parts.adc; }
   get usart(): AVRUSART { return this.parts.usart; }
   get twi(): AVRTWI { return this.parts.twi; }
+  /** An I2C START is waiting because the lines do not read high (no pull-up). */
+  get i2cStuck(): boolean { return this.parts.twiBus.stuck; }
+  /** The circuit's SDA / SCL levels changed: let a waiting START go on if the bus is free now. */
+  retryI2c(): void { this.parts.twiBus.retry(); }
   get watchdog(): AVRWatchdog { return this.parts.watchdog; }
 
   get cycles(): number {
@@ -193,8 +204,25 @@ export class Atmega328p {
     const portD = new AVRIOPort(cpu, portDConfig);
     const adc = new AVRADC(cpu, adcConfig);
     const twi = new AVRTWI(cpu, twiConfig, clockHz);
-    twi.eventHandler = new TwiBusHandler(cpu, twi, this.i2c, clockHz, (edges) => this.onLineEdges?.(edges));
+    const twiBus = new TwiBusHandler(cpu, twi, this.i2c, clockHz, (edges) => this.onLineEdges?.(edges), this.i2cLines);
+    twi.eventHandler = twiBus;
+    // TWEN decides who owns SDA / SCL: tell the owner after avr8js' own handling of the write.
+    const twcr = cpu.writeHooks[twiConfig.TWCR];
+    cpu.writeHooks[twiConfig.TWCR] = (value, oldValue, addr, mask) => {
+      const handled = twcr(value, oldValue, addr, mask);
+      if (!handled) cpu.data[twiConfig.TWCR] = value;
+      this.onBusConfig?.();
+      return true;
+    };
     const spi = new AVRSPI(cpu, spiConfig, clockHz);
+    // SPE / MSTR / CPOL decide whether the peripheral drives SCK and MOSI, and SCK's idle level.
+    const spcr = cpu.writeHooks[spiConfig.SPCR];
+    cpu.writeHooks[spiConfig.SPCR] = (value, oldValue, addr, mask) => {
+      spcr?.(value, oldValue, addr, mask);
+      cpu.data[spiConfig.SPCR] = value;
+      this.onBusConfig?.();
+      return true;
+    };
     // What the SPI master has put on SCK / MOSI / MISO so far (lineedges.ts), to emit only real changes.
     const spiLevels: { sck: boolean | null; mosi: boolean | null; miso: boolean | null } = { sck: null, mosi: null, miso: null };
     spi.onByte = (tx) => {
@@ -218,7 +246,7 @@ export class Atmega328p {
     cpu.reset = () => {
       this.resetPending = true;
     };
-    return { cpu, portB, portC, portD, adc, usart, twi, spi, watchdog, timers };
+    return { cpu, portB, portC, portD, adc, usart, twi, twiBus, spi, watchdog, timers };
   }
 
   /**

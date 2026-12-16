@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { createBoard, root } from './lib.mjs';
+const img = fs.readFileSync(root + '/work/fs.img');
+const b = createBoard({ fsImage: img });
+const ok = b.run(5e9, () => b.connected);
+console.log('connected at emu ms', b.clock.nanos/1e6);
+b.run(300e6, () => b.text().includes('done'));
+console.log(JSON.stringify(b.text()), 'emu ms', b.clock.nanos/1e6);
+b.clear(); b.send('\x03'); b.run(50e6); 
+b.send("import os;print(os.listdir())\r\n"); b.run(50e6);
+console.log(JSON.stringify(b.text()));

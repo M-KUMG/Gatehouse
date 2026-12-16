@@ -21,9 +21,10 @@ import {
   boundsOf, boxesOverlap, footprint, isPinEnd, type FlipAxis, type GridPoint, type PinRef, type PlacedPart, type ProjectState, type Scene,
 } from './model';
 import { NameEditor } from './nameedit';
+import { bootromSection } from './bootromui';
 import { ClockEditor } from './clockedit';
 import { ColorEditor } from './coloredit';
-import { boardClockHz, formatClock } from './mcu/clock';
+import { boardClockHz, clockChoices, formatClock } from './mcu/clock';
 import { boardLabel, defaultBoardLabel, getPart, hasPartSettings } from './parts';
 import { findPin, pinAt, wirePointAt, wireRoute } from './pins';
 import type { FileOpResult } from './project/boardfiles';
@@ -780,13 +781,19 @@ export class Editor {
     const setClock = this.onSetBoardClock;
     const anchor = this.toolbar.rect ?? this.view.toScreen(footprint(board));
     this.closePopups();
+    // The Pico also says which boot ROM it runs (and, in the desktop app, takes the user's own).
+    let editor: HTMLElement | null = null;
+    const extra = board.typeId === 'pico' ? bootromSection((busy) => editor && (editor.dataset.busy = busy ? '1' : ''), () => {}) : null;
     this.clockEditor.open(
       boardClockHz(board),
       anchor,
       this.view.canvas.getBoundingClientRect(),
       (hz) => setClock(board.id, hz),
       this.view.requestRender, // the render also records the undo step
+      clockChoices(board.typeId),
+      extra,
     );
+    editor = extra?.closest<HTMLElement>('.clock-editor') ?? null;
   }
 
   /** Close the value, name, clock and color popups. */
@@ -871,6 +878,7 @@ export class Editor {
       board ? this.sim.boards.boardRunState(board.id) : null,
       board ? boardLabel(board) : '',
       board ? this.sim.boards.buildLog.get(board.id) : null,
+      board ? { i2cStuck: (this.sim.partResult(board.id)?.volts?.['i2c.stuck'] ?? 0) >= 0.5 } : undefined,
     );
 
     const p = this.pointer;

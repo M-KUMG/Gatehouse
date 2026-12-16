@@ -1,0 +1,119 @@
+Where each licence text for the Pico board comes from
+=====================================================
+
+Files fetched 2026-12-15 and 2026-12-16 (not from memory); line endings normalised to LF. "sha256" is the
+digest of the file in this folder. This folder covers the planned 0.4.0 Pico board (rp2040js,
+the boot ROM image, MicroPython firmware). Nothing in it is an endorsement by Raspberry Pi
+Ltd or any other party named here; their names are used only to say where code comes from.
+
+Boot ROM (resolved 2026-12-16, with remaining doubts below):
+  - The real RP2040 boot ROM contains the floating-point routines mufplib / mufplib-double (Mark
+    Owen). Their licence is NOT BSD-3-Clause: it grants use "solely on a Raspberry Pi RP2040
+    device" (an emulator is not one), and the copyright owner also offers GPLv2. The header is in
+    mufplib-licence-header.txt, kept only as a record. DECISION (owner): Gatehouse does not ship
+    that ROM. It ships bootrom-open.bin, built from firmware-src/rp2040-bootrom/ (see its
+    README.md): the BSD-3-Clause files of pico-bootrom-rp2040 at commit
+    00a4a19114195e20fb817bdfbca1165e157eef37 (the rest of that repository: LICENSE.TXT says the
+    BSD licence covers everything except mufplib.S and mufplib-double.S), with the USB boot
+    code removed and the two float tables rewritten. mufplib was not read or copied for the
+    replacement. HONEST NOTE: the author of the replacement (an AI assistant) did read parts of
+    mufplib.S and mufplib-double.S (comments, the compare routines and the table order) to learn
+    the interface (argument registers, "round towards -infinity", NaN handling of the combined
+    compare, r3 preserved); the replacement code was written separately with other algorithms
+    (libgcc and fdlibm underneath, new fixed-point and compare code), but the compare semantics
+    follow what was read, and a lawyer should be told that. A check of the build shows no "mufp" text in
+    the image (src/mcu/rp2040/openrom.test.ts), and its results differ from mufplib's in the
+    last bits (so it is not a copy).
+  - Code in bootrom-open.bin that does not come from pico-bootrom: firmware-src/rp2040-bootrom/softfloat.c
+    (Gatehouse, MIT); routines of libgcc 15.2.1 (__aeabi_dadd, dmul, ddiv, d2f, f2d, d2iz, i2d, ul2d,
+    uidiv ...: GPL-3.0-or-later WITH GCC-exception-3.1, text in licenses/toolchain/, identical in GCC
+    7.3.0 and 15.2.1); fdlibm code of newlib 4.5.0's libm (e_exp, e_log, e_atan2, e_sqrt, s_atan,
+    k_sin, k_cos, s_floor, s_scalbn, s_fabs, s_copysign...: Sun Microsystems permissive notice,
+    see newlib-COPYING.NEWLIB.txt item (7); the text of newlib 4.5.0 from the toolchain and of 4.6.0
+    from the Cygwin repository have the same sha256).
+  - Build tools used (not shipped): xPack GNU Arm Embedded GCC 15.2.1-1.1 (win32-x64 zip, 335,571,206
+    bytes, sha256 bae6a3d1667697ce750c3b13d6d26d80973ecedc2cc87bf04869e83447fd93ea, from
+    github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack, tag v15.2.1-1.1); pico-sdk commit
+    26653ea81e340cacee55025d110c3e014a252a87 (the one pico-bootrom-rp2040 pins; headers only).
+  - REMAINING DOUBTS: (1) this is the owner's engineering and licensing judgement, not legal advice;
+    mufplib's owner has not been asked and the new code is not a proven clean-room (see the honest
+    note above). (2) The statement that
+    all other files of the pico-bootrom commit are BSD rests on its LICENSE.TXT and a grep of the
+    headers (done 2026-12-15). (3) Which newlib libm files are linked, and their exact notices, were
+    checked by symbol names, not by a licence scan of each object. (4) Whether the GCC exception's
+    "Eligible Compilation Process" applies to an image linked this way is assumed (plain GCC and
+    ld, no plugin). (5) The hashes below for the user's own ROM list the images as built from the
+    GitHub release .elf files and from rp2040js; none was compared with a dump from silicon.
+  - The user's own ROM (desktop app, optional import): accepted sha256 values, as flat 16384-byte images:
+        b1  8e933262ab2faa7b332f7cc5f9feaf50a8c36092977f95f9871344f6366c2a76  (pico-bootrom-rp2040 release b1 .elf, objcopy -O binary)
+        b1  90b31e108faedfa6bbcfcc33ba05dac61e645108cfbbdc385f8dafc71fde44ae  (rp2040js demo/bootrom.ts, what 0.4.0 used before)
+        b2  9c19b46f068c21f90d200c514faad4a0d5cecfc978f155b8c9d25cb6bc2efd81  (pico-bootrom-rp2040 release b2 .elf, objcopy -O binary)
+    The files themselves are not in the repository.
+  - TODO: the Raspberry Pi pico-bootrom text above says "Copyright 2020 (c) 2020"; kept as upstream wrote it.
+  - TODO: the MicroPython RPI_PICO v1.29.0 UF2 was inspected only with strings. Found: TinyUSB,
+    littlefs, newlib 4.6.0, "GNU 16.1.0" (GCC). NOT found: lwIP, cyw43, mbedtls, btstack, oofatfs,
+    "Copyright" text. Other statically linked parts (uzlib, MicroPython's lib/libm, libgcc
+    pieces, the pico-sdk second-stage boot loader "boot2") were not confirmed by map file.
+  - TODO: the newlib text is COPYING.NEWLIB of the whole newlib tree (many BSD-style, some
+    other notices); which files are in the UF2 was not checked. libgcc (GCC with the Runtime
+    Library Exception) is covered by licenses/toolchain/GCC-Runtime-Library-Exception-3.1.txt
+    and GPL-3.0.txt, taken from the AVR toolchain's GCC 7.3.0. The COPYING.RUNTIME of GCC 15.2.1
+    (the boot ROM build) is identical; the MicroPython UF2's GCC 16.1.0 text was not fetched.
+  - TODO: the pico-sdk text is of the commit MicroPython v1.29.0 pins (98a542c1a62f...), found
+    through the GitHub contents API; the UF2 was built by micropython.org, whose exact SDK
+    checkout is assumed to be that pin.
+  - TODO: a LittleFS writer is not chosen yet. The npm package "littlefs" 0.1.0 (ISC, wasm) was
+    only seen in the spike; check its licence file and which littlefs version it embeds
+    before adding it (littlefs itself: BSD-3-Clause, text below). MicroPython v1.29.0 uses
+    LFS2 2.11 on disk version 2.1.
+  - The firmware file the notices were checked against: RPI_PICO-v1.29.0.uf2 (from micropython.org,
+    680,960 bytes, sha256 e1160e602e277d85920adb5fe741435edccba9ba6ecadc85fdab75252eeff4e9).
+    TODO: record the download URL when the file is added to the project.
+
+rp2040js-MIT.txt
+  sha256: 77d3a0da51ea87f2f9a6cb420c7a9414b9d3017ceb15182b02fce69aa94f99f8
+  bytes:  1077
+  source: LICENSE inside the npm package rp2040js 1.4.3 (spikes/rp2040/node_modules/rp2040js/LICENSE)
+  note:   "Copyright (c) 2021 Uri Shaked". package.json: author Uri Shaked, license MIT, repository github.com/wokwi/rp2040js. The package has no dependencies. The npm package contains only dist/, not the boot ROM or the UF2 loader.
+
+MicroPython-MIT.txt
+  sha256: 80d3459978572b5bbb1dd274a98b01a625aeff467588ad69cefdf7eb607c1306
+  bytes:  3419
+  source: https://raw.githubusercontent.com/micropython/micropython/v1.29.0/LICENSE
+  note:   "Copyright (c) 2013-2026 Damien P. George". The file also lists the third-party licences of the source tree (the tree is long; only some parts are in the rp2 RPI_PICO image: pico-sdk BSD-3-clause, tinyusb MIT, littlefs BSD-3-clause, ports/rp2 mutex_extra.c and clocks_extra.c BSD-3-clause). Kept whole.
+
+pico-bootrom-BSD-3-Clause.txt
+  sha256: 69f1e3f7bd45c28982b321076f6065bc6a37eaafeaf3b0c241611cec8a932555
+  bytes:  1669
+  source: https://raw.githubusercontent.com/raspberrypi/pico-bootrom-rp2040/00a4a19114195e20fb817bdfbca1165e157eef37/LICENSE.TXT
+  note:   "Copyright 2020 (c) 2020 Raspberry Pi (Trading) Ltd.", three-clause BSD (clause 3: no use of the copyright holder's or contributors' names to endorse or promote). The file itself says it applies to the whole repository EXCEPT bootrom/mufplib.S and bootrom/mufplib-double.S. All other files of the repository at that commit carry the same "Copyright (c) 2020 Raspberry Pi (Trading) Ltd." header (checked by grep). The repository github.com/raspberrypi/pico-bootrom is now named pico-bootrom-rp2040.
+
+mufplib-licence-header.txt
+  sha256: 442f923f07501d9190f099cef01dac6a4681efb0e14d0e4f783b2ac15602b3ea
+  bytes:  1057
+  source: first 14 lines of bootrom/mufplib.S at the same commit (the header of bootrom/mufplib-double.S is identical, compared by eye)
+  note:   NOT permissive for our use. The code is NOT in Gatehouse's boot ROM (see "Boot ROM" above). Kept verbatim so the exact terms are on record.
+
+pico-sdk-BSD-3-Clause.txt
+  sha256: 483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6
+  bytes:  1489
+  source: https://raw.githubusercontent.com/raspberrypi/pico-sdk/98a542c1a62fb549ffb5d66a3e5892b06276b670/LICENSE.TXT
+  note:   "Copyright 2020 (c) 2020 Raspberry Pi (Trading) Ltd." Commit = the submodule pin of lib/pico-sdk in MicroPython v1.29.0. Applies to the SDK code linked into the firmware (and the boot2 loader).
+
+TinyUSB-MIT.txt
+  sha256: f878d62e47e693ea64160218edb1b9b4755f4839a3179e5bef4a6b0359399431
+  bytes:  1094
+  source: https://raw.githubusercontent.com/micropython/tinyusb/b549ac1d84cbbe550c9590951e2290098b3fb16c/LICENSE
+  note:   "Copyright (c) 2012-2026, hathach (tinyusb.org)". Commit = the lib/tinyusb pin of MicroPython v1.29.0 (MicroPython's fork). Individual files can carry other headers, not checked.
+
+littlefs-BSD-3-Clause.txt
+  sha256: 0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d
+  bytes:  1523
+  source: https://raw.githubusercontent.com/littlefs-project/littlefs/v2.11.0/LICENSE.md
+  note:   "Copyright (c) 2022, The littlefs authors. Copyright (c) 2017, Arm Limited." MicroPython v1.29.0's lib/littlefs/lfs2.h says LFS2_VERSION 0x0002000b (2.11) and SPDX BSD-3-Clause; the tag v2.11.0 was used because lib/littlefs has no LICENSE file of its own.
+
+newlib-COPYING.NEWLIB.txt
+  sha256: f3afe48e4bc6ed8466a42e9dacb6be1d8f9cbf5aac15cb8e474a5ccde8b40ef6
+  bytes:  78388
+  source: https://sourceware.org/git/?p=newlib-cygwin.git;a=blob_plain;f=COPYING.NEWLIB;hb=refs/tags/newlib-4.6.0
+  note:   COPYING.NEWLIB of newlib 4.6.0 (the UF2 contains the string "MicroPython-1.29.0-arm--with-newlib4.6.0"). Newlib's C library is linked into the firmware; the file collects the notices for the whole tree.

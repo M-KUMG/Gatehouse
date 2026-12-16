@@ -99,6 +99,7 @@ export function buildHeader(state: BoardBuildState): BuildHeader {
       return { tone: 'error', text: `Build failed: ${parts.join(', ')}` };
     }
     case 'succeeded': {
+      if (state.source === 'micropython') return { tone: 'ok', text: state.summary || 'Files packaged for the board' };
       if (state.source === 'firmware-file') return { tone: 'ok', text: state.summary || 'Firmware file loaded (not compiled)' };
       const { warnings } = countMessages(state);
       const time = state.durationMs !== undefined ? ` in ${durationText(state.durationMs)}` : '';

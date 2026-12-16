@@ -52,8 +52,12 @@ export type BuildResult =
       ok: true;
       /** Intel HEX text to load into the board's flash. */
       hex: string;
-      /** Taken from a .hex file in the folder, or compiled from the sketch. */
-      source: 'firmware-file' | 'compiled';
+      /** Taken from a .hex file in the folder, compiled from the sketch, or the board's files packaged as they are (MicroPython). */
+      source: 'firmware-file' | 'compiled' | 'micropython';
+      /** Flash contents to load instead of parsing `hex` (the Pico's file system image); `hex` is then empty. */
+      image?: Uint8Array;
+      /** One line for the build log when the default wording does not fit. */
+      summary?: string;
       /** What ran, for people: the hex file's path, or the sketch that was compiled. */
       name: string;
       /** Notes for people (warnings, "not compiled" hints). */
@@ -63,6 +67,8 @@ export type BuildResult =
 
 export interface Compiler {
   id: string;
+  /** True: builds a board's files whatever they are (no sketch sources needed), see buildFirmware. */
+  direct?: boolean;
   /** False when it cannot build right now (offline, toolchain missing...). */
   available(): boolean | Promise<boolean>;
   build(input: BuildInput): Promise<BuildResult>;

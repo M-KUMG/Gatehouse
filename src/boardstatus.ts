@@ -38,6 +38,15 @@ export interface StatusParts {
 
 const SEE_BUILD_OUTPUT = 'see Build output';
 
+/** What the circuit says about the board's buses (from its part result, see src/sim/busbridge.ts). */
+export interface BoardBusState {
+  /** The I2C bus is stuck: SDA or SCL does not read high when released (no pull-up resistors). */
+  i2cStuck: boolean;
+}
+
+/** The note for a stuck I2C bus; it is shown in red under the status line while the sketch waits in its Wire call. */
+export const I2C_STUCK_NOTE = 'I2C bus stuck: SDA or SCL does not read high. Add pull-up resistors (about 4.7 kΩ) from both lines to 5 V.';
+
 /** "Build failed: 2 errors." -> "Build failed: 2 errors, see Build output" */
 const withHint = (summary: string): string => `${summary.replace(/[.\s]+$/, '')}, ${SEE_BUILD_OUTPUT}`;
 
@@ -48,7 +57,7 @@ const withHint = (summary: string): string => `${summary.replace(/[.\s]+$/, '')}
  * "(compiled)" after a compiled one. Without it (or for a .hex file) the chip
  * says what it always did.
  */
-export function statusParts(s: BoardRunState, boardName?: string, build?: BoardBuildState | null): StatusParts {
+export function statusParts(s: BoardRunState, boardName?: string, build?: BoardBuildState | null, bus?: BoardBusState): StatusParts {
   const state = s.building
     ? t('Building…')
     : s.state === 'running'
@@ -75,9 +84,13 @@ export function statusParts(s: BoardRunState, boardName?: string, build?: BoardB
     note = warnings > 0 ? `${warnings} warning${warnings === 1 ? '' : 's'}, ${SEE_BUILD_OUTPUT}` : firmware === '' ? b.summary : '';
   } else {
     noteIsError = errorText !== '';
-    note = noteIsError ? errorText : s.messages.join(' ');
+    note = noteIsError ? errorText : s.messages.map((m) => t(m)).join(' ');
   }
   const clickable = failed;
+  if (bus?.i2cStuck && s.state === 'running') {
+    note = note ? `${note} ${t(I2C_STUCK_NOTE)}` : t(I2C_STUCK_NOTE);
+    noteIsError = true;
+  }
   const firmwareLine = firmware !== '' && compiled ? t('{firmware} (compiled)', { firmware }) : firmware;
   const line = [state, time, firmwareLine].filter((x) => x !== '').join(' · ');
   const details = note ? `${line}
@@ -115,14 +128,14 @@ export class BoardStatusChip {
   }
 
   /** Show the chip below a viewport rectangle (the board), or hide it with null. `boardName` heads the chip; `build` is the board's build log state. */
-  show(target: ScreenRect | null, state: BoardRunState | null, boardName = '', build: BoardBuildState | null = null): void {
+  show(target: ScreenRect | null, state: BoardRunState | null, boardName = '', build: BoardBuildState | null = null, bus?: BoardBusState): void {
     const el = this.el;
     const area = visibleArea(this.canvas);
     if (!target || !state || !isOnScreen(target, area)) {
       el.style.display = 'none';
       return;
     }
-    const p = statusParts(state, boardName, build);
+    const p = statusParts(state, boardName, build, bus);
     const key = `${p.dot}|${p.line}|${p.note}|${p.noteIsError}|${p.clickable}|${boardName}`;
     if (key !== this.shown) {
       this.shown = key;

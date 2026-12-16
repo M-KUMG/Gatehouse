@@ -1,6 +1,6 @@
 import type { ExtraField, PartState, PartType } from './parts';
 
-export type PresetSetting = 'value' | Exclude<ExtraField['key'], 'wave'>;
+export type PresetSetting = 'value' | Exclude<ExtraField['key'], 'wave' | 'pattern'>;
 
 export interface PartCatalog {
   file: string;

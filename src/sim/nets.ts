@@ -2,6 +2,7 @@
 
 import { OPAMP_PINS } from './opamp';
 import { TRANSFORMER_PINS } from './transformer';
+import { EEPROM_PINS, SHIFT595_PINS } from './busdevices';
 import { TIMER_PINS } from './timer555';
 import type { ComponentModel, Reference, SimInput, Terminal } from './types';
 
@@ -32,6 +33,8 @@ export const MODEL_PINS: Record<Exclude<ComponentModel['kind'], 'board'>, readon
   igbt: ['g', 'c', 'e'],
   halfdriver: ['vcc', 'in', 'sd', 'com', 'lo', 'vs', 'ho', 'vb'],
   timer555: TIMER_PINS,
+  eeprom24: EEPROM_PINS,
+  shift595: SHIFT595_PINS,
   opamp: OPAMP_PINS,
   gate: ['a', 'b', 'y'], // a 1-input gate: a, y (GATE1_PINS)
   capacitor: ['a', 'b'],

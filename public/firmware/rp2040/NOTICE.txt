@@ -1,0 +1,24 @@
+Files in this folder (Pico board emulator, Gatehouse 0.4.0)
+
+RPI_PICO-v1.29.0.uf2   MicroPython v1.29.0 firmware for the Raspberry Pi Pico, unchanged, from
+                       micropython.org (680,960 bytes, sha256
+                       e1160e602e277d85920adb5fe741435edccba9ba6ecadc85fdab75252eeff4e9).
+                       MicroPython is MIT licensed; the UF2 also contains pico-sdk, TinyUSB, littlefs
+                       and newlib code. Licence texts: licenses/pico/ in the repository (and in
+                       dist/licenses/ of a build), see licenses/pico/SOURCES.txt.
+
+bootrom-open.bin       The open-source boot ROM replacement, 16,384 bytes, built from
+                       firmware-src/rp2040-bootrom/ (see its README.md; reproducible with the
+                       commands there). It is made from the BSD-3-Clause boot code of
+                       github.com/raspberrypi/pico-bootrom-rp2040 (commit
+                       00a4a19114195e20fb817bdfbca1165e157eef37) WITHOUT its two non-BSD
+                       floating-point files (mufplib.S, mufplib-double.S) and without its USB boot
+                       code; the floating-point tables are new code on libgcc (GCC Runtime Library
+                       Exception) and fdlibm (newlib libm). It is NOT the real ROM: float results of
+                       + - * / and sqrt are identical, sin/cos/tan/exp/ln are correct but differ in the
+                       last bits, and the routines take more emulated cycles than on the chip.
+                       Licences: licenses/pico/pico-bootrom-BSD-3-Clause.txt, NOTICE (Pico section),
+                       licenses/pico/SOURCES.txt. The image contains no mufplib code.
+
+The real RP2040 boot ROM (bootrom-b1.bin, bootrom-b2.bin) is not part of Gatehouse. In the desktop
+app a user can import their own copy (it is kept in the app's per-user data folder, see docs/PLAN.md).

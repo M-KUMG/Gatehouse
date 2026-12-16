@@ -15,6 +15,13 @@ const CHANNEL = {
   write: 'gatehouse:project-folder:write',
 };
 
+const BOOTROM = {
+  status: 'gatehouse:bootrom:status',
+  load: 'gatehouse:bootrom:load',
+  import: 'gatehouse:bootrom:import',
+  remove: 'gatehouse:bootrom:remove',
+};
+
 const CLOSE = {
   request: 'gatehouse:close:request',
   ack: 'gatehouse:close:ack',
@@ -45,4 +52,12 @@ contextBridge.exposeInMainWorld('gatehouseHost', {
   readProjectFolder: (dir) => ipcRenderer.invoke(CHANNEL.read, dir),
   /** -> {} | { error } */
   writeProjectFolder: (dir, map) => ipcRenderer.invoke(CHANNEL.write, dir, map),
+  /** The user's own Pico boot ROM (electron/bootromstore.cjs). -> { imported: 'b1' | 'b2' | null, error? } */
+  bootromStatus: () => ipcRenderer.invoke(BOOTROM.status),
+  /** The verified bytes of the imported ROM. -> { bytes, kind } | { bytes: null } | { error } */
+  loadBootrom: () => ipcRenderer.invoke(BOOTROM.load),
+  /** Native file dialog, then check and keep the file. -> { imported } | { cancelled } | { error } */
+  importBootrom: () => ipcRenderer.invoke(BOOTROM.import),
+  /** Go back to the open-source ROM. -> { imported: null } | { error } */
+  removeBootrom: () => ipcRenderer.invoke(BOOTROM.remove),
 });

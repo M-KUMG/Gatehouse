@@ -47,6 +47,7 @@ import { driverQuantities } from './driverinspect';
 import { opampQuantities, timerQuantities } from './icinspect';
 import { buzzerQuantities, rgbledQuantities, sevensegQuantities, zenerQuantities } from './partinspect';
 import { gateQuantities } from './gateinspect';
+import { eepromQuantities, shiftQuantities } from './businspect';
 import { level1 } from './mosfet';
 import { modelPins, terminalKey } from './nets';
 import { dielectricVolts, igbtStress, plainCapStress, polarizedCapStress } from './ratings';
@@ -271,6 +272,10 @@ function mainQuantities(
       return timerQuantities(r);
     case 'opamp':
       return opampQuantities(r);
+    case 'eeprom24':
+      return eepromQuantities(r);
+    case 'shift595':
+      return shiftQuantities(r);
     case 'gate':
       return gateQuantities(model, r);
     case 'switch':

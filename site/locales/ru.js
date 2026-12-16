@@ -30,8 +30,8 @@ export default {
   "Back to the main page": "На главную",
   "All releases and notes": "Все версии и примечания",
   "No cookies and no tracking on this page.": "На этой странице нет cookie или отслеживания.",
-  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "Девять языков интерфейса: английский, польский, русский, французский, немецкий, испанский, китайский, японский и корейский",
-  "Library of 452 real part numbers across 27 component editors, now with transistors": "Библиотека из 452 реальных наименований деталей в 27 редакторах, теперь с транзисторами",
-  "The transistor drawing and pin order follow the part you choose": "Рисунок и порядок выводов транзистора соответствуют выбранной детали",
-  "Smoother part bar and menu animations": "Более плавные анимации панели детали и меню"
+  "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "Электрические I2C и SPI на Uno и Nano, где подтягивающие резисторы имеют значение",
+  "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "Новые детали: I2C EEPROM (от 24C02 до 24LC256) и сдвиговый регистр 74HC595",
+  "Pico board running MicroPython, with an open-source boot ROM": "Плата Pico с MicroPython и открытым загрузочным ПЗУ",
+  "PWM LEDs no longer flicker while you edit a circuit": "Светодиоды с ШИМ больше не мерцают при редактировании схемы"
 };

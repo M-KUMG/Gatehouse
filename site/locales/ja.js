@@ -30,8 +30,8 @@ export default {
   "Back to the main page": "トップページに戻る",
   "All releases and notes": "すべてのリリースと変更履歴",
   "No cookies and no tracking on this page.": "このページは Cookie やトラッキングを使用しません。",
-  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "9 つの表示言語：英語、ポーランド語、ロシア語、フランス語、ドイツ語、スペイン語、中国語、日本語、韓国語",
-  "Library of 452 real part numbers across 27 component editors, now with transistors": "27 種類のエディターに実在の型番 452 件を収録。トランジスタにも対応",
-  "The transistor drawing and pin order follow the part you choose": "トランジスタの図とピン配置が選んだ部品に合わせて変わります",
-  "Smoother part bar and menu animations": "部品バーとメニューのアニメーションがよりなめらかに"
+  "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "Uno と Nano で電気的な I2C と SPI に対応（プルアップが重要になります）",
+  "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "新しい部品：I2C EEPROM（24C02〜24LC256）と 74HC595 シフトレジスタ",
+  "Pico board running MicroPython, with an open-source boot ROM": "MicroPython が動く Pico ボードとオープンソースのブート ROM",
+  "PWM LEDs no longer flicker while you edit a circuit": "回路の編集中に PWM の LED がちらつかなくなりました"
 };

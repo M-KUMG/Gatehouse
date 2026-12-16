@@ -128,3 +128,20 @@ describe('board status with a build log', () => {
   });
 });
 
+
+describe('a stuck I2C bus', () => {
+  it('adds a red note while the board runs, after any other note, and the tooltip carries it', () => {
+    const p = statusParts({ ...base, state: 'running', speed: 1, time: 1 }, 'Uno #1', null, { i2cStuck: true });
+    expect(p.noteIsError).toBe(true);
+    expect(p.note).toMatch(/I2C bus stuck.*pull-up/);
+    expect(p.title).toContain(p.note);
+    const withMessage = statusParts({ ...base, state: 'running', speed: 1, time: 1, messages: ['Hello'] }, undefined, null, { i2cStuck: true });
+    expect(withMessage.note.startsWith('Hello ')).toBe(true);
+  });
+
+  it('says nothing when the bus works or the board is not running', () => {
+    expect(statusParts({ ...base, state: 'running', speed: 1, time: 1 }, undefined, null, { i2cStuck: false }).note).toBe('');
+    expect(statusParts({ ...base, state: 'running', speed: 1, time: 1 }).note).toBe('');
+    expect(statusParts({ ...base, state: 'paused', time: 1 }, undefined, null, { i2cStuck: true }).note).toBe('');
+  });
+});

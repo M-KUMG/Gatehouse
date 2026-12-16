@@ -18,6 +18,8 @@ export interface BoardMsg {
   flash?: Uint8Array;
   /** The clock the emulator of this program is made with (clock.ts); absent: the board's own. */
   clockHz?: number;
+  /** Files the emulator of this board type needs (BoardSpec.getAssets), sent with the first program of the type. */
+  assets?: object;
   running: boolean;
 }
 
@@ -48,6 +50,8 @@ export interface BoardSnap {
   clockHz: number;
   /** Baud rate per serial port (null: not set up). */
   bauds: Record<string, number | null>;
+  /** BoardEmulator.notices(): what the program used that is not simulated (absent: nothing). */
+  notices?: string[];
 }
 
 /** The engine's state after a tick or a command (what the view reads). */

@@ -135,6 +135,8 @@ export class Simulation implements SimView {
   private sentVersion = -1;
   private runKey = '';
   private readonly sentKeys = new Map<number, number>();
+  /** Board type ids whose fetched files (BoardSpec.getAssets) the Worker already has. */
+  private readonly assetsSent = new Set<string>();
   /** Reset epoch: Scope samples of an older one are dropped (Worker mode). */
   private epoch = 0;
   private idleSkip: IdleSkipMode | null = null;
@@ -457,6 +459,13 @@ export class Simulation implements SimView {
       if (emu && this.sentKeys.get(rt.partId) !== emu.key) {
         msg.flash = emu.flash;
         this.sentKeys.set(rt.partId, emu.key);
+        if (msg.typeId !== '' && !this.assetsSent.has(msg.typeId)) {
+          const assets = rt.spec.getAssets?.();
+          if (assets) {
+            msg.assets = assets;
+            this.assetsSent.add(msg.typeId);
+          }
+        }
       }
       return msg;
     });
@@ -532,6 +541,7 @@ export class Simulation implements SimView {
       r.emu.cycles = b.cycles;
       if (b.clockHz > 0) r.emu.clockHz = b.clockHz;
       r.emu.bauds = b.bauds;
+      r.emu.noticeList = b.notices ?? [];
     }
     this.onFrame?.();
   }

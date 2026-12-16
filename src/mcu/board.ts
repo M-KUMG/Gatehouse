@@ -97,6 +97,15 @@ export interface BoardSpec {
   serialPorts: readonly SerialPortDef[];
   /** A new emulator, reset, with `flash` as its program memory. `clockHz`: the chosen clock (see clock.ts); absent: the board's own. */
   create(flash: Uint8Array, options?: { clockHz?: number }): BoardEmulator;
+  /**
+   * Boards whose emulator needs files that are fetched (the Pico's boot ROM and firmware): resolves once
+   * create() can run. Called by the runtime before it makes an emulator.
+   */
+  prepare?(): Promise<void>;
+  /** The fetched files (plain bytes), to hand to a Worker; null until prepare() resolved. */
+  getAssets?(): object | null;
+  /** Use files fetched elsewhere (in the Worker: the ones the main thread's getAssets gave). */
+  setAssets?(assets: object): void;
 }
 
 export interface BoardEmulator {
@@ -132,6 +141,17 @@ export interface BoardEmulator {
    * same in every mode; only host time differs.
    */
   setIdleSkip?(mode: IdleSkipMode): void;
+  /**
+   * Told by the bridge (every setCircuit) which of the board's pin ids have
+   * something wired to them. Boards with buses use it to tell an unwired
+   * (ideal) bus from a wired one whose pull-ups the circuit must provide.
+   */
+  setWiring?(wired: ReadonlySet<string>): void;
+  /**
+   * Short texts about what the program used that the emulator does not run (Pico: PIO, the second core),
+   * for the board status. English keys; empty or absent when there is nothing to say.
+   */
+  notices?(): string[];
 }
 
 /** See BoardEmulator.setIdleSkip. */

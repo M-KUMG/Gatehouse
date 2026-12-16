@@ -9,10 +9,11 @@
 
 import type { BuildInput, BuildResult, Compiler } from './compiler';
 import { FirmwareFileCompiler } from './firmwarefile';
+import { MicroPythonCompiler } from './micropython';
 import { sketchFiles } from './wasm/sketch';
 
 const fallback = new FirmwareFileCompiler();
-const byType = new Map<string, Compiler>();
+const byType = new Map<string, Compiler>([['pico', new MicroPythonCompiler()]]);
 
 export const COMPILER_UNAVAILABLE_NOTE = 'Sketch files are not compiled: compiler files not available here (run npm run toolchain:fetch).';
 
@@ -38,6 +39,7 @@ export function hasSketchSources(files: Readonly<Record<string, string>>): boole
 export async function buildFirmware(input: BuildInput): Promise<BuildResult> {
   try {
     const compiler = byType.get(input.boardTypeId);
+    if (compiler?.direct) return await compiler.build(input);
     if (!compiler || !hasSketchSources(input.files)) return await fallback.build(input);
     if (await compiler.available()) return await compiler.build(input);
     const r = await fallback.build(input);

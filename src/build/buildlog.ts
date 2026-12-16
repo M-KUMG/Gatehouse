@@ -33,7 +33,7 @@ export interface BoardBuildState {
   startedAt?: number;
   finishedAt?: number;
   durationMs?: number;
-  source: 'compiled' | 'firmware-file' | null;
+  source: 'compiled' | 'firmware-file' | 'micropython' | null;
 }
 
 export const idleBuildState = (): BoardBuildState => ({ status: 'idle', downloads: [], messages: [], summary: '', source: null });

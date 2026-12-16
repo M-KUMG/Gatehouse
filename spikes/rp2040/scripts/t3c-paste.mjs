@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import { createBoard, root } from './lib.mjs';
+const src = fs.readFileSync(root + '/work/blink.py', 'utf8') + '# pad\n'.repeat(300);
+const b = createBoard();
+b.run(5e9, () => b.connected); b.send('\r\n'); b.run(100e6, () => b.text().includes('>>>'));
+b.clear();
+const w0 = Date.now(), e0 = b.clock.nanos;
+b.send('\x05'); b.run(5e6);
+b.send(src.replace(/\n/g, '\r\n')); b.run(5e6);
+b.send('\x04');
+const ok = b.run(3e9, () => b.text().includes('done\r\n'));
+console.log('ok', ok, 'script bytes', src.length, 'emu ms', (b.clock.nanos - e0)/1e6, 'wall ms', Date.now()-w0);
+console.log(JSON.stringify(b.text().slice(0,200)), '...', JSON.stringify(b.text().slice(-60)));

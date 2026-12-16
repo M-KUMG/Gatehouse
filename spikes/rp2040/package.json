@@ -1,0 +1,1 @@
+{"name":"rp2040-spike","private":true,"type":"module","version":"0.0.0","dependencies":{"rp2040js":"^1.4.3"}}

@@ -3,12 +3,13 @@
 
 import { MAX_ZOOM, MIN_ZOOM } from '../camera';
 import { isLedColor } from '../ledcolor';
-import { CLOCK_CHOICES } from '../mcu/clock';
+import { clockChoices } from '../mcu/clock';
 import {
   endKey, isPinEnd, sameEnd, type GridPoint, type Junction, type PinRef, type PlacedPart, type Rotation, type Wire, type WireEnd,
 } from '../model';
 import { canMirror, getPart, PARTS, type PartState } from '../parts';
 import { isPartPresetName } from '../partpresets';
+import { isHexData } from '../sim/busdevices';
 import { isBoardType } from './boardid';
 import { normalizeBoardName } from './boardname';
 import { PROJECT_FORMAT, PROJECT_VERSION, ProjectError, type CameraState, type ProjectFile } from './format';
@@ -77,7 +78,7 @@ function boardName(text: string, typeId: string, where: string): string {
 
 const MAX_BURN_REASON = 200;
 const EXTRA_SETTINGS = new Set(PARTS.flatMap((type) => type.fields?.map((field) => field.key) ?? []));
-const PART_STATE_KEYS = ['closed', 'position', 'value', 'burned', 'burnedBy', 'name', 'clockHz', 'vcc', 'lux', 'temp', 'color',
+const PART_STATE_KEYS = ['closed', 'position', 'value', 'burned', 'burnedBy', 'name', 'clockHz', 'vcc', 'lux', 'temp', 'color', 'data',
   'diodePreset', 'partPreset', ...EXTRA_SETTINGS];
 
 function partState(v: unknown, typeId: string, where: string): PartState {
@@ -99,7 +100,7 @@ function partState(v: unknown, typeId: string, where: string): PartState {
     } else if (key === 'clockHz') {
       if (!isBoardType(typeId)) fail(`${where}.clockHz is only allowed on boards, but a ${typeId} part is not a board.`);
       const hz = num(o, key, where);
-      if (!CLOCK_CHOICES.includes(hz)) fail(`${where}.clockHz must be one of ${CLOCK_CHOICES.join(', ')} Hz (got ${hz}).`);
+      if (!clockChoices(typeId).includes(hz)) fail(`${where}.clockHz must be one of ${clockChoices(typeId).join(', ')} Hz (got ${hz}).`);
       state.clockHz = hz;
     } else if (key === 'position') {
       const p = num(o, key, where);
@@ -111,6 +112,12 @@ function partState(v: unknown, typeId: string, where: string): PartState {
         fail(`${where}.${key} must be a valid part number for ${typeId}.`);
       }
       state[key] = preset;
+    } else if (key === 'data') {
+      // An EEPROM's saved contents: hex text, two digits per byte, checked against the chip's size by its validateSettings.
+      const data = str(o, key, where);
+      if (typeId !== 'eeprom24') fail(`${where}.data is only allowed on EEPROMs, but a ${typeId} part has no contents.`);
+      if (!isHexData(data)) fail(`${where}.data must be hex digits, two per byte.`);
+      state.data = data;
     } else if (key !== 'value' && key !== 'lux' && key !== 'color' && key !== 'temp' && key !== 'vcc') {
       const field = type?.fields?.find((f) => f.key === key);
       if (!field) fail(`${where}.${key} is only allowed on parts that have this setting. A ${typeId} part has no such setting.`);
@@ -118,6 +125,10 @@ function partState(v: unknown, typeId: string, where: string): PartState {
         const w = str(o, key, where);
         if (!field.choices?.includes(w)) fail(`${where}.wave must be one of ${field.choices?.join(', ')} (got ${JSON.stringify(w)}).`);
         state.wave = w as NonNullable<PartState['wave']>;
+      } else if (field.key === 'pattern') {
+        const p = str(o, key, where);
+        if (!field.choices?.includes(p)) fail(`${where}.pattern must be one of ${field.choices?.join(', ')} (got ${JSON.stringify(p)}).`);
+        state.pattern = p;
       } else {
         const v = num(o, key, where);
         if (v < field.min || v > field.max) fail(`${where}.${key} must be between ${field.min} and ${field.max} ${field.unit} (got ${v}).`);

@@ -1,0 +1,12 @@
+import { createBoard } from './lib.mjs';
+const t0 = Date.now();
+const b = createBoard();
+const ok = b.run(5e9, () => b.connected);
+console.log('usb connected:', ok, 'at emulated ms', b.clock.nanos / 1e6, 'wall ms', Date.now() - t0);
+b.send('\r\n');
+b.run(200e6, () => b.text().includes('>>>'));
+console.log('banner:', JSON.stringify(b.text()));
+b.clear(); b.send('print(1+1)\r\n');
+b.run(500e6, () => b.text().includes('2\r\n>>>'));
+console.log('reply:', JSON.stringify(b.text()));
+console.log('total emulated ms', b.clock.nanos / 1e6, 'wall ms', Date.now() - t0, 'instr', b.instr);

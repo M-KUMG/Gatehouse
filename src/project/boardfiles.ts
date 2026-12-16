@@ -19,7 +19,7 @@
 // the UI should request a render, or call controller.history.settle()).
 // Fast repeated writes to the same board fold into one undo step.
 
-import { CLOCK_CHOICES, DEFAULT_CLOCK_HZ } from '../mcu/clock';
+import { clockChoices, defaultClockHz } from '../mcu/clock';
 import { boardLabel, boardLabelWithId, defaultBoardLabel } from '../parts';
 import { compareBoardIds } from './boardidparse';
 import { normalizeBoardName } from './boardname';
@@ -114,8 +114,8 @@ export function deleteBoardPath(project: Project, boardId: string, path: string)
 export function setBoardClock(project: Project, partId: number, hz: number): FileOpResult {
   const part = project.scene.parts.find((p) => p.boardId !== undefined && p.id === partId);
   if (!part) return { ok: false, error: 'This board is no longer in the project.' };
-  if (!CLOCK_CHOICES.includes(hz)) return { ok: false, error: `${hz} Hz is not one of the clock choices.` };
-  const next = hz === DEFAULT_CLOCK_HZ ? null : hz;
+  if (!clockChoices(part.typeId).includes(hz)) return { ok: false, error: `${hz} Hz is not one of the clock choices.` };
+  const next = hz === defaultClockHz(part.typeId) ? null : hz;
   if ((part.state?.clockHz ?? null) === next) return { ok: true };
   const state = { ...part.state };
   if (next === null) delete state.clockHz;

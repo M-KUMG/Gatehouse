@@ -4,6 +4,7 @@ const path = require('path');
 const { SCHEME, ORIGIN, createHandler, isAppUrl } = require('./electron/staticserve.cjs');
 const W = require('./electron/windowstate.cjs');
 const { registerFolderIpc } = require('./electron/folderipc.cjs');
+const { registerBootromIpc } = require('./electron/bootromipc.cjs');
 const { CHANNEL: CLOSE, createCloseFlow } = require('./electron/closeflow.cjs');
 const { detectMode } = require('./electron/setupmode.cjs');
 const { startSetup } = require('./electron/installerwindow.cjs');
@@ -168,6 +169,7 @@ if (SETUP_MODE) {
       defaultParent: app.getPath('documents'),
       stateFile: path.join(app.getPath('userData'), 'project-folder.json'),
     });
+    registerBootromIpc(ipcMain, dialog, isAppUrl, (event) => BrowserWindow.fromWebContents(event.sender), () => app.getPath('userData'));
     createWindow();
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();

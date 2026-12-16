@@ -82,7 +82,8 @@ describe('compiler registry', () => {
     undo();
     undo = registerCompiler('uno', fake(false));
     expect(await buildFirmware(input)).toMatchObject({ ok: true, source: 'firmware-file', hex: HEX, messages: [COMPILER_UNAVAILABLE_NOTE] });
-    expect(getCompiler('pico').id).toBe('firmware-file');
+    expect(getCompiler('nano').id).toBe('firmware-file');
+    expect(getCompiler('pico').id).toBe('micropython'); // the Pico always has its own
   });
 
   it('src/ sources count, other folders do not', () => {

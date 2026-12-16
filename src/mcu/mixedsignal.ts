@@ -57,6 +57,8 @@ import { solveCircuit, solveStep, type PartResult, type PinDrive, type SimInput,
 import { ADAPTIVE_DEFAULTS, AdaptiveStepper } from '../sim/adaptive';
 import { signalMaxStep } from '../sim/signal';
 import { secondaryId } from '../sim/transformer';
+import { BusDevices } from '../sim/busbridge';
+import type { ComponentModel } from '../sim/types';
 import type { StepObserver } from '../scope/analog';
 import type { BoardElectrical, BoardEmulator, DriveCode, IoPinDef, SerialBytes, SliceResult } from './board';
 import { AVERAGE_ABOVE, MAX_STEPS_PER_SLICE, isReactive, stepSeconds } from './timestep';
@@ -112,14 +114,26 @@ export function pinDrive(code: DriveCode, e: BoardElectrical): PinDrive {
   }
 }
 
-/** The circuit with every board's pins set up as `drives` (one string per slot). */
-export function withDrives(circuit: SimInput, slots: readonly BoardSlot[], drives: readonly string[], time: number): SimInput {
-  return withPins(circuit, slots, (i, j) => pinDrive((drives[i][j] ?? 'Z') as DriveCode, slots[i].electrical), time);
+/** Ids of the pins of part `partId` that have a link (a wire) in the circuit. */
+export function wiredPins(circuit: SimInput, partId: number): Set<string> {
+  const pins = new Set<string>();
+  for (const link of circuit.links) for (const t of link) if (t.part === partId) pins.add(t.pin);
+  return pins;
+}
+
+/** Models of bus chips for one solve (busbridge.ts): a part id gives its model, or undefined for any other part. */
+type ChipModels = ((partId: number) => ComponentModel | undefined) | undefined;
+
+/** The circuit with every board's pins set up as `drives` (one string per slot; `chips`: the 74HC595 outputs, see busbridge.ts). */
+export function withDrives(circuit: SimInput, slots: readonly BoardSlot[], drives: readonly string[], time: number, chips?: ChipModels): SimInput {
+  return withPins(circuit, slots, (i, j) => pinDrive((drives[i][j] ?? 'Z') as DriveCode, slots[i].electrical), time, chips);
 }
 
 /** The circuit with pin j of slot i driven as `drive(i, j)`. */
-function withPins(circuit: SimInput, slots: readonly BoardSlot[], drive: (i: number, j: number) => PinDrive, time: number): SimInput {
+function withPins(circuit: SimInput, slots: readonly BoardSlot[], drive: (i: number, j: number) => PinDrive, time: number, chips?: ChipModels): SimInput {
   const components = circuit.components.map((c) => {
+    const chip = chips?.(c.id);
+    if (chip) return { id: c.id, model: chip };
     const i = slots.findIndex((s) => s.partId === c.id);
     if (i < 0 || c.model.kind !== 'board') return c;
     const { io, electrical } = slots[i];
@@ -218,10 +232,20 @@ export class MixedSignal {
   private step = SLICE_SECONDS;
   /** The error-controlled stepping while the circuit is reactive and has started; null before. */
   private engine: AdaptiveStepper | null = null;
+  /**
+   * The same moving average as `result`, kept as weights of pin setups (DC circuits): after an edit
+   * the average is solved again for the new circuit, so a PWM LED keeps its brightness while a
+   * potentiometer is turned instead of dropping to whichever level the pin is at that instant.
+   */
+  private mix = new Map<string, { drives: string[]; weight: number }>();
   /** Circuits per pin setup for the time steps. */
   private readonly inputs = new Map<string, SimInput>();
   /** Told about every slice of every running board (the Logic analyzer's recorder); null: nobody watches. */
   observer: SliceObserver | null = null;
+  /** The bus chips on the circuit (24Cxx EEPROMs, 74HC595s) and the boards' I2C buses (busbridge.ts). */
+  private readonly bus = new BusDevices();
+  /** The last sense of the circuit changed a chip's outputs: solve again. */
+  private busChanged = false;
   /**
    * Told about every solved instant kept while time advances (the Scope's
    * analog recorder, src/scope/analog.ts): each accepted transient step, the
@@ -240,6 +264,8 @@ export class MixedSignal {
     this.circuit = circuit;
     this.slots = slots;
     this.observer?.boards(slots);
+    for (const s of slots) s.emulator?.setWiring?.(wiredPins(circuit, s.partId));
+    this.bus.bind(circuit, slots, () => this.time);
     this.cache.clear();
     this.inputs.clear();
     this.levels = slots.map((s) => s.io.map(() => false));
@@ -258,6 +284,10 @@ export class MixedSignal {
       this.transient = this.engine.base.state;
     }
     this.refresh();
+    // An edit (a potentiometer turned, a part moved) must not drop the PWM average to one instant of the wave: that flickers the LED.
+    const width = this.currentDrives().length;
+    const parts = [...this.mix.values()].filter((w) => w.drives.length === width);
+    if (!this.reactive && parts.length > 1) this.result = mixResults(parts.map((w) => [this.solveFor(w.drives), w.weight] as [SimResult, number]), this.time);
   }
 
   /** Next step length the error control will try (seconds; before the first step, the first guess from timestep.ts). */
@@ -267,19 +297,25 @@ export class MixedSignal {
 
   /** Pins changed outside a slice (a reset, a new program): solve again, restart the average. */
   refresh(): void {
-    const drives = this.currentDrives();
-    this.instant = this.transient ? this.frozen(drives) : this.solveFor(drives);
-    this.result = this.instant;
-    this.feedInputs(this.instant);
+    // A bus chip that reads its supply or enable pins from the circuit may change its outputs: solve again (a few times at most).
+    for (let pass = 0; pass < 3; pass++) {
+      const drives = this.currentDrives();
+      this.instant = this.transient ? this.frozen(drives) : this.solveFor(drives);
+      this.result = this.instant;
+      this.feedInputs(this.instant);
+      if (!this.busChanged) break;
+    }
   }
 
   /** Back to the start: time 0, no stored charge (the DC point is shown until the next step). */
   reset(): void {
     this.time = 0;
     this.pending = 0;
+    this.mix.clear();
     this.transient = null;
     this.engine = null;
     this.capped = 0;
+    this.bus.reset();
     this.refresh();
   }
 
@@ -307,6 +343,7 @@ export class MixedSignal {
     const dt = SLICE_SECONDS;
     // Run every board and collect its pin changes as (time offset, slot, drives).
     const current = this.currentDrives();
+    this.bus.begin(current.slice(0, this.slots.length)); // the boards' pins at the start of the slice
     const changes: { at: number; slot: number; drives: string }[] = [];
     this.slots.forEach((s, i) => {
       if (!s.running || !s.emulator) return;
@@ -323,6 +360,14 @@ export class MixedSignal {
       }
     });
     changes.sort((a, b) => a.at - b.at || a.slot - b.slot); // stable: keeps each board's own order
+    if (this.bus.count > 0) {
+      // 74HC595 chips see every pin change in this order and answer with their own output changes at the same moment.
+      const walked = changes.splice(0);
+      for (const c of walked) {
+        changes.push(c);
+        for (const d of this.bus.edge(c.slot, c.drives)) changes.push({ at: c.at, slot: this.slots.length + d.chip, drives: d.drives });
+      }
+    }
 
     // The slice as segments in which no pin changes.
     const segments: Segment[] = [];
@@ -349,6 +394,17 @@ export class MixedSignal {
       const w = weights.get(key) ?? { drives: seg.drives, seconds: 0 };
       w.seconds += seg.to - seg.from;
       weights.set(key, w);
+    }
+    const keep = Math.exp(-dt / AVERAGE_SECONDS);
+    for (const [k, m] of this.mix) {
+      m.weight *= keep;
+      if (m.weight < 1e-4) this.mix.delete(k);
+    }
+    for (const [k, w] of weights) {
+      if (w.seconds <= 0) continue;
+      const m = this.mix.get(k) ?? { drives: w.drives, weight: 0 };
+      m.weight += (1 - keep) * (w.seconds / dt);
+      this.mix.set(k, m);
     }
     const mean = mixResults([...weights.values()].filter((w) => w.seconds > 0).map((w) => [this.solveFor(w.drives), w.seconds]), this.time);
     const watcher = this.stepObserver;
@@ -465,7 +521,7 @@ export class MixedSignal {
     let input = this.inputs.get(key);
     if (!input) {
       if (this.inputs.size >= CACHE_LIMIT) this.inputs.clear();
-      input = withDrives(this.circuit, this.slots, drives, 0);
+      input = withDrives(this.circuit, this.slots, drives, 0, this.bus.modelFn(drives, this.slots.length));
       this.inputs.set(key, input);
     }
     return input;
@@ -476,11 +532,11 @@ export class MixedSignal {
     return withPins(this.circuit, this.slots, (i, j) => {
       const e = this.slots[i].electrical;
       return meanDrive(parts.map((p) => ({ drive: pinDrive((p.drives[i][j] ?? 'Z') as DriveCode, e), weight: p.weight })));
-    }, 0);
+    }, 0, this.bus.modelFn(parts[parts.length - 1].drives, this.slots.length));
   }
 
   private currentDrives(): string[] {
-    return this.slots.map((s) => s.emulator?.drives() ?? 'Z'.repeat(s.io.length));
+    return [...this.slots.map((s) => s.emulator?.drives() ?? 'Z'.repeat(s.io.length)), ...this.bus.drives()];
   }
 
   private solveFor(drives: readonly string[]): SimResult {
@@ -488,7 +544,7 @@ export class MixedSignal {
     let r = this.cache.get(key);
     if (!r) {
       if (this.cache.size >= CACHE_LIMIT) this.cache.clear();
-      r = this.solve(withDrives(this.circuit, this.slots, drives, this.time));
+      r = this.solve(withDrives(this.circuit, this.slots, drives, this.time, this.bus.modelFn(drives, this.slots.length)));
       this.cache.set(key, r);
     }
     return r;
@@ -496,6 +552,7 @@ export class MixedSignal {
 
   /** Pin voltages back into the boards: logic levels with a dead band, volts for the ADC. */
   private feedInputs(r: SimResult): void {
+    this.busChanged = this.bus.sense(r);
     this.slots.forEach((s, i) => {
       if (!s.emulator) return;
       const volts = r.parts[s.partId]?.volts ?? {};
@@ -508,5 +565,10 @@ export class MixedSignal {
       });
       s.emulator.setInputs({ digital: [...levels], analog });
     });
+    if (this.bus.active) {
+      // The chips' extra values (EEPROM state, a stuck I2C bus) go on copies: the solves are cached.
+      if (this.result) this.result = this.bus.annotate(this.result);
+      if (this.instant) this.instant = this.bus.annotate(this.instant);
+    }
   }
 }

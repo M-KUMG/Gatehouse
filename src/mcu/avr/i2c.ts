@@ -3,10 +3,13 @@
 // master) talk to that bus. No DOM, no timers: transfers take CPU cycles
 // worked out from the TWI's own SCL frequency.
 //
-// Out of scope for now (byte level only): the electrical side of I2C. SDA
-// (a4) and SCL (a5) are not modelled as open-drain lines with pull-ups, so
-// the pins show what the GPIO registers say, a missing pull-up does not
-// stop the bus, and the TWI slave (receiver) mode is not supported.
+// Electrical side (see TwiBusHandler and uno.ts): SDA (a4) and SCL (a5) are
+// open-drain (the chip pulls them low or releases them, it never drives them
+// high). When the lines are wired in the circuit (I2cLines.electrical) a
+// START only starts if both lines were seen high while released, i.e. a
+// pull-up is there; else the TWI waits like the real one. Not modelled:
+// rise times, clock stretching, other masters, and the TWI slave (receiver)
+// mode.
 
 import type { AVRTWI, CPU, TWIEventHandler } from 'avr8js';
 import { I2cWire, type LineEdge } from './lineedges';
@@ -109,6 +112,19 @@ export class I2cBus {
 }
 
 /**
+ * What the chip knows about its I2C lines from the circuit. `electrical`:
+ * the lines are wired, so the circuit decides whether the bus works (else
+ * the bus is ideal, as before pull-ups were modelled). `sda` / `scl`: the
+ * level each line had the last time it was released, as the circuit
+ * reported it (a released line with a pull-up reads high, without one low).
+ */
+export interface I2cLines {
+  electrical: boolean;
+  sda: boolean;
+  scl: boolean;
+}
+
+/**
  * Drives avr8js' TWI from an I2cBus. Each bus operation happens when the
  * program starts it; the TWI reports it finished after the time it takes
  * on the wire at the TWI's SCL frequency (1 bit for START/STOP, 9 bits for
@@ -117,6 +133,8 @@ export class I2cBus {
 export class TwiBusHandler implements TWIEventHandler {
   /** The line levels the bus operations put on SDA and SCL (lineedges.ts). */
   private readonly wire = new I2cWire();
+  /** A START is waiting for the bus to be released high (the TWI stays busy meanwhile). */
+  private waiting = false;
 
   /** `onEdges`: told the SDA / SCL edges of every operation, stamped with CPU cycles (the analyzer's view of the bus). */
   constructor(
@@ -125,9 +143,30 @@ export class TwiBusHandler implements TWIEventHandler {
     private readonly bus: I2cBus,
     private readonly clockHz: number,
     private readonly onEdges: ((edges: LineEdge[]) => void) | null = null,
+    private readonly lines: I2cLines | null = null,
   ) {}
 
+  /** The bus is stuck: a START is waiting because SDA or SCL does not read high when released (no pull-up). */
+  get stuck(): boolean {
+    return this.waiting;
+  }
+
+  /** Try a waiting START again (the circuit's levels changed). */
+  retry(): void {
+    if (this.waiting && this.busHigh()) this.start();
+  }
+
+  private busHigh(): boolean {
+    const l = this.lines;
+    return !l || !l.electrical || (l.sda && l.scl);
+  }
+
   start(): void {
+    if (!this.busHigh()) {
+      this.waiting = true;
+      return;
+    }
+    this.waiting = false;
     this.bus.start();
     this.onEdges?.(this.wire.start(this.cpu.cycles, this.bitCycles()));
     this.later(1, () => this.twi.completeStart());

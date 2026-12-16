@@ -30,8 +30,8 @@ export default {
   "Back to the main page": "返回主页",
   "All releases and notes": "所有版本及发行说明",
   "No cookies and no tracking on this page.": "此页面不使用 Cookie，也不追踪访问者。",
-  "Nine interface languages: English, Polish, Russian, French, German, Spanish, Chinese, Japanese and Korean": "九种界面语言：英语、波兰语、俄语、法语、德语、西班牙语、中文、日语和韩语",
-  "Library of 452 real part numbers across 27 component editors, now with transistors": "27 个编辑器中收录 452 个真实型号，现已包含晶体管",
-  "The transistor drawing and pin order follow the part you choose": "晶体管的图形和引脚顺序会跟随所选型号",
-  "Smoother part bar and menu animations": "元件栏和菜单的动画更流畅"
+  "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "Uno 和 Nano 支持电气层面的 I2C 与 SPI（上拉电阻现在很重要）",
+  "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "新器件：I2C EEPROM（24C02 至 24LC256）和 74HC595 移位寄存器",
+  "Pico board running MicroPython, with an open-source boot ROM": "运行 MicroPython 的 Pico 开发板，附带开源启动 ROM",
+  "PWM LEDs no longer flicker while you edit a circuit": "编辑电路时，PWM LED 不再闪烁"
 };

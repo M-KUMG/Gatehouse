@@ -20,7 +20,7 @@ describe('groupParts with the real parts', () => {
 
   it('has the boards first, holding the Uno and the Nano', () => {
     expect(groups[0]?.name).toBe('Boards');
-    expect(groups[0]?.parts.map((p) => p.id)).toEqual(['uno', 'nano']);
+    expect(groups[0]?.parts.map((p) => p.id)).toEqual(['uno', 'nano', 'pico']);
   });
 
   it('collects all logic gates in one section', () => {

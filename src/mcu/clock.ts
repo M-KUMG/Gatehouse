@@ -18,8 +18,21 @@ export function formatClock(hz: number): string {
   return `${Number.isInteger(mhz) ? mhz : mhz.toFixed(1)} MHz`;
 }
 
-/** A board part's clock (its saved choice, else the default). */
-export function boardClockHz(part: { state?: { clockHz?: number } }): number {
+/** Board types whose clock is fixed (the firmware runs on the chip's own 125 MHz, nothing to choose). */
+const FIXED_CLOCK_HZ: Readonly<Record<string, number>> = { pico: 125_000_000 };
+
+/** The clock a board type has until it is changed. */
+export function defaultClockHz(typeId?: string): number {
+  return (typeId !== undefined && Object.hasOwn(FIXED_CLOCK_HZ, typeId) ? FIXED_CLOCK_HZ[typeId] : undefined) ?? DEFAULT_CLOCK_HZ;
+}
+
+/** What the chooser offers a board type: the usual choices, or only the fixed clock. */
+export function clockChoices(typeId?: string): readonly number[] {
+  return typeId !== undefined && Object.hasOwn(FIXED_CLOCK_HZ, typeId) ? [FIXED_CLOCK_HZ[typeId]] : CLOCK_CHOICES;
+}
+
+/** A board part's clock (its saved choice, else the default of its type). */
+export function boardClockHz(part: { typeId?: string; state?: { clockHz?: number } }): number {
   const hz = part.state?.clockHz;
-  return typeof hz === 'number' && CLOCK_CHOICES.includes(hz) ? hz : DEFAULT_CLOCK_HZ;
+  return typeof hz === 'number' && clockChoices(part.typeId).includes(hz) ? hz : defaultClockHz(part.typeId);
 }

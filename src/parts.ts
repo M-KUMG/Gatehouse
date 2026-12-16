@@ -26,6 +26,7 @@ import { GROUND_ART } from './art/ground';
 import { LED_ART, LED_BURNED_SVG, drawLedGlow, ledColorSvg } from './art/led';
 import { AC_PARTS } from './acparts';
 import { IC_PARTS } from './icparts';
+import { BUS_CHIP_PARTS } from './buschipparts';
 import { isLedColor, ledColorOf, ledModelOf } from './ledcolor';
 import { POT_ART, POT_KNOB, drawPotPointer } from './art/pot';
 import { PUSH_BUTTON_ART, PUSH_BUTTON_PRESSED_SVG } from './art/pushbutton';
@@ -40,11 +41,13 @@ import { GATE_PARTS } from './gateparts';
 import { DIODE_FAMILY_PARTS, OUTPUT_SENSOR_PARTS } from './basicparts';
 import { PNP_ART, TRANSISTOR_ART, transistorArt } from './art/transistor';
 import { NANO_ART, NANO_LEFT, NANO_RESET, NANO_RIGHT, drawNanoLeds } from './art/nano';
+import { PICO_ART, PICO_GROUNDS, PICO_LEFT, PICO_RIGHT, drawPicoLeds } from './art/pico';
 import { UNO_ART, UNO_BOTTOM, UNO_RESET, UNO_TOP, drawUnoLeds, type HeaderPin } from './art/uno';
 import { ART_CELL } from './art/common';
 import { diodeReadout, ecapReadout, igbtReadout, mosfetReadout, pnpReadout, reactiveReadout } from './devicereadouts';
 import type { BoardSpec } from './mcu/board';
 import { NANO_SPEC, UNO_SPEC } from './mcu/avr/uno';
+import { PICO_SPEC } from './mcu/rp2040/spec';
 import { parseBoardId } from './project/boardidparse';
 import { ledBrightness } from './sim/inspect';
 import { dielectricVolts, igbtStress, plainCapStress, polarizedCapStress, type Stress } from './sim/ratings';
@@ -73,6 +76,9 @@ export interface PartState extends RelayCoilSettings, Partial<DiodeSettings>, Tr
   name?: string;
   /** Boards only: the emulated clock in hertz, one of CLOCK_CHOICES (see mcu/clock.ts); without it the board runs at 16 MHz. */
   clockHz?: number;
+  /** I2C EEPROM only: the power-on contents, one of EEPROM_PATTERNS, and optional saved bytes as hex text over them (see buschipparts.ts). */
+  pattern?: string;
+  data?: string;
   /** Logic gates only: the supply (logic high) level in volts, one of GATE_VCC_CHOICES (see gateparts.ts). */
   vcc?: number;
   /** LDR only: the light falling on it in lux, LDR_MIN_LUX..LDR_MAX_LUX (see ldrOhms in basicparts.ts). */
@@ -112,7 +118,7 @@ export interface PartState extends RelayCoilSettings, Partial<DiodeSettings>, Tr
 export interface ExtraField {
   key: 'wave' | 'amp' | 'offset' | 'duty' | 'limit' | 'freq' | 'volts' | keyof RelayCoilSettings | DiodeField
     | 'ratedWatts' | 'dcr' | 'ldrOhmsAt10Lux' | 'ldrGamma' | 'thermistorOhms' | 'thermistorBeta' | 'transformerVa'
-    | 'motorNoLoadRpm' | 'motorNoLoadAmps' | 'motorStallAmps' | 'buzzerMinVolts' | 'buzzerMaxVolts' | 'buzzerRatedAmps' | 'contactAmps'
+    | 'motorNoLoadRpm' | 'motorNoLoadAmps' | 'motorStallAmps' | 'buzzerMinVolts' | 'buzzerMaxVolts' | 'buzzerRatedAmps' | 'contactAmps' | 'pattern'
     | keyof TransistorSettings;
   label: string;
   unit: string;
@@ -333,6 +339,15 @@ const NANO_PINS = [...NANO_LEFT, ...NANO_RIGHT].flatMap((p) => {
   const n = /^d\d+$/.test(p.id) ? Number(p.id.slice(1)) : -1;
   const extra = n === 13 ? ' (LED L)' : n === 0 ? ' (RX)' : n === 1 ? ' (TX)' : [3, 5, 6, 9, 10, 11].includes(n) ? ' (PWM)' : '';
   return [{ id: p.id, name: n >= 0 ? `D${n}${extra}` : p.label, x: p.x, y: p.y }];
+});
+
+/** Pico header pads that are real pins (3V3_EN and RUN are drawn only, see art/pico.ts). */
+const PICO_PINS = [...PICO_LEFT, ...PICO_RIGHT].flatMap((p) => {
+  if (p.id === undefined) return [];
+  const gpio = /^gp(\d+)$/.exec(p.id);
+  const name = gpio ? `GP${gpio[1]}` : p.id === 'adc_vref' ? 'ADC_VREF (fixed 3.3 V in the simulator)' : p.label;
+  const extra = gpio && ['26', '27', '28'].includes(gpio[1]) ? ` (ADC${Number(gpio[1]) - 26})` : gpio?.[1] === '0' ? ' (UART0 TX)' : gpio?.[1] === '1' ? ' (UART0 RX)' : '';
+  return [{ id: p.id, name: `${name}${extra}`, x: p.x, y: p.y }];
 });
 
 /** TO-92 transistors (BC547, BC557): C B E, left to right, flat face to the front. */
@@ -653,6 +668,8 @@ export const PARTS: readonly PartType[] = [
   },
   // 555 timer and dual op-amp: see icparts.ts.
   ...IC_PARTS,
+  // I2C EEPROM and 74HC595 shift register: see buschipparts.ts.
+  ...BUS_CHIP_PARTS,
   // AC supply, mains outlet, transformer and light bulbs: see acparts.ts.
   ...AC_PARTS,
   // Ideal logic gates (no supply pins): gate-not ... gate-xnor, see gateparts.ts.
@@ -678,6 +695,16 @@ export const PARTS: readonly PartType[] = [
     sourceExtensions: ['ino', 'cpp', 'c', 'h', 'hpp', 'txt', 'md', 'hex'],
     sim: () => ({ kind: 'board', rails: { ...NANO_SPEC.electrical.rails }, io: {} }),
     overlay: (ctx, _s, r) => drawNanoLeds(ctx, (r?.volts?.d13 ?? 0) / NANO_SPEC.electrical.vcc, r !== undefined),
+  },
+  {
+    // Runs MicroPython from the board's .py files (see src/build/micropython.ts); no reset button on the art, use the toolbar.
+    id: 'pico', name: 'Pico', ...PICO_ART,
+    pins: PICO_PINS,
+    links: PICO_GROUNDS.slice(1).map((g) => ['gnd', g] as [string, string]),
+    board: PICO_SPEC,
+    sourceExtensions: ['py', 'txt', 'json', 'csv', 'md'],
+    sim: () => ({ kind: 'board', rails: { ...PICO_SPEC.electrical.rails }, io: {} }),
+    overlay: (ctx, _s, r) => drawPicoLeds(ctx, (r?.volts?.gp25 ?? 0) / PICO_SPEC.electrical.vcc, r !== undefined),
   },
 ];
 

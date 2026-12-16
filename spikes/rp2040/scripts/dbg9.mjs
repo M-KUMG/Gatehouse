@@ -1,0 +1,14 @@
+import { createBoard } from './lib.mjs';
+const b = createBoard(); b.run(5e9, () => b.connected); b.send('\r\n'); b.run(150e6, () => b.text().includes('>>>'));
+const i2c = b.mcu.i2c[0]; const log = [];
+i2c.onStart = (r) => { log.push('start'); i2c.completeStart(); };
+i2c.onConnect = (a, m) => { log.push('conn ' + a.toString(16) + ' ' + m); i2c.completeConnect(a === 0x48); };
+i2c.onWriteByte = (v) => { log.push('w ' + v); i2c.completeWrite(true); };
+i2c.onReadByte = () => { log.push('r'); i2c.completeRead(0x55); };
+i2c.onStop = () => { log.push('stop'); i2c.completeStop(); };
+const step = (s, ms = 100) => { b.clear(); log.length = 0; b.send(s + '\r'); const ok = b.run(ms * 1e6, () => /\r\n>>> $/.test(b.text())); console.log(ok ? 'OK ' : 'HANG', JSON.stringify(s), '->', JSON.stringify(b.text().replace(s + '\r\n', '').slice(0, 150)), 'host log:', log.slice(0, 8).join(',')); return ok; };
+step('from machine import I2C, Pin'); step('i2c = I2C(0, sda=Pin(0), scl=Pin(1))');
+step("i2c.writeto(0x48, b'')", 50);
+b.send('\x03'); b.run(30e6); b.send('\r'); b.run(10e6);
+step("i2c.writeto(0x49, b'x')", 50);
+step("print(i2c.scan())", 50);

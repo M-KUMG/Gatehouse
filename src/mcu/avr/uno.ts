@@ -15,10 +15,23 @@
 // last byte was read (else it is lost, like on real hardware). d0's pin level
 // is not decoded: d0 stays a plain port pin.
 //
-// I2C and SPI: the byte-level buses (i2c.ts, spi.ts) also put their wires on the
-// pins for a logic analyzer (lineedges.ts): SDA / SCL on a4 / a5 while the TWI is
-// on, SCK / MOSI on d13 / d11 while the SPI master is on, MISO on d12 during a
-// transfer, each edge stamped with its CPU cycle.
+// I2C and SPI: the byte-level buses (i2c.ts, spi.ts) are put on the pins as
+// electrical lines, each edge stamped with its CPU cycle (lineedges.ts):
+// - TWI on (TWEN): a4 (SDA) and a5 (SCL) are open-drain. A line is either
+//   pulled low ('L') or released ('Z'); it is never driven high, and the
+//   port's internal pull-up on these pins is not applied while the TWI owns
+//   them (at about 30 kohm it is outside the I2C rise-time limit, so a bus
+//   needs external pull-ups here).
+// - SPI master on (SPE and MSTR): d13 (SCK, idle level = CPOL) and d11 (MOSI)
+//   are driven by the peripheral, d12 (MISO) is an input and d10 (SS) stays
+//   a port pin.
+// What the circuit shows is read back through setInputs: when a4 or a5 is
+// wired (setWiring) the bus is electrical: a START only starts after SDA and
+// SCL were seen high while released, so a bus without pull-ups hangs like
+// the real TWI. With nothing wired to a4 and a5 the bus is ideal (the old
+// behaviour: byte-level devices work, nothing is checked). With a wire on
+// d11/d12/d13 d12 is left to the circuit (the synthetic MISO trace for the
+// analyzer is only drawn on an unwired d12).
 
 import { PinState, spiConfig, twiConfig, usart0Config, type AVRIOPort } from 'avr8js';
 import type {
@@ -81,6 +94,8 @@ const LINE_INDEX: Record<LineName, number> = {
 const TWCR_TWEN = 0x04;
 const SPCR_SPE = 0x40;
 const SPCR_MSTR = 0x10;
+const SPCR_CPOL = 0x08;
+const BUS_LINES: readonly LineName[] = ['sda', 'scl', 'sck', 'mosi', 'miso'];
 const UCSRA_U2X = 0x02;
 const UCSRA_RXC = 0x80;
 const UCSRB_TXB8 = 0x01;
@@ -120,6 +135,10 @@ export class UnoEmulator implements BoardEmulator {
   private rxQueue: number[] = [];
   /** A received frame is on the line (its end is a clock event of the CPU). */
   private rxOnLine = false;
+  /** SPI pins are wired in the circuit: d12 is a real input, no synthetic MISO trace. */
+  private spiElectrical = false;
+  /** TWEN as of the last port / bus config change. */
+  private twiOn = false;
 
   /**
    * `flash` is the program memory image (see parseIntelHex). Starts from
@@ -138,15 +157,39 @@ export class UnoEmulator implements BoardEmulator {
 
   /**
    * I2C devices (a4 SDA / a5 SCL), byte level: attach/detach models by
-   * 7-bit address. Pin levels are not modelled (see i2c.ts).
+   * 7-bit address. Whether the bus works is up to the circuit (see the top of the file).
    */
   get i2c(): I2cBus {
     return this.chip.i2c;
   }
 
-  /** SPI (d11 MOSI / d12 MISO / d13 SCK), byte level: set a handler. Pins are not modelled (see spi.ts). */
+  /** SPI (d11 MOSI / d12 MISO / d13 SCK), byte level: set a handler (see spi.ts). */
   get spi(): SpiPort {
     return this.chip.spi;
+  }
+
+  /**
+   * Which pins have something wired to them (pin ids of the board, from
+   * the circuit). Wiring a4 or a5 makes the I2C bus electrical (see the top
+   * of the file), wiring d11/d12/d13 makes d12 a plain input.
+   */
+  setWiring(wired: ReadonlySet<string>): void {
+    const lines = this.chip.i2cLines;
+    const electrical = wired.has('a4') || wired.has('a5');
+    if (electrical && !lines.electrical) {
+      // Not seen yet: the circuit reports the released levels with the next setInputs.
+      lines.sda = false;
+      lines.scl = false;
+    }
+    lines.electrical = electrical;
+    this.spiElectrical = wired.has('d11') || wired.has('d12') || wired.has('d13');
+    this.onPortChange();
+    this.chip.retryI2c();
+  }
+
+  /** An I2C START is waiting because SDA or SCL does not read high when released (a bus without pull-ups). */
+  get i2cStuck(): boolean {
+    return this.chip.i2cStuck;
   }
 
   /** Watchdog resets since the emulator was created. */
@@ -191,6 +234,13 @@ export class UnoEmulator implements BoardEmulator {
   }
 
   setInputs(inputs: BoardInputs): void {
+    // A line that is released now shows what the circuit makes of it (pull-up or not); one the chip pulls low tells nothing.
+    // Only while the TWI owns the pins (before that the port's pull-up may be what pulls them up).
+    const lines = this.chip.i2cLines;
+    if (!this.twiOn) {
+      // nothing to learn about the bus yet
+    } else if (this.lastDrives[LINE_INDEX.sda] !== 'L') lines.sda = inputs.digital[LINE_INDEX.sda] === true;
+    if (this.twiOn && this.lastDrives[LINE_INDEX.scl] !== 'L') lines.scl = inputs.digital[LINE_INDEX.scl] === true;
     UNO_IO.forEach((pin, i) => {
       const level = inputs.digital[i] === true;
       if (this.inputs[i] !== level) this.ports[pin.port].setPin(pin.bit, level);
@@ -198,6 +248,7 @@ export class UnoEmulator implements BoardEmulator {
     });
     this.inputs = [...inputs.digital];
     this.lastInputs = { digital: [...inputs.digital], analog: [...inputs.analog] };
+    this.chip.retryI2c();
   }
 
   serialBaud(port: string): number | null {
@@ -255,11 +306,12 @@ export class UnoEmulator implements BoardEmulator {
     if (this.txEnabled || this.txQueue.length > 0) {
       drives = drives.slice(0, TX_INDEX) + (this.txHigh ? 'H' : 'L') + drives.slice(TX_INDEX + 1);
     }
-    // Bus lines: SDA / SCL (a4 / a5) while the TWI is on, SCK / MOSI (d13 / d11) while the SPI master is on, MISO (d12) during a transfer.
-    for (const [line, high] of this.lineLevels) {
-      if (!this.lineActive(line)) continue;
+    // Bus lines owned by a peripheral (see the top of the file).
+    for (const line of BUS_LINES) {
+      const code = this.busCode(line);
+      if (code === null) continue;
       const at = LINE_INDEX[line];
-      drives = drives.slice(0, at) + (high ? 'H' : 'L') + drives.slice(at + 1);
+      drives = drives.slice(0, at) + code + drives.slice(at + 1);
     }
     return drives;
   }
@@ -307,13 +359,32 @@ export class UnoEmulator implements BoardEmulator {
     this.flushLines(this.chip.cycles);
   };
 
-  /** A bus line is driven by its peripheral only while that is switched on (TWEN; SPE with MSTR). */
-  private lineActive(line: LineName): boolean {
+  /**
+   * The drive code a peripheral puts on a bus pin, or null while the pin belongs to the port: SDA / SCL
+   * open-drain while TWEN is set, SCK / MOSI driven while SPE and MSTR are set, MISO (d12) only as the
+   * analyzer's synthetic trace on an unwired pin.
+   */
+  private busCode(line: LineName): string | null {
     const data = this.chip.cpu.data;
-    if (line === 'sda' || line === 'scl') return (data[twiConfig.TWCR] & TWCR_TWEN) !== 0;
-    if (line === 'miso') return true;
+    const level = this.lineLevels.get(line);
+    if (line === 'sda' || line === 'scl') {
+      if ((data[twiConfig.TWCR] & TWCR_TWEN) === 0) return null;
+      return level === false ? 'L' : 'Z';
+    }
+    if (line === 'miso') {
+      if (this.spiElectrical || level === undefined) return null;
+      return level ? 'H' : 'L';
+    }
     const spcr = data[spiConfig.SPCR];
-    return (spcr & SPCR_SPE) !== 0 && (spcr & SPCR_MSTR) !== 0;
+    if ((spcr & SPCR_SPE) === 0 || (spcr & SPCR_MSTR) === 0) return null;
+    if (level === undefined) {
+      // No byte sent yet: an output pin keeps what the port says (a change of CPOL is not an edge of a transfer),
+      // the peripheral takes over a pin the port left as an input (SCK at its idle level, MOSI low).
+      const code = this.lastPortDrives[LINE_INDEX[line]];
+      if (code === 'H' || code === 'L') return code;
+      return line === 'sck' && (spcr & SPCR_CPOL) !== 0 ? 'H' : 'L';
+    }
+    return level ? 'H' : 'L';
   }
 
   /** One bit on the line, the figure avr8js uses for UDRE/TXC: (UBRR + 1) * (U2X ? 8 : 16) cycles. */
@@ -371,6 +442,7 @@ export class UnoEmulator implements BoardEmulator {
     for (const port of [chip.portB, chip.portC, chip.portD]) port.addListener(this.onPortChange);
     chip.usart.onByteTransmit = this.onTxByte;
     chip.onLineEdges = this.onLineEdges;
+    chip.onBusConfig = this.onPortChange;
     // TXEN changes come through here (baud/frame changes too, harmless).
     chip.usart.onConfigurationChange = this.onPortChange;
     return { B: chip.portB, C: chip.portC, D: chip.portD };
@@ -400,6 +472,13 @@ export class UnoEmulator implements BoardEmulator {
     this.flushLines(now);
     this.lastPortDrives = this.portDrives();
     this.txEnabled = this.chip.usart.txEnable;
+    const twiOn = (this.chip.cpu.data[twiConfig.TWCR] & TWCR_TWEN) !== 0;
+    if (twiOn !== this.twiOn) {
+      this.twiOn = twiOn;
+      // The levels seen before the TWI took the pins say nothing about the bus: wait for the circuit's next report.
+      this.chip.i2cLines.sda = false;
+      this.chip.i2cLines.scl = false;
+    }
     this.emit(now);
   };
 }

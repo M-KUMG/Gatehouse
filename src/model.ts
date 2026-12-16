@@ -5,7 +5,8 @@
 
 import { canMirror, getPart, type PartState } from './parts';
 import { coveringCounters, isBoardType, nextBoardId, type BoardCounters } from './project/boardid';
-import { copyTree, defaultTree, type SourceFiles } from './project/filetree';
+import { copyTree, type SourceFiles } from './project/filetree';
+import { starterTree } from './project/starters';
 
 export type { PartState };
 
@@ -227,7 +228,7 @@ export class Scene {
     };
     if (isMirrorable(p.typeId)) setOrientation(part, p);
     if (state) part.state = { ...state };
-    if (boardId) this.files[boardId] = defaultTree();
+    if (boardId) this.files[boardId] = starterTree(p.typeId);
     this.parts.push(part);
     return part;
   }
@@ -266,7 +267,7 @@ export class Scene {
       if (!isBoardType(part.typeId)) continue;
       if (!part.boardId || ids.has(part.boardId)) part.boardId = nextBoardId(this.counters, part.typeId);
       ids.add(part.boardId);
-      if (!Object.hasOwn(this.files, part.boardId)) this.files[part.boardId] = defaultTree();
+      if (!Object.hasOwn(this.files, part.boardId)) this.files[part.boardId] = starterTree(part.typeId);
     }
     for (const id of Object.keys(this.files)) if (!ids.has(id)) delete this.files[id];
   }

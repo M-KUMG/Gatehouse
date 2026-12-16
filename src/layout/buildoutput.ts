@@ -22,6 +22,7 @@ import type { CompilerStatus } from '../build/wasm/worker/packs';
 import type { PlacedPart, Scene } from '../model';
 import { boardLabelWithId } from '../parts';
 import { boardTree } from '../project/boardfiles';
+import { isMicroPythonBoard } from '../build/micropython';
 import type { Project } from '../project/project';
 import type { Simulation } from '../simulation';
 import {
@@ -400,7 +401,8 @@ export class BuildOutput {
 
   private async askCompiler(): Promise<void> {
     const compilers = browserCompilers();
-    if (!compilers) {
+    const shown = this.scene.parts.find((p) => p.id === this.shown);
+    if (!compilers || (shown && isMicroPythonBoard(shown.typeId))) { // a Pico has no compiler to download
       if (this.compiler !== null) {
         this.compiler = null;
         this.renderCompiler();

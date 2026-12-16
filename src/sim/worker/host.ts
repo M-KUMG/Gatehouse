@@ -242,6 +242,7 @@ export class EngineHost {
       let hb = this.boards.get(b.partId);
       if (hb && hb.typeId !== b.typeId) hb = undefined;
       if (!hb || hb.key !== b.key) {
+        if (b.assets) spec.setAssets?.(b.assets);
         const emulator = b.key !== 0 && b.flash ? spec.create(b.flash, { clockHz: b.clockHz }) : null;
         if (emulator && this.idleSkip) emulator.setIdleSkip?.(this.idleSkip);
         if (hb) {
@@ -305,7 +306,8 @@ export class EngineHost {
       const emu = hb.slot.emulator;
       const bauds: Record<string, number | null> = {};
       for (const port of hb.ports) bauds[port] = emu ? emu.serialBaud(port) : null;
-      boards.push({ partId, key: hb.key, cycles: emu?.cycles ?? 0, clockHz: emu?.clockHz ?? 0, bauds });
+      const notices = emu?.notices?.() ?? [];
+      boards.push({ partId, key: hb.key, cycles: emu?.cycles ?? 0, clockHz: emu?.clockHz ?? 0, bauds, ...(notices.length > 0 ? { notices } : {}) });
     }
     return {
       circuit: this.seq,

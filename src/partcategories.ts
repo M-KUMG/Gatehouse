@@ -15,13 +15,14 @@ export interface PartCategory {
 }
 
 export const CATEGORIES: readonly PartCategory[] = [
-  { id: 'boards', name: 'Boards', ids: ['uno', 'nano'] },
+  { id: 'boards', name: 'Boards', ids: ['uno', 'nano', 'pico'] },
   { id: 'power', name: 'Power & sources', ids: ['battery', 'battery9v', 'psu', 'siggen', 'ground'] },
   { id: 'ac', name: 'AC & mains', ids: ['acsource', 'outlet', 'mainsswitch', 'changeover', 'transformer', 'bridge', 'bulb', 'ledbulb'] },
   { id: 'passive', name: 'Passive parts', ids: ['resistor', 'capacitor', 'ecap', 'inductor', 'pot', 'ldr', 'ntc'] },
   { id: 'diodes', name: 'Diodes', ids: ['diode', 'zener', 'schottky'] },
   { id: 'transistors', name: 'Transistors', ids: ['bjt', 'pnp', 'nmos', 'pmos', 'igbt', 'pigbt'] },
   { id: 'ics', name: 'Integrated circuits', ids: ['halfdriver', 'timer555', 'opamp'] },
+  { id: 'bus', name: 'Memory & bus chips', ids: ['eeprom24', 'shift595'] },
   { id: 'logic', name: 'Logic gates', prefix: 'gate-' },
   { id: 'switches', name: 'Switches & relays', ids: ['switch', 'button', 'relay'] },
   { id: 'outputs', name: 'Lights, sound & motion', ids: ['led', 'rgbled', 'buzzer', 'sevenseg', 'motor'] },
