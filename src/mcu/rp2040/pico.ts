@@ -290,7 +290,7 @@ export class PicoEmulator implements BoardEmulator {
 
   setInputs(inputs: BoardInputs): void {
     this.circuitDriven = true;
-    this.lastInputs = { digital: [...inputs.digital], analog: [...inputs.analog] };
+    this.lastInputs = { digital: [...inputs.digital], analog: [...inputs.analog], ...(inputs.ifZ ? { ifZ: [...inputs.ifZ] } : {}), ...(inputs.ifP ? { ifP: [...inputs.ifP] } : {}) };
     this.applyLastInputs();
   }
 
@@ -422,6 +422,10 @@ export class PicoEmulator implements BoardEmulator {
       // No circuit yet: the pad decides (output level, pull-up / pull-down), see the top of the file.
       if (state === GPIOPinState.High || state === GPIOPinState.InputPullUp) this.applyInput(i, true);
       else if (state === GPIOPinState.Low || state === GPIOPinState.InputPullDown) this.applyInput(i, false);
+    } else if (this.pinCodes[i] !== code && (code === 'P' || code === 'Z')) {
+      // The pin became an input in the middle of a slice: what the circuit makes of it (the bridge's probes), not the level it had.
+      const level = (code === 'P' ? this.lastInputs?.ifP : this.lastInputs?.ifZ)?.[i];
+      if (level !== undefined) this.applyInput(i, level);
     }
     const soft = this.softI2c[i];
     if (soft) {

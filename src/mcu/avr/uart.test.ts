@@ -281,7 +281,7 @@ describe('Uno serial TX on d1', () => {
     const ms100 = performance.now() - t0;
     const sent = serial.get(1)!.usart0.length;
     expect(sent).toBeGreaterThan(1100); // ~11.5 kB/s
-    expect(solves).toBeLessThanOrEqual(4); // Z at start, H idle, L start bit
+    expect(solves).toBeLessThanOrEqual(8); // Z at start, H idle, L start bit, plus the bridge's released / pull-up probes of the setups that have input pins
     const on = new MixedSignal();
     on.setCircuit(circuit('5v', 220 + UNO_ELECTRICAL.outputOhms), []); // the same as d1 held high
     const ratio = ms.result!.parts[3].current / on.result!.parts[3].current;

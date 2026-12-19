@@ -6,7 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { unzipSync, strFromU8 } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import type { BoardInputs } from '../board';
-import { PICO_IO } from './pico';
+import { projectFromBytes } from '../../project/diskfile';
+import { Project } from '../../project/project';
+import { buildNetlist } from '../../simulation';
+import { MixedSignal, SLICE_SECONDS } from '../mixedsignal';
+import { PICO_ELECTRICAL, PICO_IO, PicoEmulator } from './pico';
+import { loadAssets } from './testharness';
 import { TestConsole } from './testharness';
 
 const dir = fileURLToPath(new URL('../../../test-projects/', import.meta.url));
@@ -82,5 +87,46 @@ describe('Pico test projects on the open boot ROM', () => {
     const m2 = /ADC0: (\d+) duty: (\d+)%/.exec(t.text);
     expect(m2, t.text).not.toBeNull();
     expect(m2![2]).toBe('25');
+  });
+});
+
+describe('Pico test project 02 in the circuit', () => {
+  it('the unpressed button reads high from the start: no LED pulse, no "button released" line', () => {
+    const name = '02-pico-button-led.gth';
+    const project = new Project();
+    project.load(projectFromBytes(name, new Uint8Array(readFileSync(dir + name))).file);
+    const board = project.scene.parts.find((p) => p.typeId === 'pico');
+    expect(board).toBeDefined();
+    const mixed = new MixedSignal();
+    const pico = new PicoEmulator({ ...loadAssets(), files: boardFiles(name) });
+    mixed.setCircuit(buildNetlist(project.scene).input, [{ partId: board!.id, io: PICO_IO, electrical: PICO_ELECTRICAL, emulator: pico, running: true }]);
+    const gp2: string[] = [];
+    mixed.observer = { boards: () => {}, slice: (_s, r) => gp2.push(...r.events.map((e) => e.drives[2])) };
+    let text = '';
+    for (let i = 0; i < 150; i++) {
+      for (const bytes of mixed.advance(SLICE_SECONDS).values()) text += Buffer.from(bytes.usb ?? []).toString('latin1');
+    }
+    expect(gp2).not.toContain('H');
+    expect(text).not.toContain('button');
+  });
+});
+
+describe('Pico pin that goes from output to input in the circuit', () => {
+  it('reads the pull-up level at once, not its own old output level', () => {
+    const main = [
+      'from machine import Pin',
+      'import time',
+      'p = Pin(14, Pin.OUT, value=0)',
+      'time.sleep_ms(5)',
+      'p = Pin(14, Pin.IN, Pin.PULL_UP)',
+      "print('v=%d' % p.value())",
+    ].join('\n') + '\n';
+    const mixed = new MixedSignal();
+    const pico = new PicoEmulator({ ...loadAssets(), files: { 'main.py': main } });
+    const input = { components: [{ id: 1, model: { kind: 'board' as const, rails: { ...PICO_ELECTRICAL.rails }, io: {} } }, { id: 2, model: { kind: 'resistor' as const, ohms: 1e6 } }], links: [[{ part: 2, pin: 'a' }, { part: 1, pin: 'gp14' }], [{ part: 2, pin: 'b' }, { part: 1, pin: 'gnd' }]] as [{ part: number; pin: string }, { part: number; pin: string }][] };
+    mixed.setCircuit(input, [{ partId: 1, io: PICO_IO, electrical: PICO_ELECTRICAL, emulator: pico, running: true }]);
+    let text = '';
+    for (let i = 0; i < 80; i++) for (const bytes of mixed.advance(SLICE_SECONDS).values()) text += Buffer.from(bytes.usb ?? []).toString('latin1');
+    expect(text).toContain('v=1');
   });
 });

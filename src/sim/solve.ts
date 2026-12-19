@@ -981,7 +981,9 @@ function logicRules(input: SimInput): LogicRule[] {
     } else if (m.kind === 'gate') {
       const same = (a: PartLogic, b: PartLogic): boolean => sameGate(a as GateLogic, b as GateLogic);
       rules.push({
-        id, gate: true,
+        // Against the round's own state (like the latches): a ring of gates with an RC delay otherwise chatters,
+        // because every round compares the feedback with the last accepted step instead of with itself.
+        id, gate: true, current: true,
         initial: (s) => (isGateLogic(s) ? s : DEFAULT_GATE_LOGIC),
         decide: (p, v) => decideGate(p as GateLogic, v('a'), v('b'), m.vcc, m.inputs),
         same,

@@ -74,10 +74,12 @@ describe('the Pico part', () => {
 });
 
 describe('the MicroPython build', () => {
-  it('needs Python files, warns about what it cannot copy, and packages the rest', async () => {
+  it('starts at the REPL without Python files, warns about what it cannot copy, and packages the rest', async () => {
     const c = new MicroPythonCompiler();
     const none = await c.build({ boardTypeId: 'pico', files: { 'notes.md': 'x' } });
-    expect(none).toMatchObject({ ok: false });
+    // No Python at all is fine: the board starts at the REPL (test project 01).
+    expect(none).toMatchObject({ ok: true, source: 'micropython' });
+    expect(none.ok && none.messages.join(' ')).toMatch(/No main\.py/);
     const r = await c.build({ boardTypeId: 'pico', files: { 'helper.py': 'X=1\n', 'lib/a.py': 'Y=2\n', 'firmware.hex': ':00000001FF' } });
     expect(r.ok).toBe(true);
     if (!r.ok) throw new Error('unreachable');

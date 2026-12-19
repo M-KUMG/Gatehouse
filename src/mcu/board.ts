@@ -61,6 +61,14 @@ export interface BoardInputs {
   digital: boolean[];
   /** Volts at each pin (used for pins with an ADC channel). */
   analog: number[];
+  /**
+   * What each pin would read if its program released it right now with the internal pull-up off (`ifZ`) or on
+   * (`ifP`), the other pins as they are: solved by the bridge for the circuit, so a pin whose drive mode changes
+   * in the middle of a slice shows the right level at once instead of the old one until the slice ends.
+   * Optional: without them (or when the solve failed) the level stays as `digital` says until the next feed.
+   */
+  ifZ?: boolean[];
+  ifP?: boolean[];
 }
 
 /** Electrical numbers of a board's pins, used by the mixed-signal bridge. */

@@ -33,5 +33,8 @@ export default {
   "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "Elektrisches I2C und SPI auf Uno und Nano, bei dem Pull-ups wichtig sind",
   "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "Neue Bauteile: ein I2C-EEPROM (24C02 bis 24LC256) und das Schieberegister 74HC595",
   "Pico board running MicroPython, with an open-source boot ROM": "Pico-Board mit MicroPython und einem quelloffenen Boot-ROM",
-  "PWM LEDs no longer flicker while you edit a circuit": "PWM-LEDs flackern nicht mehr, während du eine Schaltung bearbeitest"
+  "PWM LEDs no longer flicker while you edit a circuit": "PWM-LEDs flackern nicht mehr, während du eine Schaltung bearbeitest",
+  "Pins that change mode, such as INPUT_PULLUP, now read the right level at once": "Pins, die ihren Modus wechseln (z. B. INPUT_PULLUP), lesen jetzt sofort den richtigen Pegel",
+  "Rings of logic gates with a delay now oscillate instead of chattering": "Ringe aus Logikgattern mit Verzögerung schwingen jetzt, statt zu flattern",
+  "A Pico with no Python files now starts at the REPL": "Ein Pico ohne Python-Dateien startet jetzt im REPL"
 };

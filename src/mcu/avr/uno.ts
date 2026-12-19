@@ -247,7 +247,7 @@ export class UnoEmulator implements BoardEmulator {
       if (pin.analog) this.chip.adc.channelValues[pin.bit] = Math.min(5, Math.max(0, inputs.analog[i] ?? 0));
     });
     this.inputs = [...inputs.digital];
-    this.lastInputs = { digital: [...inputs.digital], analog: [...inputs.analog] };
+    this.lastInputs = { digital: [...inputs.digital], analog: [...inputs.analog], ...(inputs.ifZ ? { ifZ: [...inputs.ifZ] } : {}), ...(inputs.ifP ? { ifP: [...inputs.ifP] } : {}) };
     this.chip.retryI2c();
   }
 
@@ -466,18 +466,37 @@ export class UnoEmulator implements BoardEmulator {
     this.onPortChange();
   };
 
+  /** Pins the program just turned into inputs (or switched to / from the pull-up) read what the circuit makes of them now (BoardInputs.ifZ / ifP). */
+  private releasePins(before: string, after: string): void {
+    const probes = this.lastInputs;
+    if (!probes) return;
+    UNO_IO.forEach((pin, i) => {
+      const code = after[i];
+      if (code === before[i] || (code !== 'P' && code !== 'Z')) return;
+      const level = (code === 'P' ? probes.ifP : probes.ifZ)?.[i];
+      if (level === undefined || this.inputs[i] === level) return;
+      this.ports[pin.port].setPin(pin.bit, level);
+      this.inputs[i] = level;
+    });
+  }
+
   private onPortChange = (): void => {
     const now = this.chip.cycles;
     // TX changes before this moment happened with the old setup.
     this.flushLines(now);
+    const before = this.lastPortDrives;
     this.lastPortDrives = this.portDrives();
+    this.releasePins(before, this.lastPortDrives);
     this.txEnabled = this.chip.usart.txEnable;
     const twiOn = (this.chip.cpu.data[twiConfig.TWCR] & TWCR_TWEN) !== 0;
     if (twiOn !== this.twiOn) {
       this.twiOn = twiOn;
-      // The levels seen before the TWI took the pins say nothing about the bus: wait for the circuit's next report.
-      this.chip.i2cLines.sda = false;
-      this.chip.i2cLines.scl = false;
+      // The levels seen before the TWI took the pins say nothing about the bus (the port's pull-up may have been what held them up).
+      // The released lines read what the bridge's probe says (pull-ups off); without one, wait for the circuit's next report.
+      const probe = this.lastInputs?.ifZ;
+      this.chip.i2cLines.sda = twiOn && probe?.[LINE_INDEX.sda] === true;
+      this.chip.i2cLines.scl = twiOn && probe?.[LINE_INDEX.scl] === true;
+      if (twiOn) this.chip.retryI2c();
     }
     this.emit(now);
   };

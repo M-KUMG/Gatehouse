@@ -33,5 +33,8 @@ export default {
   "Electrical I2C and SPI on the Uno and Nano, where pull-ups matter": "Uno 和 Nano 支持电气层面的 I2C 与 SPI（上拉电阻现在很重要）",
   "New parts: an I2C EEPROM (24C02 to 24LC256) and the 74HC595 shift register": "新器件：I2C EEPROM（24C02 至 24LC256）和 74HC595 移位寄存器",
   "Pico board running MicroPython, with an open-source boot ROM": "运行 MicroPython 的 Pico 开发板，附带开源启动 ROM",
-  "PWM LEDs no longer flicker while you edit a circuit": "编辑电路时，PWM LED 不再闪烁"
+  "PWM LEDs no longer flicker while you edit a circuit": "编辑电路时，PWM LED 不再闪烁",
+  "Pins that change mode, such as INPUT_PULLUP, now read the right level at once": "切换模式的引脚（如 INPUT_PULLUP）现在会立即读到正确的电平",
+  "Rings of logic gates with a delay now oscillate instead of chattering": "带延迟的逻辑门环现在会正常振荡，不再抖动",
+  "A Pico with no Python files now starts at the REPL": "没有 Python 文件的 Pico 现在会启动到 REPL"
 };

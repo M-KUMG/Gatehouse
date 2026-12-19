@@ -19,7 +19,10 @@
 //   it averages currents, it is not a transient analysis.
 // - After the slice the circuit is solved for the pins as they are now and
 //   the pin voltages are fed back to the boards (digital thresholds, ADC).
-//   Inputs therefore lag outputs by at most one slice (1 ms).
+//   Inputs therefore lag outputs by at most one slice (1 ms). Two extra
+//   solves (cached) tell the board what a pin reads once released (`ifZ`) or
+//   with its pull-up on (`ifP`), so a pin that changes mode inside a slice
+//   (INPUT_PULLUP, the I2C pins at TWEN) reads right at once.
 //
 // Circuits with capacitors or inductors (`reactive`) are stepped in time
 // instead (transient solve, src/sim/transient.ts, backward Euler), with
@@ -60,7 +63,7 @@ import { secondaryId } from '../sim/transformer';
 import { BusDevices } from '../sim/busbridge';
 import type { ComponentModel } from '../sim/types';
 import type { StepObserver } from '../scope/analog';
-import type { BoardElectrical, BoardEmulator, DriveCode, IoPinDef, SerialBytes, SliceResult } from './board';
+import type { BoardElectrical, BoardEmulator, BoardInputs, DriveCode, IoPinDef, SerialBytes, SliceResult } from './board';
 import { AVERAGE_ABOVE, MAX_STEPS_PER_SLICE, isReactive, stepSeconds } from './timestep';
 
 /** Simulated time between pin feedback steps. */
@@ -550,6 +553,32 @@ export class MixedSignal {
     return r;
   }
 
+  /**
+   * The levels board `i`'s pins would read as `to` pins (`to` 'Z': released, 'P': pull-up on), one cached solve per
+   * pin setup. A pin that is an input now (`from` the other kind) is turned into `to` with the other pins as they
+   * are; a pin that is an output now is read from a second solve with all the board's pins turned into `to`,
+   * so a pin that goes from output to input inside a slice reads what the circuit makes of it, not its own old
+   * output level. Levels in the dead band, or of a solve that failed, keep the last level fed.
+   */
+  private probe(r: SimResult, i: number, from: string, to: string): boolean[] {
+    const own = this.currentDrives()[i];
+    const solved = (pins: string): SimResult => {
+      if (pins === own) return r;
+      const drives = this.currentDrives();
+      drives[i] = pins;
+      return this.solveFor(drives);
+    };
+    const kept = solved(own.replaceAll(from, to));
+    const freed = /[HL]/.test(own) ? solved(to.repeat(own.length)) : kept;
+    const s = this.slots[i];
+    const levels = this.levels[i];
+    return s.io.map((pin, j) => {
+      const res = own[j] === 'H' || own[j] === 'L' ? freed : kept;
+      const v = res.converged ? res.parts[s.partId]?.volts?.[pin.id] : undefined;
+      return v === undefined ? levels[j] : v > s.electrical.highAbove ? true : v < s.electrical.lowBelow ? false : levels[j];
+    });
+  }
+
   /** Pin voltages back into the boards: logic levels with a dead band, volts for the ADC. */
   private feedInputs(r: SimResult): void {
     this.busChanged = this.bus.sense(r);
@@ -563,7 +592,10 @@ export class MixedSignal {
         else if (v < s.electrical.lowBelow) levels[j] = false;
         return v;
       });
-      s.emulator.setInputs({ digital: [...levels], analog });
+      const inputs: BoardInputs = { digital: [...levels], analog };
+      inputs.ifZ = this.probe(r, i, 'P', 'Z');
+      inputs.ifP = this.probe(r, i, 'Z', 'P');
+      s.emulator.setInputs(inputs);
     });
     if (this.bus.active) {
       // The chips' extra values (EEPROM state, a stuck I2C bus) go on copies: the solves are cached.

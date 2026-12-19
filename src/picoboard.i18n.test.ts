@@ -9,7 +9,6 @@ import { OPEN_ROM_NOTE, romErrorText, ROM_REJECTED_NOTE } from './mcu/rp2040/rom
 const STRINGS = [
   ...EXAMPLES.filter((e) => e.name.startsWith('Pico')).flatMap((e) => [e.name, e.hint]),
   'This board always runs at this clock.', 'Files packaged for the board',
-  'No Python files: add a main.py to the board folder. The Pico runs it when it starts.',
   'Files in folders are not copied to the Pico (it holds the board folder only): {files}',
   'No main.py: the board starts at the REPL. Type import name in the serial console to run a file.',
   'The files do not fit on the Pico: {why}',

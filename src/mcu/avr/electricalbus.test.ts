@@ -135,6 +135,43 @@ describe('electrical I2C pins', () => {
     expect(rig.mixed.pinVolts(BOARD, 'a5')).toBeGreaterThan(4.9);
   });
 
+  it('the first START right after the TWI is enabled does not wait for the end of the 1 ms slice', () => {
+    const rig = new Rig(PULL_UPS);
+    rig.uno.i2c.attach(new Eeprom());
+    rig.uno.run(5600); // the sketch's start-up, then Wire.begin() and a first transfer
+    rig.cpu.writeData(TWBR, 72);
+    rig.cpu.writeData(PORTC, 0x30);
+    rig.cpu.writeData(TWCR, TWEN);
+    rig.cpu.writeData(TWCR, TWINT | TWEN | TWSTA);
+    const events: { cycle: number; sda: string }[] = [];
+    rig.mixed.observer = { boards: () => {}, slice: (_s, r) => events.push(...r.events.map((e) => ({ cycle: e.cycle, sda: e.drives[idx('a4')] }))) };
+    rig.ms(1);
+    const start = events.find((e) => e.sda === 'L');
+    expect(start).toBeDefined();
+    expect(start!.cycle - 5600).toBeLessThan(200);
+  });
+
+  it('INPUT_PULLUP on an unwired pin reads high at once, not after the next slice', () => {
+    const rig = new Rig(circuit({}, []));
+    rig.ms(1);
+    rig.uno.run(5000);
+    rig.cpu.writeData(0x2a, 0); // DDRD: input
+    rig.cpu.writeData(0x2b, 0x04); // PORTD: pull-up on d2
+    rig.uno.run(50);
+    expect((rig.cpu.data[0x29] >> 2) & 1).toBe(1); // PIND
+  });
+
+  it('a pin that goes from output low to INPUT_PULLUP inside a slice reads high at once', () => {
+    const rig = new Rig(circuit({}, []));
+    rig.cpu.writeData(0x2a, 0x04); // DDRD: d2 output
+    rig.cpu.writeData(0x2b, 0); // low
+    rig.ms(2); // the bridge has seen d2 as an output
+    expect(rig.uno.drives()[idx('d2')]).toBe('L');
+    rig.cpu.writeData(0x2a, 0);
+    rig.cpu.writeData(0x2b, 0x04); // pinMode(2, INPUT_PULLUP), no slice end in between
+    expect((rig.cpu.data[0x29] >> 2) & 1).toBe(1);
+  });
+
   it('an address with no device is NACKed on a working bus', () => {
     const rig = new Rig(PULL_UPS);
     rig.ms(1);

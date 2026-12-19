@@ -1,8 +1,8 @@
 // The Pico's "build": nothing is compiled. MicroPython runs the .py files as
 // text, so a build packages the board's files into the flash file system the
 // firmware boots from (a LittleFS image, see src/mcu/rp2040/littlefs.ts) and
-// checks what it honestly can: that there are Python files, that main.py is
-// there, that every file fits. Python itself is not parsed here: syntax errors
+// checks what it honestly can: that main.py is there (without it the board starts
+// at the REPL, which is also fine), that every file fits. Python itself is not parsed here: syntax errors
 // and exceptions appear on the board's USB serial console when the program runs.
 
 import { t } from '../i18n';
@@ -38,9 +38,6 @@ export class MicroPythonCompiler implements Compiler {
   private run(input: BuildInput): BuildResult {
     const paths = Object.keys(input.files).sort();
     const python = paths.filter((p) => lower(p).endsWith('.py'));
-    if (python.length === 0) {
-      return { ok: false, errors: [t('No Python files: add a main.py to the board folder. The Pico runs it when it starts.')] };
-    }
     const messages: string[] = [];
     const flat: Record<string, string> = {};
     const nested: string[] = [];
@@ -71,6 +68,6 @@ export class MicroPythonCompiler implements Compiler {
     });
     // The chip shows the warnings only; the build output also gets the note that Python is not parsed here.
     const buildMessages = [...messages, t(NOT_CHECKED)].map((message) => ({ severity: 'note' as const, message, raw: message }));
-    return { ok: true, hex: '', image, source: 'micropython', name: hasMain ? MAIN_PY : python[0], messages, summary, buildMessages };
+    return { ok: true, hex: '', image, source: 'micropython', name: hasMain ? MAIN_PY : (python[0] ?? 'REPL'), messages, summary, buildMessages };
   }
 }
